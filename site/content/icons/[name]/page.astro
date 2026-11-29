@@ -4,6 +4,7 @@ import {createRequire} from 'node:module'
 import Footer from '@master/internal-site/components/Footer.svelte'
 import {iconInventory,iconText} from '../../../components/catalog'
 import {iconLabel} from '../../../i18n/icon-label'
+import {comparisonNames} from '../../../scripts/icon-comparisons'
 import {socialMetadata} from '../../../components/social'
 import IconWorkbench from '../../../components/IconWorkbench.svelte'
 import translations from '../../../i18n/translations'
@@ -22,6 +23,11 @@ const text=iconText(icon,locale,copy)
 const entries=[...inventory.values()]
 const aliases=entries.filter(entry=>entry.aliasOf===name)
 const paired=icon.styleOf?inventory.get(icon.styleOf):entries.find(entry=>entry.styleOf===name)
+const comparisons=(comparisonNames.get(name)??[]).flatMap(other=>{
+ const candidate=inventory.get(other)
+ const target=candidate?.aliasOf?inventory.get(candidate.aliasOf):candidate
+ return target && target.name!==name?[target]:[]
+})
 const require=createRequire(import.meta.url)
 const nativeFile=await readFile(require.resolve(`@master/icons/svg/24/soft/${icon.name}.svg`),'utf8')
 const controlKeys=['Enlarged preview','Display size','Corners','Sharp','Soft','Rounded','Stroke width','Reset stroke','Code format','Code','Download SVG','Copied','Copy manually from the selected text.','Retry','Unable to load this icon. Please try again.','Copy SVG','Copy React','Copy Vue','Copy Svelte','Copy Preact','Copy Astro']
@@ -41,6 +47,12 @@ const controls=Object.fromEntries(controlKeys.map(key=>[key,copy[key]??key]))
   <p>{copy['Use plain SVG or optical icon components for React, Vue, Svelte, Preact and Astro.']}</p>
  </header>
  <IconWorkbench client:load {name} component={icon.component} rendering={icon.rendering} {nativeFile} copy={controls} />
+ {comparisons.length>0 && <section>
+  <h2>{copy['Compare similar icons']}</h2>
+  <ul>
+   {Array.from(new Set(comparisons)).map(other=><li><a class="link" href={`${prefix}/icons/${other.name}`}>{iconLabel(other,locale,copy)}</a></li>)}
+  </ul>
+ </section>}
  {paired && <p><a class="link" href={`${prefix}/icons/${paired.name}`}>{paired.styleOf ? inventory.get(paired.styleOf)?.label : paired.label} · {copy[paired.styleOf?'Outline':'Monochrome mark']}</a></p>}
  {aliases.map(alias=><p>{iconLabel(alias,locale,copy)} · <code>{alias.component}</code></p>)}
 </main>
