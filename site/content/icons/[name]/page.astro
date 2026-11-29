@@ -20,6 +20,11 @@ const inventory=await iconInventory()
 const icon=inventory.get(name)!
 const copy=translations[locale]
 const text=iconText(icon,locale,copy)
+const breadcrumbs=[
+ {href:`${prefix}/icons`,label:copy.Icons},
+ {href:`${prefix}/icons?category=${icon.category}`,label:text.category},
+ {href:`${prefix}/icons/${icon.name}`,label:text.name},
+]
 const entries=[...inventory.values()]
 const aliases=entries.filter(entry=>entry.aliasOf===name)
 const paired=icon.styleOf?inventory.get(icon.styleOf):entries.find(entry=>entry.styleOf===name)
@@ -35,10 +40,11 @@ const controls=Object.fromEntries(controlKeys.map(key=>[key,copy[key]??key]))
 ---
 <main class="specimen-page icons-container">
  <nav aria-label={copy.Breadcrumb}>
-  <ol class="breadcrumb">
-   <li class="breadcrumb-item"><a class="breadcrumb-link" href={`${prefix}/icons`}>{copy.Icons}</a></li>
-   <li class="breadcrumb-item"><a class="breadcrumb-link" href={`${prefix}/icons?category=${icon.category}`}>{text.category}</a></li>
-   <li class="breadcrumb-item"><a class="breadcrumb-link" href={`${prefix}/icons/${icon.name}`} aria-current="page">{text.name}</a></li>
+  <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
+   {breadcrumbs.map(({href,label},index)=><li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+    <a class="breadcrumb-link" itemprop="item" {href} aria-current={index===breadcrumbs.length-1?'page':undefined}><span itemprop="name">{label}</span></a>
+    <meta itemprop="position" content={String(index+1)} />
+   </li>)}
   </ol>
  </nav>
  <header class="specimen-page-heading">

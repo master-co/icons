@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import {test,expect} from '@playwright/test'
 import {readFile,readdir} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -39,7 +40,7 @@ test('built sitemap, canonical URLs, language pairs, sharing images and name ind
   const names=await readFile(join(out,prefix,'icons.md'),'utf8')
   for(const icon of icons){
    const destination=prefix+'/icons/'+(icon.aliasOf??icon.name)
-   expect(names.includes(`[${icon.name}](https://icons.master.co${destination}) · \`${icon.component}\``),icon.name).toBe(true)
+   assert.ok(names.includes(`[${icon.name}](https://icons.master.co${destination}) · \`${icon.component}\``),icon.name)
    if(icon.aliasOf){
     expect(redirects).toContain(`${prefix}/icons/${icon.name} ${destination} 301`)
    }
@@ -48,30 +49,53 @@ test('built sitemap, canonical URLs, language pairs, sharing images and name ind
    const path=prefix+route
    const html=await readFile(join(out,(path||'/index')+'.html'),'utf8')
    const head=html.slice(0,html.indexOf('</head>'))
-   expect(head.includes(`rel="canonical" href="${origin}${path||'/'}"`),path).toBe(true)
+   assert.ok(head.includes(`rel="canonical" href="${origin}${path||'/'}"`),path)
    for(const {lang,prefix:other} of [...editions,{lang:'x-default',prefix:''}]){
     const target=(other+route)||'/'
-    expect(head.includes(`hreflang="${lang}" href="${origin}${target}"`),path).toBe(true)
+    assert.ok(head.includes(`hreflang="${lang}" href="${origin}${target}"`),path)
    }
    const image=head.match(/property="og:image" content="([^"]+)"/)?.[1]
-   expect(image?.startsWith(origin+'/social/'),path).toBe(true)
-   expect(head.includes(`name="twitter:image" content="${image}"`),path).toBe(true)
+   assert.ok(image?.startsWith(origin+'/social/'),path)
+   assert.ok(head.includes(`name="twitter:image" content="${image}"`),path)
    pngs.add(new URL(image!).pathname)
    if(route.startsWith('/icons/')){
-    expect(html.includes('data-icon-preview'),path).toBe(true)
-    expect(html.includes('class="specimen-license"'),path).toBe(false)
-    expect(html.includes('class="explorer-tile"')||html.includes('/catalog.json'),path).toBe(false)
+    assert.ok(html.includes('data-icon-preview'),path)
+    assert.ok(!(html.includes('class="specimen-license"')),path)
+    assert.ok(!(html.includes('class="explorer-tile"')||html.includes('/catalog.json')),path)
    }
   }
  }
  for(const path of pngs){
   const png=await readFile(join(out,path))
-  expect(png.subarray(0,8).toString('hex'),path).toBe('89504e470d0a1a0a')
+  assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a',path)
  }
  expect(pngs.size).toBe(canonicalIcons.length+guideSlugs.length+1)
  const missing=await request.get('/icons/unknown-icon-for-seo-test')
  expect(missing.status()).toBe(404)
  expect(await missing.text()).toContain('noindex')
+})
+
+test('localized icon and brand breadcrumbs describe the visible navigation',async({page,browserName})=>{
+ test.skip(browserName!=='chromium','The breadcrumb is static HTML')
+ for(const locale of locales){
+  const prefix=locale==='en'?'':'/'+locale
+  for(const [name,category] of [['search','actions'],['brand-github-outline','brands']]){
+   const path=prefix+'/icons/'+name
+   await page.goto(path)
+   const trail=page.locator('nav ol[itemtype="https://schema.org/BreadcrumbList"][itemscope]')
+   const items=trail.locator('li[itemprop="itemListElement"][itemtype="https://schema.org/ListItem"][itemscope]')
+   await expect(items).toHaveCount(3)
+   const destinations=[prefix+'/icons',prefix+'/icons?category='+category,path]
+   for(const [index,target] of destinations.entries()){
+    const item=items.nth(index)
+    await expect(item.locator('meta[itemprop="position"]')).toHaveAttribute('content',String(index+1))
+    const link=item.locator('a[itemprop="item"]')
+    await expect(link).toHaveAttribute('href',target)
+    await expect(link.locator('[itemprop="name"]')).toHaveText(/\S/)
+   }
+   await expect(items.last().getByRole('link')).toHaveAttribute('aria-current','page')
+  }
+ }
 })
 
 test('native links and icon details work without JavaScript',async({browser,baseURL})=>{
