@@ -67,7 +67,7 @@ for (const tw of [false, true]) test(`WeChat artwork selection and alias search 
  await expect(page.locator('.explorer-tile')).toHaveAccessibleName('OpenAI')
  await search.fill('brand-wechat-outline')
  await expect(page.locator('.explorer-tile')).toHaveCount(1)
- await page.getByTestId('icon-grid').getByRole('link',{name:'WeChat Outline',exact:true}).click()
+ await page.getByTestId('icon-grid').getByRole('link',{name:tw?'WeChat · 線條版':'WeChat Outline',exact:true}).click()
  const dialog = page.getByRole('dialog')
  const code = dialog.locator('textarea')
  const mark = dialog.getByRole('radio',{name:tw?'單色標誌':'Monochrome mark'})
