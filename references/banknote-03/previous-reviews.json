@@ -1,0 +1,212 @@
+[
+  {
+    "name": "banknote-in",
+    "concept": "banknote",
+    "purpose": "進入收款紀錄，或登錄已核對的款項。",
+    "recognitionCues": "票面兩條等距起伏的紙邊、中央圓紋和左右印點。箭頭穿過紙面上方的留白，垂直指向右半側。",
+    "confusableWith": [
+      "banknote",
+      "credit-card",
+      "banknote-refund"
+    ],
+    "sourceObservation": "Lucide 的下降箭頭壓住紙角，Iconoir 的橫箭指向貨幣符號。獨立的下箭留給鈔面完整輪廓；原生 16px 仍讀得到箭頭下方的留白。",
+    "references": [
+      {
+        "name": "banknote-in",
+        "library": "Lucide",
+        "repository": "lucide-icons/lucide",
+        "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+        "path": "icons/banknote-arrow-down.svg",
+        "localPath": "references/business-01/lucide-banknote-arrow-down.svg",
+        "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/banknote-arrow-down.svg",
+        "sha256": "1f78b83dd9b1212fd461b866eba14371cedcaacce3c13c38e877853570a1562a",
+        "license": "ISC AND MIT",
+        "sourceName": "banknote-arrow-down",
+        "match": "structural",
+        "role": "comparison-only"
+      },
+      {
+        "name": "banknote-in",
+        "library": "Iconoir",
+        "repository": "iconoir-icons/iconoir",
+        "commit": "39834e3f193bc0cca2c36bebb6a650471977433d",
+        "path": "icons/regular/receive-dollars.svg",
+        "localPath": "references/business-01/iconoir-receive-dollars.svg",
+        "url": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/receive-dollars.svg",
+        "sha256": "a4c5cfbab760937cbec865a9f953ffc0168e4df88119ac49c1aad85cc9d88a69",
+        "license": "MIT",
+        "sourceName": "receive-dollars",
+        "match": "exact",
+        "role": "comparison-only"
+      }
+    ],
+    "effects": {
+      "dashes": {
+        "used": false,
+        "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+      },
+      "opacity": {
+        "used": false,
+        "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+      },
+      "gradients": {
+        "used": false,
+        "reason": "局部符號需要單色輪廓以保留辨識細節。"
+      }
+    },
+    "change": {
+      "kind": "modified",
+      "reason": "重繪相互平行的起伏紙邊，將下箭頭完整移到票面上方。加深紙面並調整小尺寸的圓紋直徑。",
+      "before": {
+        "path": "references/banknote-02/master-before.json",
+        "variantsSha256": "8f85ccdc2cbdb79124935fd04aa740000d1451a5aa410342ecefe46ff21846bf"
+      }
+    },
+    "visualReview": {
+      "status": "visually-reviewed-candidate",
+      "reviewer": "Codex (AI)",
+      "date": "2026-12-03",
+      "batch": "banknote-02",
+      "skillVersion": "0.5.20",
+      "variantsSha256": "1cf1985579f848b7ea263fe292a29ae3feef49120a722ba53555f9fd82674f12",
+      "checks": [
+        "native-16/20/24",
+        "sharp/soft/rounded",
+        "light/dark",
+        "DPR-1/2",
+        "minimum-and-maximum-strokes",
+        "two-pinned-sources",
+        "family-and-text",
+        "previous-published-native-comparison",
+        "ink-components-and-counters-at-all-supported-weights"
+      ],
+      "evidence": [
+        {
+          "path": "docs/review/banknote-02/light-1x.png",
+          "sha256": "9337213a9fe57e02c9533f962751ec23c3f6d3c58e4659bb53a31eb345656819"
+        },
+        {
+          "path": "docs/review/banknote-02/dark-1x.png",
+          "sha256": "52f60f4bf616d84c64d7e6a99580b24618530f296854a0b94396bfa2a9b294da"
+        },
+        {
+          "path": "docs/review/banknote-02/light-2x.png",
+          "sha256": "18c21ca7bfb9b4fb8433efbad17cc0a8ae312cb7d3f4669494c87686633ea967"
+        },
+        {
+          "path": "docs/review/banknote-02/dark-2x.png",
+          "sha256": "bd8de2dbadaacf27c5e0cb14131f2fd36425e69ac7e2f9f479a4600575360ad8"
+        }
+      ]
+    },
+    "status": "visually-reviewed-candidate",
+    "userApproval": "pending",
+    "beforeHash": "8f85ccdc2cbdb79124935fd04aa740000d1451a5aa410342ecefe46ff21846bf",
+    "afterHash": "1cf1985579f848b7ea263fe292a29ae3feef49120a722ba53555f9fd82674f12"
+  },
+  {
+    "name": "banknote-refund",
+    "concept": "banknote",
+    "purpose": "表示已退回的款項或營運後台的記錄退款入口。",
+    "recognitionCues": "完整的微彎鈔票上方，一條箭桿從右側抬起，平滑轉為向左的箭頭。",
+    "confusableWith": [
+      "banknote-in",
+      "undo",
+      "credit-card"
+    ],
+    "sourceObservation": "Tabler 把直箭放在卡片下方；Material Design Icons 把折返安排在紙鈔上方。以單條開放曲線保留回轉手勢，右側收筆呼應下方彎紙。",
+    "references": [
+      {
+        "name": "banknote-refund",
+        "library": "Tabler",
+        "repository": "tabler/tabler-icons",
+        "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+        "path": "icons/outline/credit-card-refund.svg",
+        "localPath": "references/business-01/tabler-credit-card-refund.svg",
+        "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/credit-card-refund.svg",
+        "sha256": "c596f49a74c0917f4a66df6678f3fbe72e946035d084e3d2e6900a2931180941",
+        "license": "MIT",
+        "sourceName": "credit-card-refund",
+        "match": "exact",
+        "role": "comparison-only"
+      },
+      {
+        "library": "Material Design Icons",
+        "repository": "Templarian/MaterialDesign",
+        "commit": "2424e748e0cc63ab7b9c095a099b9fe239b737c0",
+        "path": "svg/cash-refund.svg",
+        "localPath": "references/business-01/mdi-cash-refund.svg",
+        "url": "https://github.com/Templarian/MaterialDesign/blob/2424e748e0cc63ab7b9c095a099b9fe239b737c0/svg/cash-refund.svg",
+        "license": "Apache-2.0",
+        "name": "banknote-refund",
+        "sourceName": "cash-refund",
+        "sha256": "dc6858244d49cfb268f211ad2fc145207b4f7dd7eeaee8f2d61c1927eb0ffb83",
+        "match": "exact",
+        "role": "comparison-only"
+      }
+    ],
+    "effects": {
+      "dashes": {
+        "used": false,
+        "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+      },
+      "opacity": {
+        "used": false,
+        "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+      },
+      "gradients": {
+        "used": false,
+        "reason": "局部符號需要單色輪廓以保留辨識細節。"
+      }
+    },
+    "change": {
+      "kind": "modified",
+      "reason": "移除右下角的封閉髮夾彎，讓票面與圓紋完整。退款改以朝左的切線連續弧線表示，粗線寬下縮短箭翼以留出紙邊空隙。",
+      "before": {
+        "path": "references/banknote-02/master-before.json",
+        "variantsSha256": "6a5120ef34c8ef9a11a7a1f4812d1015d4eff78124801c5646ccc7507a73b536"
+      }
+    },
+    "visualReview": {
+      "status": "visually-reviewed-candidate",
+      "reviewer": "Codex (AI)",
+      "date": "2026-12-03",
+      "batch": "banknote-02",
+      "skillVersion": "0.5.20",
+      "variantsSha256": "e02ff984d64ea5b495076ca741f825269241cbb2562881b97d0bc2a2e9d7caee",
+      "checks": [
+        "native-16/20/24",
+        "sharp/soft/rounded",
+        "light/dark",
+        "DPR-1/2",
+        "minimum-and-maximum-strokes",
+        "two-pinned-sources",
+        "family-and-text",
+        "previous-published-native-comparison",
+        "ink-components-and-counters-at-all-supported-weights"
+      ],
+      "evidence": [
+        {
+          "path": "docs/review/banknote-02/light-1x.png",
+          "sha256": "9337213a9fe57e02c9533f962751ec23c3f6d3c58e4659bb53a31eb345656819"
+        },
+        {
+          "path": "docs/review/banknote-02/dark-1x.png",
+          "sha256": "52f60f4bf616d84c64d7e6a99580b24618530f296854a0b94396bfa2a9b294da"
+        },
+        {
+          "path": "docs/review/banknote-02/light-2x.png",
+          "sha256": "18c21ca7bfb9b4fb8433efbad17cc0a8ae312cb7d3f4669494c87686633ea967"
+        },
+        {
+          "path": "docs/review/banknote-02/dark-2x.png",
+          "sha256": "bd8de2dbadaacf27c5e0cb14131f2fd36425e69ac7e2f9f479a4600575360ad8"
+        }
+      ]
+    },
+    "status": "visually-reviewed-candidate",
+    "userApproval": "pending",
+    "beforeHash": "6a5120ef34c8ef9a11a7a1f4812d1015d4eff78124801c5646ccc7507a73b536",
+    "afterHash": "e02ff984d64ea5b495076ca741f825269241cbb2562881b97d0bc2a2e9d7caee"
+  }
+]

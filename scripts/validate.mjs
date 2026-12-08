@@ -28,7 +28,8 @@ const writerScope=await json('packages/icons/src/writer-scope.json');
 const workbenchScope=await json('packages/icons/src/workbench-scope.json');
 const operationsScope=await json('packages/icons/src/operations-scope.json');
 const navigationScope=await json('packages/icons/src/navigation-scope.json');
-const scope=[...await json('packages/icons/src/ui-scope.json'),...await json('packages/icons/src/organization-scope.json'),...await json('packages/icons/src/productivity-scope.json'),...expansionScope,...atlasScope,...productScope,...studioScope,...writerScope,...workbenchScope,...operationsScope,...navigationScope,...brandCatalog];
+const businessScope=await json('packages/icons/src/business-scope.json');
+const scope=[...await json('packages/icons/src/ui-scope.json'),...await json('packages/icons/src/organization-scope.json'),...await json('packages/icons/src/productivity-scope.json'),...expansionScope,...atlasScope,...productScope,...studioScope,...writerScope,...workbenchScope,...operationsScope,...navigationScope,...businessScope,...brandCatalog];
 assert.deepEqual(catalog.map(x=>x.name).sort(),[...coreNames,...scope.map(x=>x.name)].sort(),'Exact original + approved UI scope');
 assert.equal(manifest.conceptCount,conceptCount);
 const names=new Set(catalog.map(x=>x.name));
@@ -125,7 +126,7 @@ for(const record of ledger.icons){
   assert.equal(record.visualReview.variantsSha256,sha(JSON.stringify(nativeVariants(definitions[record.name].variants))),record.name+': geometry changed since review');
   if(record.change.kind==='new'){
     assert.equal(record.change.before,null,record.name+': new drawings must not fabricate a previous master');
-    assert.ok([...expansionScope,...atlasScope,...productScope,...studioScope,...writerScope,...workbenchScope,...operationsScope,...navigationScope].some(r=>r.name===record.name),record.name+': not in approved new scope');
+    assert.ok([...expansionScope,...atlasScope,...productScope,...studioScope,...writerScope,...workbenchScope,...operationsScope,...navigationScope,...businessScope].some(r=>r.name===record.name),record.name+': not in approved new scope');
     assert.ok(!(record.name in expansionBaseline),record.name+': existing drawing misclassified as new');
   }else{
     const path=record.change.before.path;

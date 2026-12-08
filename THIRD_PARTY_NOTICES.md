@@ -461,6 +461,8 @@ Image-flow comparison only: ONLYOFFICE `apps/documenteditor/mobile/resources/ico
 
 The handwritten mark in `contract` uses the same Tabler signature adaptation and MIT notice. Its loop and single trailing shoulder are fitted inside the folded page for small sizes.
 
+The continuous and interrupted rim in `circle-partial` adapts Tabler Icons `progress`. The open page and lettering in `file-pdf` adapt Tabler Icons `file-type-pdf`. The optical arcs, file shoulder, glyph outlines and stroke limits were redrawn for Master Icons. Both source drawings are pinned to commit `4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35`, Copyright (c) 2020-2026 Paweł Kuna, MIT. The MIT notice travels with the artwork in [the Tabler license](licenses/tabler.txt).
+
 ## Brand artwork
 
 ### Brand silhouettes · brands-01

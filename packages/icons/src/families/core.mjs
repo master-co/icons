@@ -13,6 +13,13 @@ export function horizontalArrow(g,{
   return arrow(shafts??[line(start,y,end,y)],[[wing,y-half],[end,y],[wing,y+half]],g);
 }
 const horizontal=g=>horizontalArrow(g);
+export function returnArrow(g,{
+  x=g.v(3,4,4.5), y=g.v(6,7.5,9), bend=g.c+g.v(1.5,2,2.5),
+  radius=g.v(3.5,4.25,5), tail=g.v(6,7,8), wing=g.v(3,3.5,4.5),
+}={}){
+  const shaft=path(`M${x} ${y}H${bend}A${radius} ${radius} 0 0 1 ${bend} ${y+2*radius}H${tail}`);
+  return arrow([shaft],[[x+wing,y-wing],[x,y],[x+wing,y+wing]],g).reverse();
+}
 const rotated=(nodes,angle,c)=>nodes.map(([tag,attrs,children])=>[tag,{...attrs,transform:`rotate(${angle} ${c} ${c})`},...(children?[children]:[])]);
 // A shared centreline for solid, dashed and dotted line-style specimens.
 // Its default preserves the original minus drawing exactly.
@@ -55,12 +62,14 @@ export function chartBars(g,{tops=[g.v(8,10,12),g.v(3,4,4.5),g.v(6,7.5,9)]}={}) 
   const {c,v,r}=g,b=v(14,17.5,21),w=v(2.5,3,3.5),gap=v(2.25,2.5,3);
   return tops.map((t,i)=>rect(c-w*1.5-gap+i*(w+gap),t,w,b-t,Math.min(r,0.75)));
 }
-export function fileParts(g){
+export function fileParts(g,{captionTop}={}){
   const {s,v,r}=g, l=v(3.5,4.5,5.5), rr=s-l, t=v(2,2.5,3), b=s-t, f=v(3,3.5,4.5)+weightDelta(g)*v(2.4,1.6,1.2);
-  const shell=contour([[l,t],[rr-f,t],[rr,t+f],[rr,b],[l,b]],r,true);
+  const shoulder=[[l,t],[rr-f,t],[rr,t+f]];
+  const shell=contour([...shoulder,[rr,b],[l,b]],r,true);
   const fold=contour([[rr-f,t],[rr-f,t+f],[rr,t+f]],Math.min(r,0.6));
   if(weightDelta(g))fold[1]['stroke-width']=g.stroke-weightDelta(g)*.8;
-  return {shell,fold};
+  const header=captionTop===undefined?undefined:contour([[l,captionTop],...shoulder,[rr,captionTop]],r);
+  return {shell,fold,header,left:l,right:rr,bottom:b};
 }
 function file(g,text=false){
   const {s,v}=g,l=v(3.5,4.5,5.5),rr=s-l,{shell,fold}=fileParts(g);
@@ -126,7 +135,7 @@ export const coreDrawings={
   'chevron-right':g=>chevron(g),
   'chevron-down':g=>rotated(coreDrawings['chevron-right'](g),90,g.c),
   'arrow-up-right':g=>{const {s,v,tip}=g,a=v(4,5,6),b=s-a;return arrow([line(a,b,b,a)],[[a,a],[b,a],[b,b]],g);},
-  'undo':g=>{const {s,c,v,tip}=g,x=v(3,4,4.5),y=v(6,7.5,9),b=v(13,16,19);return arrow([path(`M${x} ${y}H${c+v(1.5,2,2.5)}A${v(3.5,4.25,5)} ${v(3.5,4.25,5)} 0 0 1 ${c+v(1.5,2,2.5)} ${b}H${v(6,7,8)}`)],[[x+v(3,3.5,4.5),y-v(3,3.5,4.5)],[x,y],[x+v(3,3.5,4.5),y+v(3,3.5,4.5)]],g).reverse();},
+  'undo':g=>returnArrow(g),
   'download':g=>{const {s,c,v,r,tip}=g,l=v(2.5,3,3.5),b=v(13.5,17,20.5),y=v(9,11,13),h=v(3,3.5,4.5);return [...arrow([line(c,v(2,2.5,3),c,y)],[[c-h,y-h],[c,y],[c+h,y-h]],g),contour([[l,b-v(3,3.5,4)],[l,b],[s-l,b],[s-l,b-v(3,3.5,4)]],r)];},
   'upload':g=>{const {s,c,v,r,tip}=g,l=v(2.5,3,3.5),b=v(13.5,17,20.5),y=v(2.5,3,3.5),h=v(3,3.5,4.5);return [...arrow([line(c,y,c,v(10,12,14.5))],[[c-h,y+h],[c,y],[c+h,y+h]],g),contour([[l,b-v(3,3.5,4)],[l,b],[s-l,b],[s-l,b-v(3,3.5,4)]],r)];},
   'plus':g=>plus(g),

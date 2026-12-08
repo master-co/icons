@@ -8,11 +8,29 @@ function coinStack(g, left, top, width, depth) {
   const seam=f.path(`M${left} ${top}A${r} 2.5 0 0 0 ${right} ${top}`);
   return {shell,nodes:enclosedDetails(shell,[seam],g)};
 }
+// The receipt and the cash actions share one S with a short stem at either end.
+export function dollarMark(path,line,cx,cy,scale=1){
+  const x=v=>cx+v*scale, y=v=>cy+v*scale;
+  const body=path(`M${x(3)} ${y(-2.25)}Q${x(3)} ${y(-3.25)} ${x(1)} ${y(-3.25)}H${x(-1)}`+
+    `Q${x(-3)} ${y(-3.25)} ${x(-3)} ${y(-1.625)}Q${x(-3)} ${cy} ${x(-1)} ${cy}H${x(1)}`+
+    `Q${x(3)} ${cy} ${x(3)} ${y(1.625)}Q${x(3)} ${y(3.25)} ${x(1)} ${y(3.25)}H${x(-1)}`+
+    `Q${x(-3)} ${y(3.25)} ${x(-3)} ${y(2.25)}`);
+  return [body,line(cx,y(-4.75),cx,y(-3.25)),line(cx,y(3.25),cx,y(4.75))];
+}
+export function banknote(g,{transaction=false}={}){
+  const f=figure(g);
+  const shell=f.rect(2.5,5.5,transaction?17.5:19,13);
+  // Shift the denomination into the uninterrupted part of the paper.
+  if(transaction){
+    const mark=dollarMark(f.path,f.line,8.9,12,g.v(.91,.89,.88));
+    // Keep both apertures open as the surrounding note gets heavier.
+    for(const [,attrs] of mark)attrs['stroke-width']=Math.min(g.stroke*.9,g.v(.85,1.05,1.25));
+    return [shell,...mark];
+  }
+  return [shell,f.circle(12,12,3),f.dot(6,12,g.stroke/2),f.dot(18,12,g.stroke/2)];
+}
 const commerce = {
-  banknote: (g) => {
-    const f = figure(g);
-    return [f.rect(2.5, 5.5, 19, 13), f.circle(12, 12, 3), f.dot(6, 12, g.stroke / 2), f.dot(18, 12, g.stroke / 2)];
-  },
+  banknote,
   coins: (g) => {
     const front=coinStack(g,10,14,11,4),back=coinStack(g,3,7,10,5.5);
     return knockout(back.nodes,front.nodes,g,{silhouettes:[front.shell]});

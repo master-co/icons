@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "date": "2026-11-24",
+  "date": "2026-12-03",
   "scope": "Craft 05 retained review plus individually reviewed Atlas additions",
-  "namedDrawings": 842,
-  "baseConcepts": 646,
+  "namedDrawings": 848,
+  "baseConcepts": 251,
   "statusMeaning": "工程檢查與 Codex 目視紀錄獨立；visually-reviewed-candidate 不等於使用者最終定案。",
   "userApproval": "pending",
-  "reviewCycle": "craft-05 + atlas-craft-01 + atlas-craft-02 + atlas-craft-03 + atlas-craft-04 + atlas-craft-06 soup form refinement + atlas-craft-05 + atlas-craft-07 + atlas-craft-08 + atlas-craft-09 + atlas-craft-10 + atlas-craft-11 + atlas-craft-12 sports simplicity refinement + atlas-craft-13 + atlas-craft-14 + atlas-craft-15 + atlas-craft-16 + atlas-craft-17 + atlas-craft-18 + atlas-craft-19 + atlas-craft-20 + atlas-craft-21 + atlas-craft-22 + atlas-craft-23 + atlas-craft-24 + atlas-craft-25 + atlas-craft-26 + atlas-craft-27 + atlas-craft-28 + atlas-craft-29 + atlas-craft-30 trumpet viewport correction + navigation-01 + menu-01 + reading-documents-01",
+  "reviewCycle": "craft-05 + atlas-craft-01 + atlas-craft-02 + atlas-craft-03 + atlas-craft-04 + atlas-craft-06 soup form refinement + atlas-craft-05 + atlas-craft-07 + atlas-craft-08 + atlas-craft-09 + atlas-craft-10 + atlas-craft-11 + atlas-craft-12 sports simplicity refinement + atlas-craft-13 + atlas-craft-14 + atlas-craft-15 + atlas-craft-16 + atlas-craft-17 + atlas-craft-18 + atlas-craft-19 + atlas-craft-20 + atlas-craft-21 + atlas-craft-22 + atlas-craft-23 + atlas-craft-24 + atlas-craft-25 + atlas-craft-26 + atlas-craft-27 + atlas-craft-28 + atlas-craft-29 + atlas-craft-30 trumpet viewport correction + navigation-01 + menu-01 + reading-documents-01 + business-01 + banknote-02 + banknote-03 + banknote-04",
   "baselineCommit": "5413d054",
   "reviewedNames": [
     "arrow-right",
@@ -849,9 +849,15 @@
     "arrow-big-right",
     "arrow-big-left",
     "book-read",
-    "contract"
+    "contract",
+    "banknote-in",
+    "banknote-refund",
+    "circle-partial",
+    "file-undo",
+    "file-pdf",
+    "file-spreadsheet"
   ],
-  "reviewSummary": "本輪新增翻頁閱讀與合約文件，精修多張圖片、首頁及文字檔案。每顆比對兩份固定來源、三種光學尺寸及角型，並檢視明暗與線寬兩端。",
+  "reviewSummary": "將入帳與退款的面額圓環改為 $，與金額收據共用字形。",
   "previousReview": "docs/refinement-ledger-before-craft-05.json",
   "icons": [
     {
@@ -94731,6 +94737,637 @@
       "userApproval": "pending",
       "beforeHash": null,
       "afterHash": "8b39882222f7d97a31453d281f8c0d4c444da7b9616cbf67093c59a552967d04"
+    },
+    {
+      "name": "banknote-in",
+      "concept": "banknote",
+      "purpose": "進入收款紀錄，或登錄已核對的款項。",
+      "recognitionCues": "直邊鈔票左側有 $，短箭頭由右上方進入票面。",
+      "confusableWith": [
+        "banknote",
+        "credit-card",
+        "banknote-refund"
+      ],
+      "sourceObservation": "與 Iconoir 收款符號及圖庫內的金額收據並列，採用同一個上下帶短豎的 $ 字形。",
+      "references": [
+        {
+          "name": "banknote-in",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/banknote-arrow-down.svg",
+          "localPath": "references/business-01/lucide-banknote-arrow-down.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/banknote-arrow-down.svg",
+          "sha256": "1f78b83dd9b1212fd461b866eba14371cedcaacce3c13c38e877853570a1562a",
+          "license": "ISC AND MIT",
+          "sourceName": "banknote-arrow-down",
+          "match": "structural",
+          "role": "comparison-only"
+        },
+        {
+          "name": "banknote-in",
+          "library": "Iconoir",
+          "repository": "iconoir-icons/iconoir",
+          "commit": "39834e3f193bc0cca2c36bebb6a650471977433d",
+          "path": "icons/regular/receive-dollars.svg",
+          "localPath": "references/business-01/iconoir-receive-dollars.svg",
+          "url": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/receive-dollars.svg",
+          "sha256": "a4c5cfbab760937cbec865a9f953ffc0168e4df88119ac49c1aad85cc9d88a69",
+          "license": "MIT",
+          "sourceName": "receive-dollars",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "局部符號需要單色輪廓以保留辨識細節。"
+        }
+      },
+      "change": {
+        "kind": "modified",
+        "reason": "將圓環換成收據家族的 $，依尺寸控制字重及開口。",
+        "before": {
+          "path": "references/banknote-04/master-before.json",
+          "variantsSha256": "ee1bd62abf4320b0cc88dde5a1c44fa385e977e2ad2282c05fa44ac673582fdd"
+        }
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2026-12-03",
+        "batch": "banknote-04",
+        "skillVersion": "0.5.20",
+        "variantsSha256": "a3dcd119c27b618ddde3074019870c555a6cfbe2cd0e8e2b8c43cd66249d30e6",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "previous-published-native-comparison",
+          "ink-components-and-counters-at-all-supported-weights",
+          "rectangular-original-native-comparison",
+          "dollar-mark-native-comparison"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/banknote-04/light-1x.png",
+            "sha256": "89debe5fe788d6cadee2984eea0cd9d48084e8064f87fbce5d9724367b1ec4fc"
+          },
+          {
+            "path": "docs/review/banknote-04/dark-1x.png",
+            "sha256": "ba7a09b55884425e591be1f3de4278c1dd506bab6e1715870a345caf07db14fe"
+          },
+          {
+            "path": "docs/review/banknote-04/light-2x.png",
+            "sha256": "517e8dd11a178ae512b713b1d72f3696d0a17b102c3a8e78253cb24910960830"
+          },
+          {
+            "path": "docs/review/banknote-04/dark-2x.png",
+            "sha256": "d530fa721ce46886df7b3fabced38eb0f9bd4d2a4f0c8a37d81c008ccdceba12"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": "ee1bd62abf4320b0cc88dde5a1c44fa385e977e2ad2282c05fa44ac673582fdd",
+      "afterHash": "a3dcd119c27b618ddde3074019870c555a6cfbe2cd0e8e2b8c43cd66249d30e6"
+    },
+    {
+      "name": "banknote-refund",
+      "concept": "banknote",
+      "purpose": "表示已退回的款項或營運後台的記錄退款入口。",
+      "recognitionCues": "紙鈔左側的 $ 與右下折返箭頭並列。",
+      "confusableWith": [
+        "banknote-in",
+        "undo",
+        "credit-card"
+      ],
+      "sourceObservation": "與 Tabler 的卡片退款、Material Design Icons 的鈔票退款並列，票內的 $ 交代金額，右下箭頭承擔折返方向。",
+      "references": [
+        {
+          "name": "banknote-refund",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/credit-card-refund.svg",
+          "localPath": "references/business-01/tabler-credit-card-refund.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/credit-card-refund.svg",
+          "sha256": "c596f49a74c0917f4a66df6678f3fbe72e946035d084e3d2e6900a2931180941",
+          "license": "MIT",
+          "sourceName": "credit-card-refund",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "library": "Material Design Icons",
+          "repository": "Templarian/MaterialDesign",
+          "commit": "2424e748e0cc63ab7b9c095a099b9fe239b737c0",
+          "path": "svg/cash-refund.svg",
+          "localPath": "references/business-01/mdi-cash-refund.svg",
+          "url": "https://github.com/Templarian/MaterialDesign/blob/2424e748e0cc63ab7b9c095a099b9fe239b737c0/svg/cash-refund.svg",
+          "license": "Apache-2.0",
+          "name": "banknote-refund",
+          "sourceName": "cash-refund",
+          "sha256": "dc6858244d49cfb268f211ad2fc145207b4f7dd7eeaee8f2d61c1927eb0ffb83",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "局部符號需要單色輪廓以保留辨識細節。"
+        }
+      },
+      "change": {
+        "kind": "modified",
+        "reason": "將面額圓環替換成與入帳共用的 $，沿用右下折返的構圖。",
+        "before": {
+          "path": "references/banknote-04/master-before.json",
+          "variantsSha256": "060b1d83ef56e4897a7bc9e34c637fe6d9aedaafc892100a0098e091139fe2a8"
+        }
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2026-12-03",
+        "batch": "banknote-04",
+        "skillVersion": "0.5.20",
+        "variantsSha256": "244cef3886c7bb3215677be13473a8a3e1bdb3dd01286b50ae2c2cc725aec538",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "previous-published-native-comparison",
+          "ink-components-and-counters-at-all-supported-weights",
+          "rectangular-original-native-comparison",
+          "dollar-mark-native-comparison"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/banknote-04/light-1x.png",
+            "sha256": "89debe5fe788d6cadee2984eea0cd9d48084e8064f87fbce5d9724367b1ec4fc"
+          },
+          {
+            "path": "docs/review/banknote-04/dark-1x.png",
+            "sha256": "ba7a09b55884425e591be1f3de4278c1dd506bab6e1715870a345caf07db14fe"
+          },
+          {
+            "path": "docs/review/banknote-04/light-2x.png",
+            "sha256": "517e8dd11a178ae512b713b1d72f3696d0a17b102c3a8e78253cb24910960830"
+          },
+          {
+            "path": "docs/review/banknote-04/dark-2x.png",
+            "sha256": "d530fa721ce46886df7b3fabced38eb0f9bd4d2a4f0c8a37d81c008ccdceba12"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": "060b1d83ef56e4897a7bc9e34c637fe6d9aedaafc892100a0098e091139fe2a8",
+      "afterHash": "244cef3886c7bb3215677be13473a8a3e1bdb3dd01286b50ae2c2cc725aec538"
+    },
+    {
+      "name": "circle-partial",
+      "concept": "circle",
+      "purpose": "在待處理與完成之間標示已有部分進度，數值另列。",
+      "recognitionCues": "右半圈完整，左側三段短弧沿用狀態圓半徑。",
+      "confusableWith": [
+        "circle-dashed",
+        "check-circle",
+        "contrast",
+        "loader"
+      ],
+      "sourceObservation": "Tabler 的半圈與虛邊提供構造依據。Lucide 的全虛圈作為尚未開始的對照。固定三段短弧可與等待狀態分辨。",
+      "references": [
+        {
+          "name": "circle-partial",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/progress.svg",
+          "localPath": "references/business-01/tabler-progress.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/progress.svg",
+          "sha256": "27521a23f3e9abd8978ead2e598ca322037b478e6a46cf7319e5d1190bbcec7f",
+          "license": "MIT",
+          "sourceName": "progress",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "circle-partial",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/circle-dashed.svg",
+          "localPath": "references/business-01/lucide-circle-dashed.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/circle-dashed.svg",
+          "sha256": "9b964be491a821be8ffd714baf3b94ca2d70af789bddcfc1bda6bde250d89187",
+          "license": "ISC AND MIT",
+          "sourceName": "circle-dashed",
+          "match": "family",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": true,
+          "reason": "三段獨立弧線保留尚未完成的區段。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "局部符號需要單色輪廓以保留辨識細節。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "沿用狀態圈母型的中心與半徑，依尺寸和筆畫重新分配左側三段弧長及首尾留白。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2026-12-03",
+        "batch": "business-01",
+        "skillVersion": "0.5.20",
+        "variantsSha256": "cb531c5253f84d799ecb8cf328de64186e61529bbaccc29a1caeb5588e2ed954",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/business-01/light-1x.png",
+            "sha256": "b7cb999ad705487febe6782853b91a8d51d4dbadaadc3548663cfe8daee6880d"
+          },
+          {
+            "path": "docs/review/business-01/dark-1x.png",
+            "sha256": "84f41ea154cb6c25aa0297510c632496682c5d2b324a0a380076419dabc5c134"
+          },
+          {
+            "path": "docs/review/business-01/light-2x.png",
+            "sha256": "32f67142f1b964b174918ee27e21f680f41ff5d5ce9a7e035ed2be27467dac5c"
+          },
+          {
+            "path": "docs/review/business-01/dark-2x.png",
+            "sha256": "e678f8af2e62360204a0ca0cd1eca505c6cc517b3bc8f134f2a600b62cfa6d2f"
+          },
+          {
+            "path": "docs/review/business-01/context.png",
+            "sha256": "0e4749e0914c585cd2dd1f78c79317826187d99c0ce1f01e2d108143e4e86e6b"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "cb531c5253f84d799ecb8cf328de64186e61529bbaccc29a1caeb5588e2ed954"
+    },
+    {
+      "name": "file-undo",
+      "concept": "file",
+      "purpose": "在文件歷程或狀態篩選中標示發送方撤回。",
+      "recognitionCues": "文件保留折角，左下方的箭桿向文件外折返。",
+      "confusableWith": [
+        "file-x",
+        "undo",
+        "contract"
+      ],
+      "sourceObservation": "Tabler 的直箭頭容易被讀為移出；Material Design Icons 的彎箭頭保留折返。把彎部移到紙外，16px 的折角仍可辨認。",
+      "references": [
+        {
+          "name": "file-undo",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/file-arrow-left.svg",
+          "localPath": "references/business-01/tabler-file-arrow-left.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/file-arrow-left.svg",
+          "sha256": "449b1ef2d60fdff968c6f2dc088e7f4acbdfb6edf22c102e7c72cec1351f6332",
+          "license": "MIT",
+          "sourceName": "file-arrow-left",
+          "match": "structural",
+          "role": "comparison-only"
+        },
+        {
+          "library": "Material Design Icons",
+          "repository": "Templarian/MaterialDesign",
+          "commit": "2424e748e0cc63ab7b9c095a099b9fe239b737c0",
+          "path": "svg/file-undo-outline.svg",
+          "localPath": "references/business-01/mdi-file-undo-outline.svg",
+          "url": "https://github.com/Templarian/MaterialDesign/blob/2424e748e0cc63ab7b9c095a099b9fe239b737c0/svg/file-undo-outline.svg",
+          "license": "Apache-2.0",
+          "name": "file-undo",
+          "sourceName": "file-undo-outline",
+          "sha256": "0b5d21f6ede1dda36e1138c542d57dd6a18d273eea779bbf83917c7666eee58b",
+          "match": "structural",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "局部符號需要單色輪廓以保留辨識細節。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "直接取用文件與折返箭頭母型，將左下紙邊依實際箭頭與內孔遮擋，保留紙張右側。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2026-12-03",
+        "batch": "business-01",
+        "skillVersion": "0.5.20",
+        "variantsSha256": "bc851187411ff834aeb73e0a3ddfb5a3e32aaaa683db8d2a250c3d856d4f3e88",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/business-01/light-1x.png",
+            "sha256": "b7cb999ad705487febe6782853b91a8d51d4dbadaadc3548663cfe8daee6880d"
+          },
+          {
+            "path": "docs/review/business-01/dark-1x.png",
+            "sha256": "84f41ea154cb6c25aa0297510c632496682c5d2b324a0a380076419dabc5c134"
+          },
+          {
+            "path": "docs/review/business-01/light-2x.png",
+            "sha256": "32f67142f1b964b174918ee27e21f680f41ff5d5ce9a7e035ed2be27467dac5c"
+          },
+          {
+            "path": "docs/review/business-01/dark-2x.png",
+            "sha256": "e678f8af2e62360204a0ca0cd1eca505c6cc517b3bc8f134f2a600b62cfa6d2f"
+          },
+          {
+            "path": "docs/review/business-01/context.png",
+            "sha256": "0e4749e0914c585cd2dd1f78c79317826187d99c0ce1f01e2d108143e4e86e6b"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "bc851187411ff834aeb73e0a3ddfb5a3e32aaaa683db8d2a250c3d856d4f3e88"
+    },
+    {
+      "name": "file-pdf",
+      "concept": "file",
+      "purpose": "在混合附件縮圖與圖片不足的閱讀器中辨認 PDF 文件。",
+      "recognitionCues": "文件折角下方保留獨立的 P、D、F 三個字形。",
+      "confusableWith": [
+        "file",
+        "file-text",
+        "file-spreadsheet"
+      ],
+      "sourceObservation": "Tabler 與 Hugeicons 均把檔種字樣放在文件下緣。沿用 Tabler 的開底紙面構圖，重新繪製字形並保留 P、D 的內孔。",
+      "references": [
+        {
+          "name": "file-pdf",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/file-type-pdf.svg",
+          "localPath": "references/business-01/tabler-file-type-pdf.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/file-type-pdf.svg",
+          "sha256": "36ef668b02762697eb2d3e360ec13580651908ded26c08facfe3b99fc96ccebf",
+          "license": "MIT",
+          "sourceName": "file-type-pdf",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "file-pdf",
+          "library": "Hugeicons Free",
+          "repository": "hugeicons/hugeicons",
+          "commit": "834e28d965946c1ee60d080027fe9dae4adc58d0",
+          "path": "icons/pdf-01.svg",
+          "localPath": "references/business-01/hugeicons-free-pdf-01.svg",
+          "url": "https://github.com/hugeicons/hugeicons/blob/834e28d965946c1ee60d080027fe9dae4adc58d0/icons/pdf-01.svg",
+          "sha256": "15f58e6078fa36b948c8fa50eed746a955403f5008f4b1c10eb71e3b7d3ecf97",
+          "license": "MIT",
+          "sourceName": "pdf-01",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "局部符號需要單色輪廓以保留辨識細節。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "在原生文件肩線下留出整行字寬，限制字幹最粗線寬，讓三個字母在最小尺寸保持分離。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2026-12-03",
+        "batch": "business-01",
+        "skillVersion": "0.5.20",
+        "variantsSha256": "e5213f5a85106b3ae34be00f0cc2fedb7f1e7d54e394b20de2b4114f8d08ac33",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/business-01/light-1x.png",
+            "sha256": "b7cb999ad705487febe6782853b91a8d51d4dbadaadc3548663cfe8daee6880d"
+          },
+          {
+            "path": "docs/review/business-01/dark-1x.png",
+            "sha256": "84f41ea154cb6c25aa0297510c632496682c5d2b324a0a380076419dabc5c134"
+          },
+          {
+            "path": "docs/review/business-01/light-2x.png",
+            "sha256": "32f67142f1b964b174918ee27e21f680f41ff5d5ce9a7e035ed2be27467dac5c"
+          },
+          {
+            "path": "docs/review/business-01/dark-2x.png",
+            "sha256": "e678f8af2e62360204a0ca0cd1eca505c6cc517b3bc8f134f2a600b62cfa6d2f"
+          },
+          {
+            "path": "docs/review/business-01/context.png",
+            "sha256": "0e4749e0914c585cd2dd1f78c79317826187d99c0ce1f01e2d108143e4e86e6b"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "e5213f5a85106b3ae34be00f0cc2fedb7f1e7d54e394b20de2b4114f8d08ac33"
+    },
+    {
+      "name": "file-spreadsheet",
+      "concept": "file",
+      "purpose": "在附件檢視中辨認試算表，包括 XLSX、ODS 及 CSV。",
+      "recognitionCues": "折角紙張的側邊及底邊同時作為四個儲存格的邊框。",
+      "confusableWith": [
+        "file",
+        "table",
+        "file-pdf"
+      ],
+      "sourceObservation": "Lucide 用短橫分欄；Tabler 在紙內套一個方格。讓格線接入原有紙框，使 16px 的四個儲存格仍有開口。",
+      "references": [
+        {
+          "name": "file-spreadsheet",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/file-spreadsheet.svg",
+          "localPath": "references/business-01/lucide-file-spreadsheet.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/file-spreadsheet.svg",
+          "sha256": "69960bb43dec3b66f0d1c2dd26c2f637a10540b8bea4ffb90f8764a8404016a0",
+          "license": "ISC AND MIT",
+          "sourceName": "file-spreadsheet",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "file-spreadsheet",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/file-spreadsheet.svg",
+          "localPath": "references/business-01/tabler-file-spreadsheet.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/file-spreadsheet.svg",
+          "sha256": "c4d168ee16aa5afd0afbf3eee4ec4e4c62de7b9c2bca66237e935d75967e2197",
+          "license": "MIT",
+          "sourceName": "file-spreadsheet",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "紙鈔、文件、字樣和箭桿採用連續墨線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "使用透明留白區分輪廓，在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "局部符號需要單色輪廓以保留辨識細節。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "保留文件母型與折角，四格共享紙邊及底線。格線在外框內側收筆，依線寬調整表頭位置。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2026-12-03",
+        "batch": "business-01",
+        "skillVersion": "0.5.20",
+        "variantsSha256": "31ca24475e5f5df1e2db85aa8e96e2f2d64d0f734c8cadae3f84e80a740b2e69",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/business-01/light-1x.png",
+            "sha256": "b7cb999ad705487febe6782853b91a8d51d4dbadaadc3548663cfe8daee6880d"
+          },
+          {
+            "path": "docs/review/business-01/dark-1x.png",
+            "sha256": "84f41ea154cb6c25aa0297510c632496682c5d2b324a0a380076419dabc5c134"
+          },
+          {
+            "path": "docs/review/business-01/light-2x.png",
+            "sha256": "32f67142f1b964b174918ee27e21f680f41ff5d5ce9a7e035ed2be27467dac5c"
+          },
+          {
+            "path": "docs/review/business-01/dark-2x.png",
+            "sha256": "e678f8af2e62360204a0ca0cd1eca505c6cc517b3bc8f134f2a600b62cfa6d2f"
+          },
+          {
+            "path": "docs/review/business-01/context.png",
+            "sha256": "0e4749e0914c585cd2dd1f78c79317826187d99c0ce1f01e2d108143e4e86e6b"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "31ca24475e5f5df1e2db85aa8e96e2f2d64d0f734c8cadae3f84e80a740b2e69"
     }
   ],
   "additions": {
@@ -95717,6 +96354,53 @@
       ],
       "previousReview": "references/reading-documents-01/previous-reviews.json",
       "evidence": "docs/review/reading-documents-01/index.html"
+    },
+    {
+      "cycle": "business-01",
+      "date": "2026-12-03",
+      "added": [
+        "banknote-in",
+        "banknote-refund",
+        "circle-partial",
+        "file-undo",
+        "file-pdf",
+        "file-spreadsheet"
+      ],
+      "modified": [],
+      "evidence": "docs/review/business-01/index.html"
+    },
+    {
+      "cycle": "banknote-02",
+      "date": "2026-12-03",
+      "added": [],
+      "modified": [
+        "banknote-in",
+        "banknote-refund"
+      ],
+      "previousReview": "references/banknote-02/previous-reviews.json",
+      "evidence": "docs/review/banknote-02/index.html"
+    },
+    {
+      "cycle": "banknote-03",
+      "date": "2026-12-03",
+      "added": [],
+      "modified": [
+        "banknote-in",
+        "banknote-refund"
+      ],
+      "previousReview": "references/banknote-03/previous-reviews.json",
+      "evidence": "docs/review/banknote-03/index.html"
+    },
+    {
+      "cycle": "banknote-04",
+      "date": "2026-12-03",
+      "added": [],
+      "modified": [
+        "banknote-in",
+        "banknote-refund"
+      ],
+      "previousReview": "references/banknote-04/previous-reviews.json",
+      "evidence": "docs/review/banknote-04/index.html"
     }
   ],
   "rebuild": {

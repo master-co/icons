@@ -1,5 +1,5 @@
 import {enclosedDetails,exteriorDetails,knockout} from '../occlusion.mjs';
-import {commerce} from '../families/commerce.mjs';
+import {commerce,dollarMark} from '../families/commerce.mjs';
 import {mark} from '../families/shared.mjs';
 
 export function scale({g,p,l}){
@@ -33,6 +33,5 @@ export function cashRegister({g,o,l,r,d}){
 }
 export function receiptDollar({g,p,l}){
  const shell=commerce.receipt(g)[0];
- const dollar=p('M15 9Q15 8 13 8H11Q9 8 9 9.625Q9 11.25 11 11.25H13Q15 11.25 15 12.875Q15 14.5 13 14.5H11Q9 14.5 9 13.5');
- return [shell,dollar,l(12,6.5,12,8),l(12,14.5,12,16)];
+ return [shell,...dollarMark(p,l,12,11.25)];
 }
