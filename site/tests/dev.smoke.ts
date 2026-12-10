@@ -79,9 +79,14 @@ test('icon aliases permanently redirect to the canonical page in both languages'
 
 test('development serves the crawl entrypoints and the guide share image',async({request})=>{
  expect((await (await request.get('/robots.txt')).text())).toContain('/sitemap.xml')
- const sitemap=await request.get('/sitemap.xml')
+ const index=await request.get('/sitemap.xml')
+ expect(index.headers()['content-type']).toContain('xml')
+ expect(await index.text()).toContain('/sitemap-tw.xml</loc>')
+ const sitemap=await request.get('/sitemap-tw.xml')
  expect(sitemap.headers()['content-type']).toContain('xml')
- expect(await sitemap.text()).toContain('/tw/icons/search</loc>')
+ const xml=await sitemap.text()
+ expect(xml).toContain('/tw/icons/search</loc>')
+ expect(xml).not.toContain('/ja/icons/search</loc>')
  const image=await request.get('/api/og-image?pathname=/guide/react')
  expect(image.headers()['content-type']).toContain('image/png')
 })

@@ -19,13 +19,22 @@ test('built sitemap, canonical URLs, language pairs, sharing images and name ind
  expect(robots.headers()['content-type']).toContain('text/plain')
  const sitemapAddress=(await robots.text()).match(/^Sitemap: (.+)$/m)?.[1]
  const origin=new URL(sitemapAddress!).origin
- const sitemap=await request.get('/sitemap.xml')
- expect(sitemap.headers()['content-type']).toContain('xml')
- const urls=[...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]).sort()
+ const locations=(xml:string)=>[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1])
+ const index=await request.get('/sitemap.xml')
+ expect(index.headers()['content-type']).toContain('xml')
+ const indexXml=await index.text()
+ expect(indexXml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+ expect(locations(indexXml)).toEqual(locales.map(locale=>`${origin}/sitemap-${locale}.xml`))
  const routes=['','/icons',...guideSlugs.map(slug=>'/guide/'+slug),...canonicalIcons.map(icon=>'/icons/'+icon.name)]
- const editions=locales.map(locale=>({lang:languageOf(locale),prefix:locale==='en'?'':'/'+locale}))
- const expected=editions.flatMap(({prefix})=>routes.map(route=>origin+((prefix+route)||'/'))).sort()
- expect(urls).toEqual(expected)
+ const editions=locales.map(locale=>({locale,lang:languageOf(locale),prefix:locale==='en'?'':'/'+locale}))
+ for(const {locale,prefix} of editions){
+  const sitemap=await request.get(`/sitemap-${locale}.xml`)
+  expect(sitemap.headers()['content-type']).toContain('xml')
+  const xml=await sitemap.text()
+  expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
+  // Each edition's sitemap lists exactly that edition's canonical pages.
+  expect(locations(xml).sort()).toEqual(routes.map(route=>origin+((prefix+route)||'/')).sort())
+ }
 
  const redirects=(await readFile(join(out,'_redirects'),'utf8')).split(/\r?\n/)
  const pngs=new Set<string>()
