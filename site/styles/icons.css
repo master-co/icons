@@ -45,8 +45,8 @@
  .master-grid { display:grid; gap:.375rem; }
  .master-row { display:grid; grid-template-columns:4.5rem repeat(3,minmax(0,1fr)); gap:.375rem; align-items:center; font-size:.75rem; }
  .master-cell { min-width:0; }
- .copy-status { font-size:.75rem; color:var(--color-text-muted); }
- .copy-status:empty { display:none; }
+ .icons-copy-status { font-size:.75rem; color:var(--color-text-muted); }
+ .icons-copy-status:empty { display:none; }
  @media (hover:hover) { .explorer-tile:hover { background:var(--color-surface-chip); } }
  @media (prefers-reduced-motion:reduce) { .explorer-tile { transition:none; } }
  @media (forced-colors:active) { .explorer-icon { color:CanvasText; } .explorer-tile { border:1px solid ButtonText; } }

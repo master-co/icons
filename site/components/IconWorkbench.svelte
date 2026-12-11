@@ -70,6 +70,6 @@
    <a class="btn" href={download} download={name+'.svg'}>{copy['Download SVG']}</a>
    <button type="button" class="btn btn-primary" onclick={copyCode}>{copy['Copy '+formatLabels[format]]}</button>
   </div>
-  <p class="copy-status" role="status">{message}</p>
+  <p class="icons-copy-status" role="status">{message}</p>
  </div>
 </div>

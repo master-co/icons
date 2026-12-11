@@ -279,7 +279,7 @@
  </div>
  {#if artwork&&definition}
   <footer class="dialog-footer">
-   <p class="copy-status w-full" role="status">{notice}</p>
+   <p class="icons-copy-status w-full" role="status">{notice}</p>
    <a class="btn" href={download} download={`${artwork.name}.svg`}><DownloadIcon />{t('Download SVG')}</a>
    <button type="button" class="btn btn-primary" aria-label={t(`Copy ${formatLabels[format]}`)} onclick={()=>copyText(snippet)}>{#if notice===t('Copied')}<CheckIcon />{t('Copied')}{:else}<CopyIcon />{t(`Copy ${formatLabels[format]}`)}{/if}</button>
   </footer>
