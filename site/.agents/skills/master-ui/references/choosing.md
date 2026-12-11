@@ -96,10 +96,11 @@ Read the row that matches the job, then the contract of the component it names.
 | Many records with the same columns, compared down a column | `table` |
 | Records as rows with media, words and an action | `list` |
 | The facts about one thing | `data-list` |
+| A value the reader carries elsewhere: an id, a key, a command | `copy` on a button that names the value's element, or holds the value itself |
 | One figure and how it moved | `stat` |
 | What something costs, with its currency and its period | `price` |
-| Values compared, followed over time or read as parts of a whole: lines, areas, bars, a pie, a donut, rings, a radar, a scatter | `chart`, written from series by the `chart` behavior, by `chartMarkup()` on a server or by the framework component |
-| What a total is made of, as parts of one bar | `breakdown` |
+| Values compared, followed over time or read as parts of a whole: lines, areas, bars, a pie, a donut, rings, a radar, a scatter | `chart`, written from series by the `chart` behavior, by `chartMarkup()` on a server or by the framework component; `select: true` when a point opens what it stands for |
+| What a total is made of, as parts of one bar | `breakdown`; `breakdown-ascending` for parts in an order that grows worse (ages, severities), and each `breakdown-label` a `<button aria-pressed>` when a part filters what is under it |
 | Many small numbers over time or a grid | `heatmap` |
 | A service's days, each up, degraded or down | `uptime` |
 | Events in order | `timeline` |
@@ -131,4 +132,4 @@ Read the row that matches the job, then the contract of the component it names.
 
 ## It is not a component
 
-Where regions go and what scrolls is a layout: the frames `page` and `shell`, and `auto-grid`, `bento`, `masonry`, `breakout`, `sticky-stack` and `form`, are the only layout classes, and everything else is utilities. A stretch of a page with a purpose (a hero, a pricing table, a sign-in card) is a block: copy its markup. Do not invent a class for either.
+Where regions go and what scrolls is a layout: the frames `page` and `shell`, and `auto-grid`, `bento`, `masonry`, `breakout`, `sticky-stack`, `sticky-foot` and `form`, are the only layout classes, and everything else is utilities. A stretch of a page with a purpose (a hero, a pricing table, a sign-in card) is a block: copy its markup. Do not invent a class for either.
