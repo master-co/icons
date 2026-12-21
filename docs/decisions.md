@@ -1,3 +1,30 @@
+# Filled 01：具名實心狀態，不開整庫 solid 樣式 · 2026-12-22
+
+Alpha 決策寫的是「solid 要等母型穩定」。這一輪重新評估，結論是：**現在就做，但只做具名的 `-filled` 狀態圖稿，不開整庫的 solid 樣式軸**。第一批 10 顆：play、pause、stop、skip-back、skip-forward、record、heart、star、bookmark 的 `-filled` 版，以及新的 outline `record`。審稿圖版見 [filled-01](review/filled-01/index.html)。
+
+為什麼現在做：
+
+- 這批母型已穩定。play、pause、stop、skip 自 ui-v1 後沒有再改形；heart、star、bookmark 經過 Craft 01–05 已定案。實心版是從母型推導出來的，母型不改，實心版就不會漂移。
+- 有真實的消費端需求。Master UI 的 Player、waveform、video hero、card、transcript 與 AI chat 的停止鈕，都在 outline 根元素加 `fill="currentColor"` 自己填實，約 110 處。這種做法有四個可見缺陷：半透明 currentColor 下填色與描邊內半圈重疊兩次上色，出現較深的內框（見[半透明圖版](review/filled-01/translucent.png)）；根元素的 fill 也會填到開放路徑，例如音量聲波會變成弦月；CSS 改 `stroke-width` 會改變實心外形；圖示庫沒有對應名稱，消費端的 icons lock 無法驗證這是哪一顆實心圖。
+
+為什麼不開整庫 solid 軸：多數圖示的實心版必須重新設計內部訊號（遮擋淨空、內孔、部件分離），不能只把輪廓填滿；約 1,000 名稱 × 9 變體再翻倍，逐顆審稿的門檻守不住。只有少數圖示支援的 `variant` 選項，會在其他圖示上丟錯或悄悄退回 outline，對 API 更糟。如果日後真的要做整庫 solid，已命名的 `-filled` 圖稿可以直接當成那一軸的資料。
+
+| 決策 | 原因 | 代價／回頭條件 |
+| --- | --- | --- |
+| 名稱用 `<outline>-filled`，例如 `play-filled`、`PlayFilledIcon`、`svg/24/soft/play-filled.svg` | 狀態形容詞，與 `-off`、`-check` 並列；個別 export 可 tree-shake | 每顆實心版都是一個公開名稱，只能新增不能改名 |
+| 不用 `-fill` | 與填色工具（油漆桶、填滿色彩）語意相撞 | — |
+| 不用 `-solid` | 本庫的 solid 已指線型（stroke-style 的實線） | — |
+| 不用與 `rounded` 並列的 `solid` 資料夾 | 那一層是角型軸；實心圖仍需 sharp／soft／rounded，放進角型槽會失去角型，`corner` 選項也會失去意義 | — |
+| catalog 以 `styleOf` 指向 outline，概念數不變 | 與品牌 `-outline` 同一個機制；搜尋與分類跟著 outline | 每個 `-filled` 必須有 outline 本名；沒有本名就不新增實心版 |
+| 實心面 = outline 在同一角型、同一線寬的實際描邊外緣 | 切換狀態時外形不跳動；外緣與 outline 逐點一致 | 實心版的視覺密度必然高於 outline，這是狀態差異本身 |
+| 開放描邊保留原線寬（skip 的停止桿） | 與 outline 同重；`strokeWidth` 仍有意義 | 停止桿在實心三角旁看起來較細，屬刻意保留 |
+| 單一填色、`stroke="none"` | 半透明色不疊色，CSS 線寬不改外形 | — |
+| `record` 新增為 outline 概念 | 與 stop 對 square 的關係相同：媒體控制的尺度，在各格線取 circle 與 square 的比例（12/11、15/14、18/17） | outline record 主要是實心版的本名；單獨使用時與 circle 只差尺度 |
+
+三種格線的畫法：16 格 stroke 1，實心外緣比中心線外擴 0.5；20 格 1.25，外擴 0.625；24 格 1.5，外擴 0.75。soft／rounded 的圓角半徑 = 母型圓角 + 半線寬（例如 24 soft 的 stop 是 1.5 + 0.75 = 2.25）；凹角（bookmark 的缺口）半徑 = 母型半徑 − 半線寬；sharp 保留斜接尖角（miter limit 3）。自訂 `strokeWidth` 時，實心外緣依所選線寬重算，範圍與 outline 相同。pause 兩桿的間隙由 outline 的墨線間距決定：16 為 1.67、20 為 2.08、24 為 2.5。`tests/filled.test.mjs` 在三尺寸、三角型與每個支援線寬，確認實心面與 outline 描邊外緣相差不到 0.01 單位，且沒有重疊上色。
+
+來源限制：本輪沒有下載新的對照檔。每顆以 repository 內已固定 commit 的 Tabler 與 Lucide 同概念 outline 對照（record 用 circle 與 stop），在 manifest 標為 structural／structure／family，不宣稱同語意實心對照。實心規則由本庫自己的 outline 外緣推導，heart-filled 與 star-filled 沿用 heart、star 的 Hugeicons 研究重繪聲明。
+
 # Layers 01：Lucide 式薄片構造
 
 只重畫 layers：修正頂層圓角退縮，補齊下層短弧，維持三層可見寬度。審查偏差及 skill v0.5.1 的改進見 [本輪紀錄](layers-01.md)。其餘279顆包含前輪四顆淨空試作均保留。
@@ -29,7 +56,7 @@
 | 決策 | 原因 | 代價／回頭條件 |
 | --- | --- | --- |
 | 先服務通用 Web / App UI | 能用真實按鈕、表格、側欄驗證 | 不追求插畫、品牌、專業垂直領域覆蓋 |
-| 單一 outline、微圓預設 | 集中調整比例、間距、重量 | solid / 多字重要等母型穩定 |
+| 單一 outline、微圓預設 | 集中調整比例、間距、重量 | solid / 多字重要等母型穩定；2026-12-22 起改為具名 `-filled` 狀態，見 Filled 01 |
 | 3 圓角 × 3 尺寸 | 預設有限，可逐個審稿；原生小尺寸有價值 | 48 概念已是 432 變體；300 概念會成為 2700 變體 |
 | 不開放連續 radius | 任意插值無法保證尖角、內孔、modifier 不碰撞 | 若未來要動畫，需要兼容路徑拓撲與中間態審稿 |
 | 建置時幾何，runtime 選預製圖稿 | 可重現、SVG 可直接使用、沒有瀏覽器路徑計算成本 | 動態入口每圖含九份；固定入口用來控制體積 |
