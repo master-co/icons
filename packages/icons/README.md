@@ -117,6 +117,10 @@ Unlabeled icons are decorative (`aria-hidden`). `label` adds `role="img"` and an
 
 This core package exports data, the SVG renderer, the catalog (`@master/icons/catalog`) and SVG files. Framework components live in the separate `@master/icons-*` packages. Research references and review tools are not distributed in this package.
 
+## Filled states
+
+Play, pause, stop, skip-back, skip-forward, record, heart, star and bookmark also have a filled state named `<icon>-filled`, for example `PlayFilledIcon` and `@master/icons/svg/20/soft/play-filled.svg`. Use it for the active or on state and the outline for the resting one. A filled state fills its outline at the outline's own edge for the same size, corner and stroke width, so toggling between the two never changes the icon's footprint; an open stroke, such as the bar of a skip control, keeps the outline's weight. Each area is painted once, so a translucent color stays even. Do not fill an outline with `fill="currentColor"` instead.
+
 ## Brand icons
 
 Brand icons use the `brand-` prefix, for example `BrandMasterIcon`, `BrandGithubIcon`, and `BrandFigmaIcon`. Import them from the same framework and fixed-size entries as UI icons. OpenAI and ChatGPT expose two names for the same official Blossom. They inherit `currentColor`; corner and stroke settings preserve the original silhouette, while the 18 `-outline` versions, such as `BrandGithubOutlineIcon`, accept `strokeWidth`. The 16 / 20 / 24 masters adjust placement and occupied size, not the trademark geometry. Brand names and marks belong to their respective owners.
@@ -137,7 +141,7 @@ The bundled [third-party notices](./THIRD_PARTY_NOTICES.md) identify individual 
 
 Each notice applies to the listed drawings at every size, corner and stroke width. Include the applicable notices when redistributing individual files.
 
-`arrow-right`, `bell`, `calendar`, `chart-waterfall`, `check`, `crane-truck`, `drill`, `drum`, `dumbbell`, `file-text`, `fishing-hook`, `flask-round`, `folder`, `hair-dryer`, `heart`, `home`, `hotspot`, `incognito`, `kettlebell`, `lungs`, `milk`, `mushroom`, `orbit`, `plus-minus`, `pocket-knife`, `podcast`, `receipt-dollar`, `screen-rotate`, `search`, `settings`, `star`, `tape-measure`, `tennis-racket`, `transmission-tower`, `user`, `vacuum-cleaner`, `wheelchair`
+`arrow-right`, `bell`, `calendar`, `chart-waterfall`, `check`, `crane-truck`, `drill`, `drum`, `dumbbell`, `file-text`, `fishing-hook`, `flask-round`, `folder`, `hair-dryer`, `heart`, `heart-filled`, `home`, `hotspot`, `incognito`, `kettlebell`, `lungs`, `milk`, `mushroom`, `orbit`, `plus-minus`, `pocket-knife`, `podcast`, `receipt-dollar`, `screen-rotate`, `search`, `settings`, `star`, `star-filled`, `tape-measure`, `tennis-racket`, `transmission-tower`, `user`, `vacuum-cleaner`, `wheelchair`
 
 ```text
 MIT License

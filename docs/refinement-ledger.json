@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "date": "2026-12-03",
+  "date": "2026-12-22",
   "scope": "Craft 05 retained review plus individually reviewed Atlas additions",
-  "namedDrawings": 848,
-  "baseConcepts": 251,
+  "namedDrawings": 858,
+  "baseConcepts": 252,
   "statusMeaning": "工程檢查與 Codex 目視紀錄獨立；visually-reviewed-candidate 不等於使用者最終定案。",
   "userApproval": "pending",
-  "reviewCycle": "craft-05 + atlas-craft-01 + atlas-craft-02 + atlas-craft-03 + atlas-craft-04 + atlas-craft-06 soup form refinement + atlas-craft-05 + atlas-craft-07 + atlas-craft-08 + atlas-craft-09 + atlas-craft-10 + atlas-craft-11 + atlas-craft-12 sports simplicity refinement + atlas-craft-13 + atlas-craft-14 + atlas-craft-15 + atlas-craft-16 + atlas-craft-17 + atlas-craft-18 + atlas-craft-19 + atlas-craft-20 + atlas-craft-21 + atlas-craft-22 + atlas-craft-23 + atlas-craft-24 + atlas-craft-25 + atlas-craft-26 + atlas-craft-27 + atlas-craft-28 + atlas-craft-29 + atlas-craft-30 trumpet viewport correction + navigation-01 + menu-01 + reading-documents-01 + business-01 + banknote-02 + banknote-03 + banknote-04",
+  "reviewCycle": "craft-05 + atlas-craft-01 + atlas-craft-02 + atlas-craft-03 + atlas-craft-04 + atlas-craft-06 soup form refinement + atlas-craft-05 + atlas-craft-07 + atlas-craft-08 + atlas-craft-09 + atlas-craft-10 + atlas-craft-11 + atlas-craft-12 sports simplicity refinement + atlas-craft-13 + atlas-craft-14 + atlas-craft-15 + atlas-craft-16 + atlas-craft-17 + atlas-craft-18 + atlas-craft-19 + atlas-craft-20 + atlas-craft-21 + atlas-craft-22 + atlas-craft-23 + atlas-craft-24 + atlas-craft-25 + atlas-craft-26 + atlas-craft-27 + atlas-craft-28 + atlas-craft-29 + atlas-craft-30 trumpet viewport correction + navigation-01 + menu-01 + reading-documents-01 + business-01 + banknote-02 + banknote-03 + banknote-04 + filled-01",
   "baselineCommit": "5413d054",
   "reviewedNames": [
     "arrow-right",
@@ -855,9 +855,19 @@
     "circle-partial",
     "file-undo",
     "file-pdf",
-    "file-spreadsheet"
+    "file-spreadsheet",
+    "record",
+    "play-filled",
+    "pause-filled",
+    "stop-filled",
+    "skip-back-filled",
+    "skip-forward-filled",
+    "record-filled",
+    "heart-filled",
+    "star-filled",
+    "bookmark-filled"
   ],
-  "reviewSummary": "將入帳與退款的面額圓環改為 $，與金額收據共用字形。",
+  "reviewSummary": "新增媒體控制與開關狀態的 -filled 實心圖稿，以及錄製圓 record。實心面沿 outline 的描邊外緣推導，開放描邊保留原線寬；對照只用 repository 內已固定的 outline 來源。",
   "previousReview": "docs/refinement-ledger-before-craft-05.json",
   "icons": [
     {
@@ -95368,6 +95378,1199 @@
       "userApproval": "pending",
       "beforeHash": null,
       "afterHash": "31ca24475e5f5df1e2db85aa8e96e2f2d64d0f734c8cadae3f84e80a740b2e69"
+    },
+    {
+      "name": "record",
+      "concept": "record",
+      "purpose": "開始錄音、錄影或螢幕錄製的控制項，與 stop 成對出現。",
+      "recognitionCues": "媒體控制尺度的單一圓，與 stop 的方塊重量相當，比 circle 小。",
+      "confusableWith": [
+        "circle",
+        "radio",
+        "stop",
+        "vinyl-record"
+      ],
+      "sourceObservation": "沒有固定同語意的錄製原稿（本輪不下載）。Tabler、Lucide 的 circle 作構造參考，Tabler player-stop 作媒體尺度參考；半徑取各格線 circle 對 square 的比例套到 stop 的邊長。",
+      "references": [
+        {
+          "name": "record",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/circle.svg",
+          "localPath": "references/ui-v1/tabler-circle.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/circle.svg",
+          "license": "MIT",
+          "sha256": "d7e7e7ec68e225eabf75483881ce12a290a746d0e4ebb56b874c05e068438d0b",
+          "sourceName": "circle",
+          "match": "structure",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "record",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/circle.svg",
+          "localPath": "references/ui-v1/lucide-circle.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/circle.svg",
+          "license": "ISC AND MIT",
+          "sha256": "3a991bd47beaf9874fba6fdf87bbba442970a89b5e6aa391558bc8b0a00a0513",
+          "sourceName": "circle",
+          "match": "structure",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "record",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-stop.svg",
+          "localPath": "references/ui-v1/tabler-player-stop.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-stop.svg",
+          "license": "MIT",
+          "sha256": "9ed8cfd7b7cffbc925dae2c28ad5fb5115f3db451511acc47348e01cb862e291",
+          "sourceName": "player-stop",
+          "match": "family",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實線圓即可表達錄製控制，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單色描邊在深淺背景維持相同對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單一圓形輪廓不需要漸層。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "新增媒體控制的錄製圓；半徑依各格線 circle 對 square 的比例（12/11、15/14、18/17）放大 stop 的邊長，讓錄製與停止並排時重量相當。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "c95aa9e85d6a82bd4cb7c5bac91d15ec607ec1090860d8cc6f2ec22b1fb15d71",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "c95aa9e85d6a82bd4cb7c5bac91d15ec607ec1090860d8cc6f2ec22b1fb15d71"
+    },
+    {
+      "name": "play-filled",
+      "concept": "play",
+      "purpose": "播放器主按鈕與影片封面的播放鈕，或播放中的強調狀態；與 pause-filled 切換。",
+      "recognitionCues": "與 play 同外緣的實心三角，soft／rounded 的圓角為母型圓角加半線寬，sharp 保留斜接尖端。",
+      "confusableWith": [
+        "play",
+        "play-circle",
+        "skip-forward-filled",
+        "fast-forward"
+      ],
+      "sourceObservation": "固定來源只有 Tabler player-play 與 Lucide play 的 outline，用來核對 play 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 play 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "play-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-play.svg",
+          "localPath": "references/ui-v1/tabler-player-play.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-play.svg",
+          "license": "MIT",
+          "sha256": "e2bff69284f1dc77224c47c03798017206a29d4ef665549db724b0a4534d8e5c",
+          "sourceName": "player-play",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "play-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/play.svg",
+          "localPath": "references/ui-v1/lucide-play.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/play.svg",
+          "license": "ISC AND MIT",
+          "sha256": "d7c34786135922a92b6896f6c2384ceeb0346afbf6041dc79982011411409833",
+          "sourceName": "play",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 play 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "6a99dbb0a8d1935411ecaf408447d823cf1df3e0ffb8c76be712fbd751a2e82f",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "6a99dbb0a8d1935411ecaf408447d823cf1df3e0ffb8c76be712fbd751a2e82f"
+    },
+    {
+      "name": "pause-filled",
+      "concept": "pause",
+      "purpose": "播放中顯示的暫停控制，與 play-filled 成對切換。",
+      "recognitionCues": "兩根實心直桿，間隙等於 pause 的墨線間距（16 為 1.67、20 為 2.08、24 為 2.5）。",
+      "confusableWith": [
+        "pause",
+        "pause-circle",
+        "grip-vertical",
+        "stop-filled"
+      ],
+      "sourceObservation": "固定來源只有 Tabler player-pause 與 Lucide pause 的 outline，用來核對 pause 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 pause 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "pause-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-pause.svg",
+          "localPath": "references/ui-v1/tabler-player-pause.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-pause.svg",
+          "license": "MIT",
+          "sha256": "d9be9ab25e52cdcae17def18d41edc0855fa44caa8492cde2b5b8cd085e8c5a6",
+          "sourceName": "player-pause",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "pause-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/pause.svg",
+          "localPath": "references/ui-v1/lucide-pause.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/pause.svg",
+          "license": "ISC AND MIT",
+          "sha256": "f122ec4ea7f5693a0b1baafa9c708b53980dc87b4aacb297c6e6f71c1a4c115c",
+          "sourceName": "pause",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 pause 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "6f37fea2b23faedfd665a786a08a6e660051da267a49523c47b8b2628742f1cf",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "6f37fea2b23faedfd665a786a08a6e660051da267a49523c47b8b2628742f1cf"
+    },
+    {
+      "name": "stop-filled",
+      "concept": "stop",
+      "purpose": "停止播放、錄製或 AI 回覆生成的控制項。",
+      "recognitionCues": "實心圓角方塊，比 square 小，與 record-filled 重量相當。",
+      "confusableWith": [
+        "stop",
+        "square",
+        "record-filled"
+      ],
+      "sourceObservation": "固定來源只有 Tabler player-stop 與 Lucide square 的 outline，用來核對 stop 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 stop 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "stop-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-stop.svg",
+          "localPath": "references/ui-v1/tabler-player-stop.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-stop.svg",
+          "license": "MIT",
+          "sha256": "9ed8cfd7b7cffbc925dae2c28ad5fb5115f3db451511acc47348e01cb862e291",
+          "sourceName": "player-stop",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "stop-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/square.svg",
+          "localPath": "references/ui-v1/lucide-square.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/square.svg",
+          "license": "ISC AND MIT",
+          "sha256": "bd979354f0ab184b95cecf03eedefe40c2dc65830ac6d7e60017b2b25a354acb",
+          "sourceName": "square",
+          "match": "structure",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 stop 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "2b0089acbaed1a314352e07a213c2ace9257d00562fa2b0c95d5029e7a85dcf3",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "2b0089acbaed1a314352e07a213c2ace9257d00562fa2b0c95d5029e7a85dcf3"
+    },
+    {
+      "name": "skip-back-filled",
+      "concept": "skip-forward",
+      "purpose": "跳到上一首或上一段。",
+      "recognitionCues": "向左的實心三角，左側停止桿保留原線寬的描邊。",
+      "confusableWith": [
+        "skip-back",
+        "rewind",
+        "skip-forward-filled",
+        "arrow-left-to-line"
+      ],
+      "sourceObservation": "固定來源只有 Tabler player-skip-back 與 Lucide skip-back 的 outline，用來核對 skip-back 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 skip-back 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "skip-back-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-skip-back.svg",
+          "localPath": "references/ui-v1/tabler-player-skip-back.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-skip-back.svg",
+          "license": "MIT",
+          "sha256": "c8d966f5d2867f4918c0c680a19b6103e6fdc06fb2335d140918be03b3f60afe",
+          "sourceName": "player-skip-back",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "skip-back-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/skip-back.svg",
+          "localPath": "references/ui-v1/lucide-skip-back.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/skip-back.svg",
+          "license": "ISC AND MIT",
+          "sha256": "901579624a7d28036a39b3b8bd9e6da0e8cf771a79c67836d8a52b3e2287c031",
+          "sourceName": "skip-back",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 skip-back 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "ae49b6ecaca62c18ea136a66c5f426358e812aa7223785bde5ce50cde94bea44",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "ae49b6ecaca62c18ea136a66c5f426358e812aa7223785bde5ce50cde94bea44"
+    },
+    {
+      "name": "skip-forward-filled",
+      "concept": "skip-forward",
+      "purpose": "跳到下一首或下一段。",
+      "recognitionCues": "向右的實心三角，右側停止桿保留原線寬的描邊。",
+      "confusableWith": [
+        "skip-forward",
+        "fast-forward",
+        "skip-back-filled",
+        "arrow-right-to-line"
+      ],
+      "sourceObservation": "固定來源只有 Tabler player-skip-forward 與 Lucide skip-forward 的 outline，用來核對 skip-forward 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 skip-forward 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "skip-forward-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-skip-forward.svg",
+          "localPath": "references/ui-v1/tabler-player-skip-forward.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-skip-forward.svg",
+          "license": "MIT",
+          "sha256": "c38c684e4e6f77b9b775a9dfbea059d82d62a7310ba1ff6cda34a5eb7870b818",
+          "sourceName": "player-skip-forward",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "skip-forward-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/skip-forward.svg",
+          "localPath": "references/ui-v1/lucide-skip-forward.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/skip-forward.svg",
+          "license": "ISC AND MIT",
+          "sha256": "f6bdc4b8d453332bafcf1366a48d5ece4bd4f15eced97c85c3676bd22c5cadf9",
+          "sourceName": "skip-forward",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 skip-forward 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "84d56d54ecad38dd4dd9b0a2a7f790347af1cf721ab9e05f6e470894c3ca605c",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "84d56d54ecad38dd4dd9b0a2a7f790347af1cf721ab9e05f6e470894c3ca605c"
+    },
+    {
+      "name": "record-filled",
+      "concept": "record",
+      "purpose": "錄製中，或開始錄製的強調狀態。",
+      "recognitionCues": "實心圓，外緣等於 record 的描邊外緣。",
+      "confusableWith": [
+        "record",
+        "circle",
+        "radio-selected",
+        "stop-filled"
+      ],
+      "sourceObservation": "沒有固定同語意的錄製原稿（本輪不下載）。以 Tabler、Lucide 的 circle 與 Tabler player-stop 核對尺度；實心圓由本庫 record 的描邊外緣推導。",
+      "references": [
+        {
+          "name": "record-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/circle.svg",
+          "localPath": "references/ui-v1/tabler-circle.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/circle.svg",
+          "license": "MIT",
+          "sha256": "d7e7e7ec68e225eabf75483881ce12a290a746d0e4ebb56b874c05e068438d0b",
+          "sourceName": "circle",
+          "match": "structure",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "record-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/circle.svg",
+          "localPath": "references/ui-v1/lucide-circle.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/circle.svg",
+          "license": "ISC AND MIT",
+          "sha256": "3a991bd47beaf9874fba6fdf87bbba442970a89b5e6aa391558bc8b0a00a0513",
+          "sourceName": "circle",
+          "match": "structure",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "record-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/player-stop.svg",
+          "localPath": "references/ui-v1/tabler-player-stop.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/player-stop.svg",
+          "license": "MIT",
+          "sha256": "9ed8cfd7b7cffbc925dae2c28ad5fb5115f3db451511acc47348e01cb862e291",
+          "sourceName": "player-stop",
+          "match": "family",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 record 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "29971165f20fea42005339e2d1cf35270e7f158eca2e492e0229268c18f71365",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "29971165f20fea42005339e2d1cf35270e7f158eca2e492e0229268c18f71365"
+    },
+    {
+      "name": "heart-filled",
+      "concept": "heart",
+      "purpose": "已喜歡、已加入最愛的狀態，與 heart 成對切換。",
+      "recognitionCues": "heart 外緣填實，頂部兩瓣的交會保留尖凹角，底部尖端沿用母型收尖。",
+      "confusableWith": [
+        "heart",
+        "heart-pulse",
+        "message-heart",
+        "star-filled"
+      ],
+      "sourceObservation": "固定來源只有 Tabler 與 Lucide 的 heart 的 outline，用來核對 heart 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 heart 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "heart-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/heart.svg",
+          "localPath": "references/tabler/heart.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/heart.svg",
+          "license": "MIT",
+          "sha256": "332be1c5c3a67df766c69da053a0eb29a11aa74a262f4422b82bceaaf098b1e8",
+          "sourceName": "heart",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "heart-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/heart.svg",
+          "localPath": "references/lucide/heart.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/heart.svg",
+          "license": "ISC AND MIT",
+          "sha256": "70af5f30be9fcb500b852556b38dcdf8c04a4ba81fd262534fb0336bd39b3b52",
+          "sourceName": "heart",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 heart 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "1633f9014bda39fa196c5280efe71eb5ea8b6c2637b6bc5efecb0d6dbf7f7a5a",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "1633f9014bda39fa196c5280efe71eb5ea8b6c2637b6bc5efecb0d6dbf7f7a5a"
+    },
+    {
+      "name": "star-filled",
+      "concept": "star",
+      "purpose": "已收藏、已評分的狀態，與 star 成對切換。",
+      "recognitionCues": "五角星外緣填實，凸角為母型圓角加半線寬，內凹角保留尖角。",
+      "confusableWith": [
+        "star",
+        "sparkles",
+        "heart-filled",
+        "bookmark-filled"
+      ],
+      "sourceObservation": "固定來源只有 Tabler 與 Lucide 的 star 的 outline，用來核對 star 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 star 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "star-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/star.svg",
+          "localPath": "references/tabler/star.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/star.svg",
+          "license": "MIT",
+          "sha256": "c0b4afc60d311585f7c79c2ffd68d58eb5c1e3a3cd6d626cdc7792c5d3bbb49b",
+          "sourceName": "star",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "star-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/star.svg",
+          "localPath": "references/lucide/star.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/star.svg",
+          "license": "ISC AND MIT",
+          "sha256": "c59da86b889569387db28e69ad00a89f96af22863ad9eea9aa12c4876a14338c",
+          "sourceName": "star",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 star 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "bf3833b18b23cb6ec8659229613154b47322ea1cda8d6fec429cfd3fbf4a10a7",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "bf3833b18b23cb6ec8659229613154b47322ea1cda8d6fec429cfd3fbf4a10a7"
+    },
+    {
+      "name": "bookmark-filled",
+      "concept": "bookmark",
+      "purpose": "已加入書籤、已儲存的狀態，與 bookmark 成對切換。",
+      "recognitionCues": "書籤外緣填實，底部缺口的凹角半徑為母型半徑減半線寬。",
+      "confusableWith": [
+        "bookmark",
+        "bookmark-check",
+        "tag",
+        "flag"
+      ],
+      "sourceObservation": "固定來源只有 Tabler 與 Lucide 的 bookmark 的 outline，用來核對 bookmark 的比例與方向；本輪不下載，未保存同語意實心原稿。實心面由本庫 bookmark 的描邊外緣推導，與 outline 切換時外形不動。",
+      "references": [
+        {
+          "name": "bookmark-filled",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/bookmark.svg",
+          "localPath": "references/ui-v1/tabler-bookmark.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/bookmark.svg",
+          "license": "MIT",
+          "sha256": "772d149644dd8889190361cb5e25715737146225a97d3f1871c1faed3577b19e",
+          "sourceName": "bookmark",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        },
+        {
+          "name": "bookmark-filled",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/bookmark.svg",
+          "localPath": "references/ui-v1/lucide-bookmark.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/bookmark.svg",
+          "license": "ISC AND MIT",
+          "sha256": "1d5023760db81f21c3b5a63f012ef540acc01932731c733e4645012a876d39f4",
+          "sourceName": "bookmark",
+          "match": "structural",
+          "style": "outline",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "實心狀態以填色表達啟用，不需要虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "單一不透明填色，半透明會與 outline 狀態混淆。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "單色填面在深淺背景維持相同對比。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "從 bookmark 母型推導：封閉形狀填成單一面，外緣等於 outline 在同一角型、同一線寬的實際描邊外緣；開放描邊保留原線寬。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Claude (AI)",
+        "date": "2026-12-22",
+        "batch": "filled-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "83d86e1781fe4c151737affe64284ea83a517ff2e0e0465fde942eff27869a78",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text",
+          "footprint-equals-outline-edge",
+          "single-paint-translucent"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/filled-01/light-1x.png",
+            "sha256": "46cb27cde70ed5887d997525ae1cb019e0c39b0ff0f112c17f07b295eef35fc7"
+          },
+          {
+            "path": "docs/review/filled-01/dark-1x.png",
+            "sha256": "11c13ef7b3ea955d9f9d8f2e1ba258a50d1a21c74766636e531a963175723e28"
+          },
+          {
+            "path": "docs/review/filled-01/light-2x.png",
+            "sha256": "d02d7c74febd8eecec197aaad7b25248751476f374c9d0f33d0c0a16a23ac270"
+          },
+          {
+            "path": "docs/review/filled-01/dark-2x.png",
+            "sha256": "39a216be113b8f22e102758bccec2e5e8551d6cda07b3113209c2846156a6ae8"
+          },
+          {
+            "path": "docs/review/filled-01/context.png",
+            "sha256": "b0f03a9c9e3db681b7b880022d1f40613030a37ed674ce76a61c80830b23e0f2"
+          },
+          {
+            "path": "docs/review/filled-01/context-dark.png",
+            "sha256": "993d6c94dce8b240447fb88a85532e76cfbc8f5a1e2245d06db3e8b0ca564437"
+          },
+          {
+            "path": "docs/review/filled-01/translucent.png",
+            "sha256": "66116e13b8f0c56ef7d795bd89f179b80281ee94f949b498c6f459508a37af31"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "83d86e1781fe4c151737affe64284ea83a517ff2e0e0465fde942eff27869a78"
     }
   ],
   "additions": {
@@ -96401,6 +97604,24 @@
       ],
       "previousReview": "references/banknote-04/previous-reviews.json",
       "evidence": "docs/review/banknote-04/index.html"
+    },
+    {
+      "cycle": "filled-01",
+      "date": "2026-12-22",
+      "added": [
+        "record",
+        "play-filled",
+        "pause-filled",
+        "stop-filled",
+        "skip-back-filled",
+        "skip-forward-filled",
+        "record-filled",
+        "heart-filled",
+        "star-filled",
+        "bookmark-filled"
+      ],
+      "modified": [],
+      "evidence": "docs/review/filled-01/index.html"
     }
   ],
   "rebuild": {

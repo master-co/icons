@@ -43,7 +43,7 @@ The bundled [third-party notices](./THIRD_PARTY_NOTICES.md) identify individual 
 
 Each notice applies to the listed drawings at every size, corner and stroke width. Include the applicable notices when redistributing individual files.
 
-`arrow-right`, `bell`, `calendar`, `chart-waterfall`, `check`, `crane-truck`, `drill`, `drum`, `dumbbell`, `file-text`, `fishing-hook`, `flask-round`, `folder`, `hair-dryer`, `heart`, `home`, `hotspot`, `incognito`, `kettlebell`, `lungs`, `milk`, `mushroom`, `orbit`, `plus-minus`, `pocket-knife`, `podcast`, `receipt-dollar`, `screen-rotate`, `search`, `settings`, `star`, `tape-measure`, `tennis-racket`, `transmission-tower`, `user`, `vacuum-cleaner`, `wheelchair`
+`arrow-right`, `bell`, `calendar`, `chart-waterfall`, `check`, `crane-truck`, `drill`, `drum`, `dumbbell`, `file-text`, `fishing-hook`, `flask-round`, `folder`, `hair-dryer`, `heart`, `heart-filled`, `home`, `hotspot`, `incognito`, `kettlebell`, `lungs`, `milk`, `mushroom`, `orbit`, `plus-minus`, `pocket-knife`, `podcast`, `receipt-dollar`, `screen-rotate`, `search`, `settings`, `star`, `star-filled`, `tape-measure`, `tennis-racket`, `transmission-tower`, `user`, `vacuum-cleaner`, `wheelchair`
 
 ```text
 MIT License

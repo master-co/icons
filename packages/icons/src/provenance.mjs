@@ -1,9 +1,12 @@
 // Explicit notices retained from the initial design study. Being selected as a
 // pilot or compared with an external icon does not create source attribution.
 // New independently authored drawings need no third-party entry here.
+// A filled state fills its study's outline at the painted edge, so it keeps the
+// same notice.
 export const preservedNotices = Object.freeze(Object.fromEntries([
   'arrow-right', 'check', 'search', 'home', 'folder', 'file-text',
   'calendar', 'settings', 'bell', 'user', 'heart', 'star',
+  'heart-filled', 'star-filled',
 ].map(name => [name, 'Copyright (c) 2025 Hugeicons'])));
 
 // Craft 01 deliberately develops Lucide's horn/grip and interlocking-hand

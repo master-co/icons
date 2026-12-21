@@ -67,6 +67,11 @@ Plain SVG files are at `@master/icons/svg/<size>/<corner>/<name>.svg`.
 - Pick the size with `size` (16, 20 or 24; default 24). It selects the nearest optical drawing. Never resize an icon with CSS `width`/`height` or `transform`; a scaled drawing loses its optical tuning.
 - 24 suits a general interface; 16 or 20 suit dense ones. Keep one corner style per interface; `soft` is the default.
 
+## Filled states
+
+- Some icons have a filled state named `<outline>-filled` (`play-filled`, `PlayFilledIcon`): play, pause, stop, skip-back, skip-forward, record, heart, star and bookmark. Use it for the active or on state (playing, recording, liked, starred, saved) and the outline for the resting one; the two share one footprint, so toggling never shifts the layout.
+- Never fill an outline yourself with `fill="currentColor"` on its SVG: a translucent color then paints the inner half of the stroke twice. If an icon has no `-filled` name, keep the outline.
+
 ## Stroke width
 
 - Without `strokeWidth`, each size keeps its native stroke. Set `strokeWidth` only within its size's range, in steps of 0.25:

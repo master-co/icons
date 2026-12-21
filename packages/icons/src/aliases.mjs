@@ -1,6 +1,15 @@
 // Search vocabulary only; these never create drawings or exports.
 import substitutions from './substitution-aliases.json' with {type:'json'};
 export const aliases={
+  // A filled state is searched as the active form of its outline.
+  'play-filled':['solid','fill','playing','播放中','實心'],'pause-filled':['solid','fill','paused','實心'],
+  'stop-filled':['solid','fill','stop-generating','停止生成','實心'],
+  'skip-back-filled':['solid','fill','previous-track','實心'],'skip-forward-filled':['solid','fill','next-track','實心'],
+  record:['record-button','rec','capture','錄音','錄影'],
+  'record-filled':['solid','fill','recording','rec','錄音中','錄影中','實心'],
+  'heart-filled':['solid','fill','liked','favorited','已喜歡','實心'],
+  'star-filled':['solid','fill','starred','favorited','rated','已收藏','實心'],
+  'bookmark-filled':['solid','fill','bookmarked','saved','已加入書籤','已儲存','實心'],
   'banknote-in':['money-in','payment-received','deposit','收款','登錄收款','款項入帳','收款紀錄'],
   'banknote-refund':['refund','money-back','payment-refund','退費','記錄退款'],
   'circle-partial':['partially-complete','partial-progress','部分簽署','簽署中（部分已簽）','部分收款'],

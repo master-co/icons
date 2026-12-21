@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>實心狀態圖示審稿</title>
+<style>
+  :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif }
+  body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem }
+  h1 { font-size: 1.6rem } img { width: 100%; height: auto } nav a { margin-inline-end: 1em }
+</style>
+<h1>實心狀態圖示審稿</h1>
+<p>2026-12-22 · Filled 01。媒體控制 play、pause、stop、skip-back、skip-forward、record 與開關狀態 heart、star、bookmark 的 <code>-filled</code> 圖稿，加上新的 outline <code>record</code>。實心面是 outline 在同一角型、同一線寬下的實際描邊外緣，開放描邊保留原線寬。決策與畫法見 <a href="../../decisions.md">decisions</a>。</p>
+<nav aria-label="圖版"><a href="light-1x.png">淺色 1×</a><a href="dark-1x.png">深色 1×</a><a href="light-2x.png">淺色 2×</a><a href="dark-2x.png">深色 2×</a><a href="context.png">情境</a><a href="context-dark.png">情境（深色）</a><a href="translucent.png">半透明色</a><a href="../../../references/filled-01/manifest.json">固定版本來源與授權</a></nav>
+<h2>九組合、線寬與來源</h2>
+<p>每組依序為 outline、filled；16、20、24 px 原生母版，sharp、soft、rounded。線寬欄為 soft 在各尺寸的最細與最粗線寬。來源為 repository 內已固定 commit 的同概念 outline；本輪沒有固定同語意的實心原稿。</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="dark-1x.png, dark-2x.png 2x"><img src="light-1x.png" srcset="light-2x.png 2x" alt="九組實心狀態與其 outline 在三尺寸、三角型、最細與最粗線寬的並列，以及 record 與 stop、circle 的比例"></picture>
+<h2>情境</h2>
+<picture><source media="(prefers-color-scheme: dark)" srcset="context-dark.png"><img src="context.png" alt="播放列、錄製與停止按鈕、喜歡收藏書籤切換、55% 透明度的實心圖示"></picture>
+<h2>半透明色只上色一次</h2>
+<p>左：outline 根元素加 <code>fill="currentColor"</code>；右：實心圖稿。55% currentColor 下，前者的填色與描邊內半圈重疊，出現較深的內框。</p>
+<img src="translucent.png" alt="半透明色下根元素填色與實心圖稿的比較">
+</html>

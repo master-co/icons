@@ -106,9 +106,11 @@ for(const extension of ['mjs','d.ts'])await put(`dist/presentation.${extension==
 const provenance=catalog.map(entry=>{
   if(entry.category==='brands')return {...entry,source:{...entry.source,notice:brandNotice(entry)},variants:9};
   if(adaptedSources[entry.name])return {...entry,license:adaptedSources[entry.name].adapterLicense??entry.license,source:{...adaptedSources[entry.name],notice:sourceNotice(entry.name)},variants:9};
-  const ref=preservedNotices[entry.name]?upstream.find(x=>x.name===entry.name):undefined;
+  // A filled state is made from its outline, so it shares that study's source.
+  const ref=preservedNotices[entry.name]?upstream.find(x=>x.name===(entry.styleOf??entry.name)):undefined;
   if(preservedNotices[entry.name]&&!ref)throw new Error(`Missing preserved source: ${entry.name}`);
-  return {...entry,source:ref?{kind:'study-redraw',copyright:preservedNotices[entry.name],reference:ref.url,license:'MIT',author:'Hugeicons',commit:ref.commit,modifications:'Reconstructed native-size geometry, three corner profiles, optical spacing and detail reductions; not an automatic path conversion.'}:{kind:'authored',author:'Master and contributors'},variants:9};
+  const modifications='Reconstructed native-size geometry, three corner profiles, optical spacing and detail reductions; not an automatic path conversion.'+(entry.styleOf?` Filled at the painted edge of the ${entry.styleOf} outline for every size, corner and stroke width.`:'');
+  return {...entry,source:ref?{kind:'study-redraw',copyright:preservedNotices[entry.name],reference:ref.url,license:'MIT',author:'Hugeicons',commit:ref.commit,modifications}:{kind:'authored',author:'Master and contributors'},variants:9};
 });
 const result={schemaVersion:1,conceptCount,iconCount:catalog.length,sizes,corners,specifications,pilot,categories,icons:provenance,inventory};
 await put('dist/catalog.json',JSON.stringify(result,null,2)+'\n');

@@ -47,6 +47,9 @@ export function pauseSymbol(g, {enclosed=false}={}) {
 const media = {
   pause:g=>pauseSymbol(g),
   stop: (g) => [figure(g).rect(6, 6, 12, 12, Math.min(g.r, 1.5))],
+  // A record control is a disc at the scale of stop, as circle is to square in
+  // each native grid: 12/11, 15/14 and 18/17 of the square's side.
+  record: (g) => [circle(g.c, g.c, g.v(4 * 12 / 11, 5 * 15 / 14, 6 * 18 / 17))],
   "skip-forward": (g) => {
     const f = figure(g);
     return [f.contour([[4, 5], [15.5, 12], [4, 19]], true, Math.min(g.r, 1)), f.line(20, 5, 20, 19)];

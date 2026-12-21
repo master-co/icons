@@ -28,6 +28,8 @@ const breadcrumbs=[
 const entries=[...inventory.values()]
 const aliases=entries.filter(entry=>entry.aliasOf===name)
 const paired=icon.styleOf?inventory.get(icon.styleOf):entries.find(entry=>entry.styleOf===name)
+// A brand pairs its mark with an outline; an interface icon pairs its outline with a filled state.
+const pairedStyle=icon.category==='brands'?(paired?.styleOf?'Outline':'Monochrome mark'):(paired?.styleOf?'Filled':'Outline')
 const comparisons=(comparisonNames.get(name)??[]).flatMap(other=>{
  const candidate=inventory.get(other)
  const target=candidate?.aliasOf?inventory.get(candidate.aliasOf):candidate
@@ -59,7 +61,7 @@ const controls=Object.fromEntries(controlKeys.map(key=>[key,copy[key]??key]))
    {Array.from(new Set(comparisons)).map(other=><li><a class="link" href={`${prefix}/icons/${other.name}`}>{iconLabel(other,locale,copy)}</a></li>)}
   </ul>
  </section>}
- {paired && <p><a class="link" href={`${prefix}/icons/${paired.name}`}>{paired.styleOf ? inventory.get(paired.styleOf)?.label : paired.label} · {copy[paired.styleOf?'Outline':'Monochrome mark']}</a></p>}
+ {paired && <p><a class="link" href={`${prefix}/icons/${paired.name}`}>{paired.styleOf ? inventory.get(paired.styleOf)?.label : paired.label} · {copy[pairedStyle]}</a></p>}
  {aliases.map(alias=><p>{iconLabel(alias,locale,copy)} · <code>{alias.component}</code></p>)}
 </main>
 <Footer client:load />
