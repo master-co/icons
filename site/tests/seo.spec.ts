@@ -187,6 +187,20 @@ test('a brand alias and outline expose their own component and artwork capabilit
  await expect(page).toHaveURL(/\/icons\/brand-github$/)
 })
 
+test('a filled state and its outline link to each other by the name in the page language',async({page})=>{
+ for(const [path,link,target] of [
+  ['/icons/play-filled','Play · Outline','/icons/play'],
+  ['/icons/play','Play · Filled','/icons/play-filled'],
+  ['/tw/icons/heart-filled','喜歡 · 線條版','/tw/icons/heart'],
+  ['/ja/icons/play-filled','再生 · アウトライン','/ja/icons/play'],
+  ['/ko/icons/pause','일시 정지 · 채움','/ko/icons/pause-filled'],
+ ]){
+  await page.goto(path)
+  await page.getByRole('link',{name:link,exact:true}).click()
+  await expect(page).toHaveURL(new RegExp(target.replaceAll('/','\\/')+'$'))
+ }
+})
+
 test('detail SVG copy and download preserve just the applicable artwork notice',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
   writeText:async(text:string)=>{document.documentElement.dataset.copied=text}
