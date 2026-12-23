@@ -505,6 +505,7 @@
   .home-bench {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
     margin: 0;
     border-radius: var(--home-radius-tray);
@@ -517,21 +518,30 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: .75rem 1.25rem;
+    gap: .75rem 1rem;
     padding: .5rem .75rem 1.125rem;
   }
 
   .home-bench-group {
     display: flex;
     align-items: center;
-    gap: .625rem;
+    gap: .5rem;
+    min-width: 0;
+  }
+
+  /* The slider gives way before the row breaks, and takes the button with it when it does. */
+  .home-bench-end {
+    display: flex;
+    flex: 1 1 14.5rem;
+    align-items: center;
+    gap: .75rem;
     min-width: 0;
   }
 
   .home-bench-stroke {
     display: grid;
     grid-template-columns: auto minmax(6rem, 1fr) auto;
-    flex: 1 1 13rem;
+    flex: 1 1 auto;
     max-width: 20rem;
 
     & > .slider { min-width: 0; }
@@ -551,6 +561,7 @@
   /* On a phone each control takes the full width under its label. */
   @media (width < 40rem) {
     .home-bench-bar { padding-inline: .375rem; }
+    .home-bench-end { display: contents; }
 
     .home-bench-group {
       flex-direction: column;

@@ -134,6 +134,31 @@ test('the styles bench carries one setting to every icon and its detail',async({
  expect(ids).toEqual([])
 })
 
+test('the styles bench keeps its play button beside the stroke slider, and one row on a laptop',async({page})=>{
+ for(const [locale,width,rows] of [['',1280,1],['tw',1280,1],['ko',1280,1],['cn',1280,1],['ja',1280,2],['',1440,1],['ja',1440,1],['',1024,2],['',768,2]] as const){
+  await page.setViewportSize({width,height:900})
+  await page.goto('/'+locale)
+  const bar=page.locator('#styles .home-bench-bar'),play=bar.locator('.home-bench-play')
+  await bar.scrollIntoViewIfNeeded()
+  await expect(play).toBeVisible()
+  const middles=await bar.locator('.segmented, .slider, .home-bench-play').evaluateAll(nodes=>nodes.map(node=>{const box=node.getBoundingClientRect();return Math.round(box.top+box.height/2)}))
+  const label=`${locale||'en'} at ${width}: ${middles}`
+  expect(Math.abs(middles.at(-1)!-middles.at(-2)!),label).toBeLessThanOrEqual(2)
+  expect(middles.filter((middle,index)=>index===0||middle-middles[index-1]>2).length,label).toBe(rows)
+ }
+})
+
+test('the styles bench keeps its controls inside the tray on a phone',async({page})=>{
+ for(const width of [390,360])for(const locale of ['','tw','ja','ko','cn']){
+  await page.setViewportSize({width,height:844})
+  await page.goto('/'+locale)
+  const bar=page.locator('#styles .home-bench-bar')
+  await bar.scrollIntoViewIfNeeded()
+  const {tray,controls}=await bar.evaluate(node=>({tray:node.parentElement!.getBoundingClientRect().right,controls:[...node.querySelectorAll('.segmented, .slider')].map(control=>control.getBoundingClientRect().right)}))
+  expect(Math.max(...controls),`${locale||'en'} at ${width}`).toBeLessThanOrEqual(tray)
+ }
+})
+
 test('modal specimens update preview and code while actions remain reachable on small screens',async({page})=>{
  await page.goto('/icons?q=search')
  const tile=page.locator('.explorer-tile').filter({has:page.locator('.explorer-name',{hasText:/^search$/})})

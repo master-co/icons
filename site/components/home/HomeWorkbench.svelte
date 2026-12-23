@@ -274,7 +274,7 @@
    <span class="home-annotation" id={`${uid}-style`}>{t('Style')}</span>
    <div class="segmented segmented-sm" role="radiogroup" aria-labelledby={`${uid}-style`}>
     {#each styles as item (item.id)}
-     <label class="segmented-item"><input type="radio" class="segmented-input" name={`${uid}-style`} value={item.id} checked={styleId===item.id} onchange={()=>{take();choose(item.id)}}>{t(item.name)}</label>
+     <label class="segmented-item px(4)@max-3xs"><input type="radio" class="segmented-input" name={`${uid}-style`} value={item.id} checked={styleId===item.id} onchange={()=>{take();choose(item.id)}}>{t(item.name)}</label>
     {/each}
    </div>
   </div>
@@ -294,16 +294,18 @@
     {/each}
    </div>
   </div>
-  <div class="home-bench-group home-bench-stroke">
-   <label class="home-annotation" for={`${uid}-stroke`}>{t('Stroke')}</label>
-   <input type="range" class="slider" id={`${uid}-stroke`} min={range[0]} max={range.at(-1)} step=".25" value={width} oninput={event=>{take();stroke=Number(event.currentTarget.value)}}>
-   <output class="home-bench-value" for={`${uid}-stroke`} aria-hidden="true">{formatStroke(width)}</output>
+  <div class="home-bench-end">
+   <div class="home-bench-group home-bench-stroke">
+    <label class="home-annotation" for={`${uid}-stroke`}>{t('Stroke')}</label>
+    <input type="range" class="slider" id={`${uid}-stroke`} min={range[0]} max={range.at(-1)} step=".25" value={width} oninput={event=>{take();stroke=Number(event.currentTarget.value)}}>
+    <output class="home-bench-value" for={`${uid}-stroke`} aria-hidden="true">{formatStroke(width)}</output>
+   </div>
+   {#if motion}
+    <button type="button" class="btn btn-quiet btn-sm btn-square home-bench-play" aria-label={playing?t('Pause the styles'):t('Play the styles in turn')} onclick={()=>{playing=!playing}}>
+     {#if playing}<PauseIcon size={16} />{:else}<PlayIcon size={16} />{/if}
+    </button>
+   {/if}
   </div>
-  {#if motion}
-   <button type="button" class="btn btn-quiet btn-sm btn-square home-bench-play" aria-label={playing?t('Pause the styles'):t('Play the styles in turn')} onclick={()=>{playing=!playing}}>
-    {#if playing}<PauseIcon size={16} />{:else}<PlayIcon size={16} />{/if}
-   </button>
-  {/if}
  </div>
 
  <div class="home-bench-stage" bind:this={stage}>
