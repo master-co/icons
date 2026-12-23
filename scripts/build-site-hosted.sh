@@ -15,5 +15,11 @@ if [[ ! "$PUBLIC_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 export PUBLIC_VERSION
 
+# Pages may clone only the newest commit, while the sitemaps and guides date each page from the history of its files.
+# The commits and trees are enough. Without them the site is published without dates rather than with wrong ones.
+if [[ "$(git rev-parse --is-shallow-repository)" == true ]]; then
+  GIT_TERMINAL_PROMPT=0 git fetch --quiet --unshallow --filter=blob:none || echo "The history is unavailable; pages carry no dates." >&2
+fi
+
 bun install --frozen-lockfile
 bun run build:site

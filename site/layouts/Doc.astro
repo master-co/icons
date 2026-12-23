@@ -2,6 +2,18 @@
 import '@master/internal-site/styles/documents.css'
 import Doc from '@master/internal-site/layouts/Doc.astro'
 import type { ComponentProps } from 'astro/types'
+import JsonLd from '../components/JsonLd.astro'
+import {guideData} from '../components/structured-data'
+import {pageDate} from '../scripts/page-dates'
+import translations from '../i18n/translations'
 type Props = ComponentProps<typeof Doc>
+const {metadata,params:{locale}}=Astro.props
+const prefix=locale==='en'?'':'/'+locale
+const path=prefix+metadata.pathname
+const slug=metadata.pathname.split('/').at(-1)
 ---
-<Doc {...Astro.props} footerProps={{navGroups:[{name:'Navigation',links:[{name:'Icons',href:'/icons'},{name:'Guide',href:'/guide/getting-started'},{name:'Download',href:'/guide/download'},{name:'License',href:'/guide/license'}]}]}}><slot /></Doc>
+<JsonLd data={guideData({
+ title:metadata.openGraph?.title??metadata.title,description:metadata.description,path,locale,date:pageDate(metadata.pathname,locale,[]),image:`/social/guide/${slug}.png`,
+ trail:[{name:translations[locale].Guide,path:prefix+'/guide/getting-started'},{name:metadata.title,path}],
+})} />
+<Doc {...Astro.props} footerProps={{navGroups:[{name:'Navigation',links:[{name:'Icons',href:'/icons'},{name:'Guide',href:'/guide/getting-started'},{name:'Download',href:'/guide/download'},{name:'License',href:'/guide/license'},{name:'FAQ',href:'/guide/faq'}]}]}}><slot /></Doc>
