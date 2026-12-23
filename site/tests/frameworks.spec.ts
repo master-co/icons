@@ -111,6 +111,8 @@ test('the styles bench carries one setting to every icon and its detail',async({
  await page.goto('/')
  const bench=page.locator('#styles .home-bench')
  await bench.scrollIntoViewIfNeeded()
+ // The bench forgets a choice made before its script has loaded.
+ await expect(page.locator('astro-island[ssr]:has(.home-bench)')).toHaveCount(0)
  await expect(bench.locator('.home-bench-play')).toHaveCount(0)
  await bench.getByRole('radio',{name:'Poster'}).check()
  await expect(bench.locator('.home-ui-layer')).toHaveClass(/home-style-poster/)

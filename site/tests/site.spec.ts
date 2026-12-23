@@ -346,6 +346,8 @@ test('static page retains icons and download links without JavaScript',async({br
 })
 test('shared language, theme and document search controls',async({page})=>{
  await page.goto('/guide/svg')
+ // The shared theme select forgets a choice made before its script has loaded.
+ await expect(page.locator('astro-island[ssr]')).toHaveCount(0)
  const language=page.getByRole('combobox',{name:'Language',exact:true})
  await expect(language.locator('option')).toHaveText(['English','繁體中文（台灣）','日本語','한국어','简体中文'])
  await page.getByRole('combobox',{name:'Theme',exact:true}).selectOption('dark')
