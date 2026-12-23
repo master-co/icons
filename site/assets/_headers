@@ -1,0 +1,11 @@
+# Response headers of the Cloudflare Pages delivery (https://developers.cloudflare.com/pages/configuration/headers/).
+
+# Built files carry a content hash in their names, so a changed file is always a new address.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A guide's Markdown edition is the same document as its page: search engines credit the page.
+/guide/:slug.md
+  Link: <https://icons.master.co/guide/:slug>; rel="canonical"
+/:locale/guide/:slug.md
+  Link: <https://icons.master.co/:locale/guide/:slug>; rel="canonical"

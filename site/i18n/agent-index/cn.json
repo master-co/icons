@@ -8,6 +8,14 @@
   "directory": "图标名称、组件和详情页",
   "catalog": "完整图标目录（JSON）",
   "source": "来源",
+  "factsHeading": "要点",
+  "facts": [
+    "共 {count} 个 SVG 图标与品牌标志。每个界面图标分别按 16、20、24 px 绘制，并有直角、微圆角与圆角三种样式。",
+    "线宽按 0.25 的步长调整。每种支持的线宽都重新绘制，间隙与镂空不会闭合。",
+    "代码和原创图稿采用 MIT 许可证，可免费用于商业项目。部分图稿另有条款，品牌标志归各自权利人所有。",
+    "图标以 `currentColor` 绘制，支持服务端渲染，未使用的图标会被 tree-shaking 移除。",
+    "每个图标都有专属页面 `{origin}/icons/<name>` 与 SVG 文件 `https://icons.master.co/svg/<name>.svg`。"
+  ],
   "heading": "智能体使用规则",
   "rules": [
     "从 `@master/icons-react`、`@master/icons-vue`、`@master/icons-svelte`、`@master/icons-preact`、`@master/icons-astro` 中选择与框架匹配的包，只安装一个。纯 SVG 或 JavaScript 使用 `@master/icons`。请使用准确的包名。",

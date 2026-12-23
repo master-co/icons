@@ -1,0 +1,132 @@
+/* The icon and category pages: a workbench of raised sheets in one tray, then the facts and the neighbors. */
+@layer components {
+ .specimen-page { --specimen-gap:.25rem; max-width:80rem; padding-block:clamp(1.5rem,4vw,3rem) clamp(3rem,7vw,5rem); display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(1.75rem,3vw,2.5rem); }
+ .specimen-heading { display:grid; gap:.75rem; justify-items:start; }
+ .specimen-heading h1 { font-size:clamp(2.25rem,5vw,3.5rem); font-weight:400; line-height:1.08; letter-spacing:-.035em; overflow-wrap:anywhere; }
+ .specimen-heading .lead { max-width:46rem; }
+ .specimen-section { display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; margin-top:clamp(1rem,3vw,2rem); }
+ .specimen-section-header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1.5rem; }
+
+ /* Mono keys and tabular values label the drawings, as in the homepage's figures. */
+ .specimen-key,.specimen-meta,.specimen-value,.specimen-row,.specimen-size,.specimen-dimension { font-family:var(--font-family-mono); font-size:.75rem; font-weight:400; letter-spacing:.02em; font-variant-numeric:tabular-nums; color:var(--color-text-muted); }
+
+ /* Controls: one row over the sheets they set. */
+ .specimen-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 2rem; padding:.75rem 1rem; }
+ .specimen-control { display:flex; align-items:center; gap:.75rem; min-width:0; }
+ .specimen-key { white-space:nowrap; }
+ .specimen-stroke { flex:1 1 16rem; }
+ .specimen-stroke .slider { flex:1; min-width:6rem; }
+ .specimen-stroke .specimen-value { min-width:4ch; text-align:end; color:var(--color-text-strong); }
+ .specimen-alert { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:0 1rem .75rem; }
+ .specimen-sheets { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--specimen-gap); }
+ .specimen-side { display:grid; grid-template-rows:1fr auto; gap:var(--specimen-gap); min-width:0; }
+
+ /* The plate: the chosen master on the pixel grid it is drawn on. */
+ .specimen-plate { display:grid; grid-template-rows:auto 1fr auto; margin:0; padding:1rem 1.25rem; min-width:0; }
+ .specimen-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; }
+ .specimen-meta > :first-child { color:var(--color-text-strong); overflow-wrap:anywhere; }
+ .specimen-stage { position:relative; place-self:center; width:min(100% - 2rem,22.5rem); aspect-ratio:1; margin-block:2.75rem 2rem; color:var(--color-text-strong); }
+ .specimen-grid,.specimen-drawing,.specimen-drawing > svg { position:absolute; inset:0; width:100%; height:100%; }
+ .specimen-grid { overflow:visible; fill:none; stroke:currentColor; }
+ .specimen-grid path { vector-effect:non-scaling-stroke; stroke-width:1; stroke-opacity:.08; }
+ .specimen-grid .specimen-axis { stroke-opacity:.16; stroke-dasharray:8 3 1 3; }
+ .specimen-dimension { position:absolute; inset:-1.75rem 0 auto; display:flex; align-items:center; gap:.5rem; height:1rem; border-inline:1px solid color-mix(in oklab,currentColor 32%,transparent); }
+ .specimen-dimension::before,.specimen-dimension::after { content:''; flex:1; height:1px; background:color-mix(in oklab,currentColor 32%,transparent); }
+ .specimen-actual { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; min-height:4rem; font-family:var(--font-family-mono); font-size:.75rem; letter-spacing:.02em; font-variant-numeric:tabular-nums; color:var(--color-text-muted); }
+ .specimen-grounds { display:flex; align-items:center; gap:.5rem; }
+ .specimen-ground { display:grid; place-items:center; min-width:3rem; min-height:3rem; padding:.5rem; border-radius:var(--radius-control); color:var(--color-text-strong); box-shadow:inset 0 0 0 1px var(--color-line-hair); }
+ .specimen-ground-ink { background:var(--color-surface-ink); color:var(--color-text-inverse); box-shadow:none; }
+
+ /* The code of the chosen drawing, with its two ways out of the page. */
+ .specimen-code { display:flex; flex-direction:column; gap:1rem; min-width:0; padding:.5rem 1.25rem 1.25rem; }
+ /* The code takes the room the sheet has and scrolls in it, so changing the format moves nothing below. */
+ .specimen-panel { display:grid; flex:1; grid-template-rows:minmax(9.5rem,1fr) auto; grid-template-columns:minmax(0,1fr); gap:.875rem; }
+ .specimen-panel .code-block { margin:0; height:0; min-height:100%; overflow:auto; overscroll-behavior:contain; }
+ /* A file's markup is one long line. */
+ .specimen-panel .specimen-markup { white-space:pre-wrap; overflow-wrap:anywhere; }
+ .specimen-install { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem 1rem; font-size:.8125rem; color:var(--color-text-muted); }
+ .specimen-install code { font-family:var(--font-family-mono); }
+ .specimen-actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+ .specimen-actions > .btn { flex:1 1 auto; }
+ .specimen-status { font-size:.75rem; color:var(--color-text-muted); }
+ .specimen-status:empty { display:none; }
+ .specimen-panel .icons-code-c { color:var(--color-text-muted); }
+ .specimen-panel .icons-code-k { color:var(--color-code-function); }
+ .specimen-panel .icons-code-s { color:var(--color-code-string); }
+ .specimen-panel .icons-code-t { color:var(--color-code-function); }
+ .specimen-panel .icons-code-a { color:var(--color-code-property); }
+
+ /* The masters at their native size; choosing one sets the workbench. */
+ .specimen-masters { display:grid; gap:.75rem; padding:1rem 1.25rem 1.25rem; }
+ .specimen-matrix { display:grid; grid-template-columns:auto repeat(3,minmax(0,1fr)); align-items:center; gap:.375rem; }
+ .specimen-matrix-single { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .specimen-row { padding-inline-end:1rem; }
+ .specimen-master { position:relative; display:grid; place-items:center; height:3.25rem; border-radius:var(--radius-control); color:var(--color-text-strong); cursor:pointer; transition:background .15s; }
+ .specimen-master:disabled { cursor:default; }
+ .specimen-master[aria-pressed='true'] { background:var(--color-surface-inset); box-shadow:inset 0 0 0 1px var(--color-line-hair); }
+ .specimen-master:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
+ .specimen-size { position:absolute; inset-inline-end:.5rem; inset-block-end:.375rem; font-size:.625rem; line-height:1; }
+
+ /* In an interface: three places an icon stands, at the size each one uses. */
+ .specimen-context { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--specimen-gap); }
+ .specimen-use { display:grid; grid-template-rows:1fr auto; gap:.75rem; min-width:0; padding:1rem 1.25rem; }
+ .specimen-use-stage { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.625rem; min-height:9.5rem; }
+ .specimen-use .btn { max-width:100%; }
+ .specimen-menu,.specimen-bar { list-style:none; margin:0; padding:0; }
+ .specimen-use :is(i,b) { display:block; border-radius:var(--radius-control-sm); background:var(--color-surface-chip); }
+ .specimen-menu { display:grid; gap:.125rem; width:min(100%,15rem); }
+ .specimen-menu li { display:flex; align-items:center; gap:.625rem; height:2.5rem; padding-inline:.625rem; border-radius:var(--radius-control); font-size:.875rem; color:var(--color-text-strong); }
+ .specimen-menu svg { flex-shrink:0; }
+ .specimen-menu span,.specimen-bar span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+ .specimen-menu i { width:1.25rem; height:1.25rem; }
+ .specimen-menu b { height:.5rem; }
+ .specimen-menu-current { background:var(--color-surface-inset); }
+ .specimen-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,18rem); padding:.75rem .5rem .625rem; border-radius:var(--radius-surface); box-shadow:inset 0 0 0 1px var(--color-line-hair); }
+ .specimen-bar li { display:grid; justify-items:center; align-content:center; gap:.375rem; min-width:0; font-size:.6875rem; color:var(--color-text-strong); }
+ .specimen-bar span { max-width:100%; }
+ .specimen-bar i { width:1.5rem; height:1.5rem; }
+ .specimen-bar b { width:1.75rem; height:.375rem; margin-block:.3125rem; }
+
+ /* Facts beside the file itself. */
+ .specimen-details { display:grid; grid-template-columns:minmax(0,1fr) 16rem; align-items:start; gap:clamp(1.5rem,4vw,3rem); }
+ .specimen-details code { font-family:var(--font-family-mono); font-size:.92em; }
+ .specimen-file { margin:0; }
+ .specimen-file > a { display:grid; place-items:center; height:10rem; }
+ .specimen-file > a:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
+ .specimen-file figcaption { display:grid; gap:.25rem; padding:.75rem; font-size:.75rem; color:var(--color-text-muted); }
+ .specimen-file figcaption code { color:var(--color-text-strong); overflow-wrap:anywhere; }
+ /* An SVG in an image cannot take the page's ink, and these files are drawn in black. */
+ .dark .specimen-file img { filter:invert(1); }
+
+ .specimen-tiles { --explorer-cell-height:7.5rem; --explorer-cell-gap:1rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr)); margin:0; padding:0; overflow:hidden; list-style:none; }
+ .specimen-tiles > li { display:grid; min-width:0; }
+ /* Twelve neighbors fill whole rows of six, four or three. */
+ .specimen-tiles-related { grid-template-columns:repeat(6,minmax(0,1fr)); }
+ /* A few drawings beside the one on this page: the sheet ends where they do. */
+ .specimen-tiles-compared { grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr)); width:min(100%,calc(var(--specimen-tiles) * 11.5rem)); }
+ .specimen-tiles a[aria-current] { background:var(--color-surface-inset); }
+ .specimen-tiles a[aria-current] .specimen-tile-label { color:var(--color-text-strong); }
+ .specimen-tile-label { max-width:100%; font-size:.75rem; line-height:1.35; text-align:center; text-wrap:balance; overflow-wrap:anywhere; color:var(--color-text-muted); }
+ .specimen-categories { display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:0 2rem; margin:0; padding:0; list-style:none; }
+ .specimen-categories a { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:2.5rem; border-bottom:1px solid var(--color-line-hair); }
+ .specimen-categories a[aria-current] { color:var(--color-text-strong); font-weight:500; }
+
+ @media (hover:hover) { .specimen-master:enabled:not([aria-pressed='true']):hover { background:var(--color-surface-chip); } }
+ @media (width < 64rem) {
+  .specimen-sheets { grid-template-columns:minmax(0,1fr); }
+  .specimen-tiles-related { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ }
+ @media (width < 48rem) {
+  .specimen-controls { display:grid; padding:.75rem; }
+  .specimen-control { flex-wrap:wrap; justify-content:space-between; }
+  .specimen-sizes { width:100%; }
+  .specimen-size-option { flex:1; min-width:0; }
+  .specimen-stroke .slider { order:1; flex-basis:100%; }
+  .specimen-stroke .specimen-value { margin-inline-start:auto; }
+  .specimen-context,.specimen-details { grid-template-columns:minmax(0,1fr); }
+  .specimen-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); width:auto; }
+ }
+ @media (pointer:coarse) { .specimen-categories a { min-height:2.75rem; } }
+ @media (prefers-reduced-motion:reduce) { .specimen-master { transition:none; } }
+ @media (forced-colors:active) { .specimen-master[aria-pressed='true'] { outline:2px solid Highlight; } .specimen-file img { filter:none; } }
+}

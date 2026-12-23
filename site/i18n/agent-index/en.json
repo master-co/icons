@@ -8,6 +8,14 @@
   "directory": "Icon names, components and pages",
   "catalog": "Full icon catalog (JSON)",
   "source": "Source",
+  "factsHeading": "Key facts",
+  "facts": [
+    "{count} SVG icons and brand marks. Each interface icon is drawn separately at 16, 20 and 24 px, in sharp, soft and rounded corners.",
+    "Stroke width is adjustable in steps of 0.25. Every supported width is redrawn, so gaps and cutouts stay open.",
+    "The code and original drawings use the MIT license and are free for commercial use. Some artwork has its own terms, and brand marks belong to their owners.",
+    "Icons draw in `currentColor`, render on the server and are tree-shaken when unused.",
+    "Every icon has a page at `{origin}/icons/<name>` and an SVG file at `https://icons.master.co/svg/<name>.svg`."
+  ],
   "heading": "Rules for agents",
   "rules": [
     "Install one package for your framework: `@master/icons-react`, `@master/icons-vue`, `@master/icons-svelte`, `@master/icons-preact`, `@master/icons-astro`. For plain SVG or JavaScript use `@master/icons`. Use these exact package names.",

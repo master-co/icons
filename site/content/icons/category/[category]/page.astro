@@ -1,0 +1,44 @@
+---
+import '../../../../styles/specimen.css'
+import {languageOf} from '@master/internal-site/common/locales.js'
+import Footer from '@master/internal-site/components/Footer.svelte'
+import {categoryPath,categoryText,iconInventory,iconsIn,readCatalog} from '../../../../components/catalog'
+import {iconLabel} from '../../../../i18n/icon-label'
+import {socialMetadata} from '../../../../components/social'
+import {collectionData} from '../../../../components/structured-data'
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro'
+import IconTiles from '../../../../components/IconTiles.astro'
+import JsonLd from '../../../../components/JsonLd.astro'
+import translations from '../../../../i18n/translations'
+
+export async function generateMetadata({params}:{params:{category:string;locale:string}}) {
+ const {title,description}=categoryText(params.category,iconsIn(params.category,(await iconInventory()).values()),params.locale,translations[params.locale])
+ return {title,...socialMetadata(title,description,`/social/category/${params.category}.png`)}
+}
+const {category:id,locale}=Astro.props.params
+const prefix=locale==='en'?'':'/'+locale
+const copy=translations[locale]
+const {categories}=await readCatalog()
+const inventory=await iconInventory()
+const icons=iconsIn(id,inventory.values())
+const text=categoryText(id,icons,locale,copy)
+const path=prefix+categoryPath(id)
+const number=new Intl.NumberFormat(languageOf(locale))
+---
+<main class="specimen-page icons-container">
+ <JsonLd data={collectionData({title:text.title,description:text.description,path,locale,items:icons.map(icon=>({name:iconLabel(icon,locale,copy),path:`${prefix}/icons/${icon.name}`}))})} />
+ <Breadcrumbs label={copy.Breadcrumb} trail={[{href:`${prefix}/icons`,label:copy.Icons},{href:path,label:text.category}]} />
+ <header class="specimen-heading">
+  <h1>{text.heading}</h1>
+  <p class="lead">{text.lead}</p>
+  <p><a class="btn" href={`${prefix}/icons?category=${id}`}>{copy['Adjust size, corners and stroke']}</a></p>
+ </header>
+ <IconTiles {icons} {locale} {copy} {prefix} />
+ <section class="specimen-section" aria-labelledby="categories">
+  <h2 class="heading heading-lg" id="categories">{copy['Browse by category']}</h2>
+  <ul class="specimen-categories">
+   {categories.map(category=><li><a class="link link-quiet" href={prefix+categoryPath(category.id)} aria-current={category.id===id?'page':undefined}>{copy['category:'+category.id]}<span class="specimen-value">{number.format(iconsIn(category.id,inventory.values()).length)}</span></a></li>)}
+  </ul>
+ </section>
+</main>
+<Footer client:load />

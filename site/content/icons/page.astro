@@ -1,5 +1,7 @@
 ---
-import {readCatalog} from '../../components/catalog'
+import {categoryPath,collectionText,drawnIcons,readCatalog} from '../../components/catalog'
+import {collectionData} from '../../components/structured-data'
+import JsonLd from '../../components/JsonLd.astro'
 import {iconLabel} from '../../i18n/icon-label'
 import {socialMetadata} from '../../components/social'
 import {collectionCards} from '../../../scripts/lib/collection-cards.mjs'
@@ -15,19 +17,20 @@ const entries=collectionCards(catalog.icons.map(icon=>({...icon,label:locale==='
  .sort((a,b)=>a.name.localeCompare(b.name,'en',{numeric:true}))
  .map(({name,component,label,category,keywords,outline,mark,styleOf}:any)=>({name,component,label,category,keywords,outline,mark,styleOf}))
 const categories=catalog.categories.map(({id})=>({id,label:'category:'+id}))
-export const metadata={title:'Browse Master Icons',description:'Interface icons at their native size.'}
+const text=collectionText(entries.length,locale,copy)
 export async function generateMetadata({params}:{params:{locale:string}}) {
- const copy=translations[params.locale]??translations.en
- const title=copy['Browse Master Icons']
- return {title:{absolute:title},...socialMetadata(title,copy['Search the full collection. Compare native sizes and choose your corners.'],'/social/master-icons.png')}
+ const {icons}=await readCatalog()
+ const {title,description}=collectionText(drawnIcons(icons).length,params.locale,translations[params.locale]??translations.en)
+ return {title,...socialMetadata(title,description,'/social/master-icons.png')}
 }
 ---
 <main class="icons-container collection-container" aria-label={t('Browse Master Icons')}>
+ <JsonLd data={collectionData({...text,path:prefix+'/icons',locale})} />
  <h1 class="sr-only">{t('Browse Master Icons')}</h1>
  <Explorer client:load {entries} {categories} {copy} {locale}>
   <Fragment slot="directory">
     {categories.map(({id,label})=><section>
-     <h2>{t(label)}</h2>
+     <h2><a class="link" href={prefix+categoryPath(id)}>{t(label)}</a></h2>
      <ul>{entries.filter(icon=>icon.category===id).map(icon=><li><a class="link" href={`${prefix}/icons/${icon.name}`}>{locale!=='en'?`${icon.label} · ${icon.name}`:icon.name}</a></li>)}</ul>
     </section>)}
   </Fragment>

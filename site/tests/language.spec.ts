@@ -45,7 +45,7 @@ test('localized names and wrapped identifiers stay centered in the icon grid', a
 })
 
 test('translated names are searchable and link to the same localized drawing', async ({page})=>{
-  for(const [locale,name] of [['ja','検索'],['ko','검색'],['cn','搜索']]){
+  for(const [locale,name,heading] of [['ja','検索','検索のアイコン'],['ko','검색','검색 아이콘'],['cn','搜索','搜索图标']]){
     await page.goto(`/${locale}/icons`)
     const grid=page.getByTestId('icon-grid')
     const search=page.getByRole('searchbox')
@@ -57,6 +57,6 @@ test('translated names are searchable and link to the same localized drawing', a
     const detail=page.getByRole('dialog').getByRole('heading').getByRole('link')
     await expect(detail).toHaveAttribute('href',`/${locale}/icons/search`)
     await detail.click()
-    await expect(page.getByRole('heading',{level:1})).toHaveText(name)
+    await expect(page.getByRole('heading',{level:1})).toHaveText(heading)
   }
 })

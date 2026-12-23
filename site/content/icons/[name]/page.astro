@@ -1,11 +1,20 @@
 ---
-import {readFile} from 'node:fs/promises'
-import {createRequire} from 'node:module'
+import '@master/ui/components/data-list.css'
+import '@master/ui/components/code.css'
+import '@master/ui/components/tabs.css'
+import '../../../styles/specimen.css'
+import {strokeRanges} from '@master/icons/runtime'
+import {languageOf} from '@master/internal-site/common/locales.js'
 import Footer from '@master/internal-site/components/Footer.svelte'
-import {iconInventory,iconText} from '../../../components/catalog'
+import {categoryPath,fill,iconInventory,iconsIn,iconText,searchTerms} from '../../../components/catalog'
 import {iconLabel} from '../../../i18n/icon-label'
 import {comparisonNames} from '../../../scripts/icon-comparisons'
+import {iconFile,iconMasters} from '../../../components/masters'
 import {socialMetadata} from '../../../components/social'
+import {iconData} from '../../../components/structured-data'
+import Breadcrumbs from '../../../components/Breadcrumbs.astro'
+import IconTiles from '../../../components/IconTiles.astro'
+import JsonLd from '../../../components/JsonLd.astro'
 import IconWorkbench from '../../../components/IconWorkbench.svelte'
 import translations from '../../../i18n/translations'
 
@@ -20,48 +29,75 @@ const inventory=await iconInventory()
 const icon=inventory.get(name)!
 const copy=translations[locale]
 const text=iconText(icon,locale,copy)
-const breadcrumbs=[
- {href:`${prefix}/icons`,label:copy.Icons},
- {href:`${prefix}/icons?category=${icon.category}`,label:text.category},
- {href:`${prefix}/icons/${icon.name}`,label:text.name},
-]
+const terms=searchTerms(icon,locale,text.name)
+const brand=icon.category==='brands'
+const category=categoryPath(icon.category)
+
 const entries=[...inventory.values()]
 const aliases=entries.filter(entry=>entry.aliasOf===name)
 const paired=icon.styleOf?inventory.get(icon.styleOf):entries.find(entry=>entry.styleOf===name)
 // A brand pairs its mark with an outline; an interface icon pairs its outline with a filled state.
-const pairedStyle=icon.category==='brands'?(paired?.styleOf?'Outline':'Monochrome mark'):(paired?.styleOf?'Filled':'Outline')
-const comparisons=(comparisonNames.get(name)??[]).flatMap(other=>{
+const pairedStyle=brand?(paired?.styleOf?'Outline':'Monochrome mark'):(paired?.styleOf?'Filled':'Outline')
+const comparisons=[...new Set((comparisonNames.get(name)??[]).flatMap(other=>{
  const candidate=inventory.get(other)
  const target=candidate?.aliasOf?inventory.get(candidate.aliasOf):candidate
- return target && target.name!==name?[target]:[]
-})
-const require=createRequire(import.meta.url)
-const nativeFile=await readFile(require.resolve(`@master/icons/svg/24/soft/${icon.name}.svg`),'utf8')
-const controlKeys=['Enlarged preview','Display size','Corners','Sharp','Soft','Rounded','Stroke width','Reset stroke','Code format','Code','Download SVG','Copied','Copy manually from the selected text.','Retry','Unable to load this icon. Please try again.','Copy SVG','Copy React','Copy Vue','Copy Svelte','Copy Preact','Copy Astro']
+ return target&&target.name!==name&&target!==paired?[target]:[]
+}))]
+// Start after this icon and wrap, so every icon of a category is linked from its neighbors rather than only the first.
+const members=iconsIn(icon.category,entries)
+const position=members.indexOf(icon)
+const neighbors=[...members.slice(position+1),...members.slice(0,position)].filter(entry=>entry!==paired&&!comparisons.includes(entry)).slice(0,12)
+
+const nativeFile=await iconFile(name)
+const controlKeys=['Actual size','Display size','Corners','Sharp','Soft','Rounded','Stroke width','Reset stroke','Code format','Code','Guide','Download SVG','Copied','Copy manually from the selected text.','Retry','Unable to load this icon. Please try again.','Nine optical masters','Native sizes','In an interface','Copy SVG','Copy React','Copy Vue','Copy Svelte','Copy Preact','Copy Astro']
 const controls=Object.fromEntries(controlKeys.map(key=>[key,copy[key]??key]))
+const number=new Intl.NumberFormat(languageOf(locale))
+const adapted=icon.source.kind!=='authored'
+const namedLicense=!icon.license.startsWith('LicenseRef-')
 ---
 <main class="specimen-page icons-container">
- <nav aria-label={copy.Breadcrumb}>
-  <ol class="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
-   {breadcrumbs.map(({href,label},index)=><li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-    <a class="breadcrumb-link" itemprop="item" {href} aria-current={index===breadcrumbs.length-1?'page':undefined}><span itemprop="name">{label}</span></a>
-    <meta itemprop="position" content={String(index+1)} />
-   </li>)}
-  </ol>
- </nav>
- <header class="specimen-page-heading">
-  <h1>{text.name}</h1>
-  <p><code>{icon.component}</code> · {text.kind} · 16 / 20 / 24 px</p>
-  <p>{copy['Use plain SVG or optical icon components for React, Vue, Svelte, Preact and Astro.']}</p>
+ <JsonLd data={iconData({icon,title:text.title,description:text.description,terms,path:`${prefix}/icons/${name}`,locale})} />
+ <Breadcrumbs label={copy.Breadcrumb} trail={[
+  {href:`${prefix}/icons`,label:copy.Icons},
+  {href:prefix+category,label:text.category},
+  {href:`${prefix}/icons/${name}`,label:text.name},
+ ]} />
+ <header class="specimen-heading">
+  <h1>{text.heading}</h1>
+  <p class="lead">{text.lead}</p>
+  {paired && <p><a class="link" href={`${prefix}/icons/${paired.name}`}>{iconLabel(paired.styleOf ? icon : paired,locale,copy)} · {copy[pairedStyle]}</a></p>}
  </header>
- <IconWorkbench client:load {name} component={icon.component} rendering={icon.rendering} {nativeFile} copy={controls} />
- {comparisons.length>0 && <section>
-  <h2>{copy['Compare similar icons']}</h2>
-  <ul>
-   {Array.from(new Set(comparisons)).map(other=><li><a class="link" href={`${prefix}/icons/${other.name}`}>{iconLabel(other,locale,copy)}</a></li>)}
-  </ul>
+ <IconWorkbench client:load {name} label={text.name} component={icon.component} rendering={icon.rendering} header={nativeFile.slice(0,nativeFile.indexOf('<svg'))} masters={await iconMasters(name)} {prefix} copy={controls} />
+ <section class="specimen-section" aria-labelledby="details">
+  <h2 class="heading heading-lg" id="details">{copy.Details}</h2>
+  <div class="specimen-details">
+   <dl class="data-list data-list-ruled">
+    <div class="data-list-item"><dt class="data-list-term">{copy.Name}</dt><dd class="data-list-value"><code>{name}</code></dd></div>
+    <div class="data-list-item"><dt class="data-list-term">{copy.Component}</dt><dd class="data-list-value"><code>{icon.component}</code>{aliases.map(alias=><Fragment> · <code>{alias.component}</code></Fragment>)}</dd></div>
+    <div class="data-list-item"><dt class="data-list-term">{copy.Category}</dt><dd class="data-list-value"><a class="link" href={prefix+category}>{text.category}</a></dd></div>
+    {terms.length>0 && <div class="data-list-item"><dt class="data-list-term">{copy['Search terms']}</dt><dd class="data-list-value">{terms.join(' · ')}</dd></div>}
+    {icon.rendering!=='brand-silhouette' && <div class="data-list-item"><dt class="data-list-term">{copy['Stroke width']}</dt><dd class="data-list-value">{Object.entries(strokeRanges).map(([size,[min,max]])=>`${min}–${max} (${size} px)`).join(' · ')}</dd></div>}
+    {!brand && <div class="data-list-item"><dt class="data-list-term">{copy['Right-to-left layouts']}</dt><dd class="data-list-value">{copy[icon.direction==='mirror'?'Mirrored':'Unchanged']}</dd></div>}
+    <div class="data-list-item"><dt class="data-list-term">{copy.License}</dt><dd class="data-list-value">{namedLicense && <Fragment>{icon.license} · </Fragment>}<a class="link" href={`${prefix}/guide/license${brand?'#brands':'#master'}`}>{copy['License and attribution']}</a></dd></div>
+    {adapted && <div class="data-list-item"><dt class="data-list-term">{copy[brand?'Artwork source':'Adapted from']}</dt><dd class="data-list-value">{icon.source.reference?<a class="link" href={icon.source.reference} rel="noopener">{icon.source.author}</a>:icon.source.author}</dd></div>}
+   </dl>
+   {/* A real file beside the inline drawings: it can be dragged out of the page, and image search can index it. */}
+   <figure class="tray specimen-file">
+    <a class="sheet" href={`/svg/${name}.svg`} download><img src={`/svg/${name}.svg`} alt={text.heading} width="96" height="96" decoding="async" /></a>
+    <figcaption><code>{name}.svg</code><span>{copy['Drag the file into a design tool, or click to save it.']}</span></figcaption>
+   </figure>
+  </div>
+ </section>
+ {comparisons.length>0 && <section class="specimen-section" aria-labelledby="similar">
+  <h2 class="heading heading-lg" id="similar">{copy['Compare similar icons']}</h2>
+  <IconTiles icons={[icon,...comparisons]} layout="compared" current={name} {locale} {copy} {prefix} />
  </section>}
- {paired && <p><a class="link" href={`${prefix}/icons/${paired.name}`}>{iconLabel(paired.styleOf ? inventory.get(paired.styleOf)! : paired,locale,copy)} · {copy[pairedStyle]}</a></p>}
- {aliases.map(alias=><p>{iconLabel(alias,locale,copy)} · <code>{alias.component}</code></p>)}
+ {neighbors.length>0 && <section class="specimen-section" aria-labelledby="related">
+  <header class="specimen-section-header">
+   <h2 class="heading heading-lg" id="related">{fill(copy['More in {category}'],{category:text.category})}</h2>
+   <a class="link" href={prefix+category}>{fill(copy['View all {count}'],{count:number.format(members.length)})}</a>
+  </header>
+  <IconTiles icons={neighbors} layout="related" {locale} {copy} {prefix} />
+ </section>}
 </main>
 <Footer client:load />

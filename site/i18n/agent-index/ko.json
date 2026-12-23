@@ -8,6 +8,14 @@
   "directory": "아이콘 이름, 컴포넌트 및 상세 페이지",
   "catalog": "전체 아이콘 카탈로그(JSON)",
   "source": "출처",
+  "factsHeading": "주요 정보",
+  "facts": [
+    "SVG 아이콘과 브랜드 로고를 합쳐 {count}개입니다. 인터페이스 아이콘은 16, 20, 24 px에 맞춰 따로 그렸으며 직각, 살짝 둥근 모서리, 둥근 모서리를 제공합니다.",
+    "선 두께는 0.25 간격으로 조절합니다. 지원하는 두께마다 도안을 다시 그려 틈과 빈 공간이 막히지 않습니다.",
+    "코드와 자체 제작 도안에는 MIT 라이선스가 적용되어 상업적으로도 무료로 사용할 수 있습니다. 일부 도안에는 별도 조건이 있으며 브랜드 로고에 대한 권리는 각 소유자에게 있습니다.",
+    "아이콘은 `currentColor`로 그려지고 서버에서 렌더링되며, 사용하지 않는 아이콘은 트리 셰이킹으로 제거됩니다.",
+    "아이콘마다 페이지 `{origin}/icons/<name>`와 SVG 파일 `https://icons.master.co/svg/<name>.svg`가 있습니다."
+  ],
   "heading": "에이전트용 규칙",
   "rules": [
     "`@master/icons-react`, `@master/icons-vue`, `@master/icons-svelte`, `@master/icons-preact`, `@master/icons-astro` 중 프레임워크에 맞는 패키지 하나만 설치하세요. 순수 SVG나 JavaScript에는 `@master/icons`를 사용하세요. 정확한 패키지 이름을 지정하세요.",

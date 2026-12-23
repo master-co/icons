@@ -8,6 +8,14 @@
   "directory": "アイコン名・コンポーネント・詳細ページ",
   "catalog": "全アイコンのカタログ（JSON）",
   "source": "出典",
+  "factsHeading": "概要",
+  "facts": [
+    "SVG アイコンとブランドロゴを合わせて {count} 点収録しています。UI アイコンには 16、20、24 px それぞれの専用原図と、シャープ、ソフト、ラウンドの 3 つの角のスタイルがあります。",
+    "線幅は 0.25 刻みで調整できます。対応する線幅ごとに描き直しているため、すき間や抜きがつぶれません。",
+    "コードと独自に描いた図案には MIT ライセンスが適用され、商用でも無料で使えます。一部の図案には個別の条件があり、ブランドロゴは各権利者に帰属します。",
+    "アイコンは `currentColor` で描画され、サーバーレンダリングに対応します。未使用のアイコンはツリーシェイキングで除去されます。",
+    "各アイコンのページは `{origin}/icons/<name>`、SVG ファイルは `https://icons.master.co/svg/<name>.svg` にあります。"
+  ],
   "heading": "エージェント向けのルール",
   "rules": [
     "使用するフレームワークに対応するパッケージを `@master/icons-react`、`@master/icons-vue`、`@master/icons-svelte`、`@master/icons-preact`、`@master/icons-astro` からひとつだけ選んでください。素の SVG または JavaScript では `@master/icons` を使います。パッケージ名は正確に指定してください。",

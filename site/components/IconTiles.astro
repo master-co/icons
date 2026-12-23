@@ -1,0 +1,17 @@
+---
+import type {CatalogIcon} from './catalog'
+import {iconSvg} from './masters'
+import {iconLabel} from '../i18n/icon-label'
+interface Props {
+ icons:CatalogIcon[];locale:string;copy:Record<string,string>;prefix:string
+ /** `related` keeps whole rows; `compared` ends the sheet at its last drawing. */
+ layout?:'related'|'compared'
+ /** The icon of this page, when it stands among the others. */
+ current?:string
+}
+const {icons,locale,copy,prefix,layout,current}=Astro.props
+const tiles=await Promise.all(icons.map(async icon=>({name:icon.name,label:iconLabel(icon,locale,copy),svg:await iconSvg(icon.name)})))
+---
+<ul class:list={['sheet specimen-tiles',layout&&`specimen-tiles-${layout}`]} style={layout==='compared'?`--specimen-tiles:${icons.length}`:undefined}>
+ {tiles.map(({name,label,svg})=><li><a class="explorer-tile" href={`${prefix}/icons/${name}`} aria-current={name===current?'page':undefined}><Fragment set:html={svg} /><span class="specimen-tile-label">{label}</span></a></li>)}
+</ul>

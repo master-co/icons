@@ -8,6 +8,14 @@
   "directory": "圖示名稱、元件與內頁",
   "catalog": "完整圖示目錄（JSON）",
   "source": "來源",
+  "factsHeading": "重點資訊",
+  "facts": [
+    "共 {count} 個 SVG 圖示與品牌標誌。每個介面圖示分別依 16、20、24 px 繪製，並有直角、微圓與圓潤三種圓角。",
+    "線寬以 0.25 為級距調整。每種支援的線寬都重新繪製，間隙與挖空不會閉合。",
+    "程式碼與原創圖稿採用 MIT 授權，可免費用於商業專案。部分圖稿另有條款，品牌標誌屬於各自的權利人。",
+    "圖示以 `currentColor` 繪製，支援伺服器渲染，未使用的圖示會被 tree-shaking 移除。",
+    "每個圖示都有專屬頁面 `{origin}/icons/<name>` 與 SVG 檔案 `https://icons.master.co/svg/<name>.svg`。"
+  ],
   "heading": "給代理程式的規則",
   "rules": [
     "選擇所用框架對應的套件，只安裝一個：`@master/icons-react`、`@master/icons-vue`、`@master/icons-svelte`、`@master/icons-preact`、`@master/icons-astro`。純 SVG 或 JavaScript 使用 `@master/icons`。請使用這些確切的套件名稱。",

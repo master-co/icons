@@ -2,9 +2,9 @@
 import { readFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import type {CatalogIcon} from '../components/catalog'
+import {categoryPath,drawnIcons,fill,searchTerms,type CatalogIcon} from '../components/catalog'
 
-import {locales,nameOfLocale,type Locale} from '@master/internal-site/common/locales.js'
+import {languageOf,locales,nameOfLocale,type Locale} from '@master/internal-site/common/locales.js'
 import {iconLabel} from '../i18n/icon-label'
 
 export const origin='https://icons.master.co'
@@ -50,18 +50,26 @@ export const llmsOutputs=(slugs:string[])=>locales.flatMap(locale=>{
  return [`${at}icons.md`,`${at}llms.txt`,`${at}llms-full.txt`,...slugs.map(slug=>`${at}guide/${slug}.md`)]
 })
 
-export async function generateLlms(site:string,icons:CatalogIcon[],categories:{name:string;pages:GuidePage[]}[],write:(path:string,content:string)=>Promise<unknown>,t:(locale:Locale,text:string)=>string){
+export async function generateLlms(site:string,{icons,categories:iconCategories}:{icons:CatalogIcon[];categories:{id:string}[]},categories:{name:string;pages:GuidePage[]}[],write:(path:string,content:string)=>Promise<unknown>,t:(locale:Locale,text:string)=>string){
  for(const locale of locales){
   const at=prefix(locale)
   const folder=locale==='en'?'':locale+'/'
   const indexCopy:typeof import('../i18n/agent-index/en.json')=JSON.parse(await readFile(join(site,'i18n/agent-index',locale+'.json'),'utf8'))
   const copy={Outline:t(locale,'Outline')}
-  const directory=icons.toSorted((a,b)=>a.name.localeCompare(b.name,'en')).map(icon=>{
+  const number=new Intl.NumberFormat(languageOf(locale))
+  const entry=(icon:CatalogIcon)=>{
    const url=`${origin}${at}/icons/${icon.aliasOf??icon.name}`
+   const label=iconLabel(icon,locale,copy)
    const alias=icon.aliasOf?` · ${indexCopy.alias} \`${icon.aliasOf}\``:''
-   return `- [${icon.name}](${url}) · \`${icon.component}\`${locale==='en'?'':' · '+iconLabel(icon,locale,copy)}${alias}`
+   // A few of the words the site finds the icon by, so an agent can match a purpose to a name.
+   const terms=searchTerms(icon,locale,label).slice(0,5)
+   return `- [${icon.name}](${url}) · \`${icon.component}\`${locale==='en'?'':' · '+label}${alias}${terms.length?` · ${terms.join(', ')}`:''}`
+  }
+  const directory=iconCategories.map(({id})=>{
+   const members=icons.filter(icon=>icon.category===id).sort((a,b)=>a.name.localeCompare(b.name,'en'))
+   return `## [${t(locale,'category:'+id)}](${origin}${at}${categoryPath(id)})\n\n${members.map(entry).join('\n')}`
   })
-  await write(`${folder}icons.md`,`# Master Icons · ${indexCopy.names}\n\n${directory.join('\n')}\n`)
+  await write(`${folder}icons.md`,`# Master Icons · ${indexCopy.names}\n\n${directory.join('\n\n')}\n`)
   const sections:string[]=[],full:string[]=[]
   for(const category of categories){
    const items:string[]=[]
@@ -75,6 +83,7 @@ export async function generateLlms(site:string,icons:CatalogIcon[],categories:{n
    }
    sections.push(`## ${t(locale,category.name)}\n\n${items.join('\n')}`)
   }
+  const facts=indexCopy.facts.map(fact=>'- '+fill(fact,{count:number.format(drawnIcons(icons).length),origin:origin+at})).join('\n')
   const index=`# Master Icons
 
 > ${indexCopy.intro}
@@ -86,6 +95,10 @@ ${locales.filter(other=>other!==locale).map(other=>`[${nameOfLocale[other]}](${o
 - [${indexCopy.directory}](${origin}${at}/icons.md)
 - [${indexCopy.catalog}](${origin}/catalog.json)
 
+## ${indexCopy.factsHeading}
+
+${facts}
+
 ## ${indexCopy.heading}
 
 ${indexCopy.rules.map(rule=>'- '+rule).join('\n')}
@@ -95,6 +108,6 @@ ${indexCopy.skill}
 ${sections.join('\n\n')}
 `
   await write(`${folder}llms.txt`,index)
-  await write(`${folder}llms-full.txt`,`# Master Icons\n\n> ${indexCopy.intro}\n\n${full.join('\n---\n\n')}`)
+  await write(`${folder}llms-full.txt`,`# Master Icons\n\n> ${indexCopy.intro}\n\n## ${indexCopy.factsHeading}\n\n${facts}\n\n---\n\n${full.join('\n---\n\n')}`)
  }
 }
