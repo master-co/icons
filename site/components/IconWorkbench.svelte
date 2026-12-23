@@ -87,7 +87,7 @@
  {#if stroke!==null&&definition}<InlineIcon {definition} size={at} corner={style} stroke={clampStroke(stroke,at)} />{:else}{@html masters[`${at}/${style}`]}{/if}
 {/snippet}
 
-<div class="tray specimen-workbench">
+<div class="tray">
  <div class="specimen-controls">
   <div class="specimen-control">
    <span class="specimen-key" id={`${uid}-size`}>{copy['Display size']}</span>
@@ -163,6 +163,6 @@
  <div class="tray specimen-context" aria-hidden="true" inert>
   <div class="sheet specimen-use"><div class="specimen-use-stage"><button type="button" class="btn">{@render drawing(16,corner)}{label}</button><button type="button" class="btn btn-primary">{@render drawing(16,corner)}{label}</button></div><span class="specimen-value">16 px</span></div>
   <div class="sheet specimen-use"><div class="specimen-use-stage"><ul class="specimen-menu"><li><i></i><b style="width:46%"></b></li><li class="specimen-menu-current">{@render drawing(20,corner)}<span>{label}</span></li><li><i></i><b style="width:62%"></b></li></ul></div><span class="specimen-value">20 px</span></div>
-  <div class="sheet specimen-use"><div class="specimen-use-stage"><ul class="specimen-bar"><li><i></i><b></b></li><li class="specimen-bar-current">{@render drawing(24,corner)}<span>{label}</span></li><li><i></i><b></b></li><li><i></i><b></b></li></ul></div><span class="specimen-value">24 px</span></div>
+  <div class="sheet specimen-use"><div class="specimen-use-stage"><ul class="specimen-bar"><li><i></i><b></b></li><li>{@render drawing(24,corner)}<span>{label}</span></li><li><i></i><b></b></li><li><i></i><b></b></li></ul></div><span class="specimen-value">24 px</span></div>
  </div>
 </section>
