@@ -1,2 +1,2 @@
 import define from '@master/internal-site/utils/metadata'
-export default define({title:'Comparison',description:'How Master Icons compares with other icon libraries.',category:'Getting started',order:2,fileURL:import.meta.url})
+export default define({title:'Comparison',description:"Compare Master Icons with Lucide, Heroicons, Phosphor, Tabler Icons, Material Symbols, Fluent UI and Font Awesome by icon count, drawn sizes, styles, line weight and license.",openGraph:{type:'article',title:"Master Icons vs Lucide, Heroicons, Phosphor and Tabler"},category:'Getting started',order:2,fileURL:import.meta.url})

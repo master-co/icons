@@ -1,2 +1,2 @@
 import define from '@master/internal-site/utils/metadata'
-export default define({title:"Sizes and corners",description:"Choose a drawing for the space available.",category:'Design',order:0,fileURL:import.meta.url})
+export default define({title:"Sizes and corners",description:"Each icon is drawn separately at 16, 20 and 24 px. Learn which size to choose, how a drawing is selected automatically and how sharp, soft and rounded corners differ.",openGraph:{type:'article',title:"Icon optical sizes: 16, 20 and 24 px"},category:'Design',order:0,fileURL:import.meta.url})

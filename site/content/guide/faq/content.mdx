@@ -1,0 +1,55 @@
+## Is Master Icons free for commercial use? \{#commercial-use\}
+
+Yes. The code and original interface drawings use the MIT license, which allows commercial products, changes and redistribution. It does not ask for a visible credit in your interface; keep the license and notices with the files you redistribute.
+
+Some artwork has its own terms, which each icon’s page names. `teapot`, for example, is shared under CC BY-SA 4.0, and brand marks belong to their respective owners. See [license and attribution](/guide/license).
+
+## How many icons are there? \{#count\}
+
+More than 960, including over 100 brand marks. Each interface icon is drawn nine times: at 16, 20 and 24 px, in sharp, soft and rounded corners. Brand marks keep their original shape and are fitted to each size. Browse them all in the [collection](/icons), or read names, categories and search terms from the [catalog](/catalog.json) as JSON.
+
+## Which frameworks are supported? \{#frameworks\}
+
+React 18 and 19, Vue 3.5 and later, Svelte 5, Preact 11 and Astro 7 each have [a component package](/guide/getting-started#install). Anywhere else, use the SVG files or the JavaScript renderer in `@master/icons`; see [SVG and JavaScript](/guide/svg). There are no component packages for Angular, Solid, React Native or Flutter.
+
+## How do I change the color of an icon? \{#color\}
+
+Set the CSS `color` of the icon or of an element around it. Icons draw in `currentColor`, so they follow the text color, including in dark mode and on hover. An SVG file shown in an `<img>` cannot follow it; use a component or inline SVG there.
+
+## How do I change the size of an icon? \{#size\}
+
+Pass `size`, as in `size={20}`. On a dynamic import, `size` also selects the nearest of the 16, 20 and 24 px drawings, which CSS `width` and `height` do not. On a fixed import such as `@master/icons-react/20/soft`, it scales that one drawing.
+
+## Why does each icon have separate 16, 20 and 24 px drawings? \{#optical-sizes\}
+
+A 24 px drawing scaled down to 16 px keeps details meant for 24 px, which crowd together and blur. The smaller drawings simplify or rearrange those details. See [sizes and corners](/guide/optical-sizes).
+
+## Are there filled or solid icons? \{#filled\}
+
+Controls that switch between two states have a filled drawing, such as play, pause, heart, star and bookmark. Its name ends in `-filled`, as in `play-filled` and `PlayFilledIcon`, and it keeps the outline’s footprint, so nothing moves when the state changes. Master Icons has no solid version of every icon.
+
+## Do the icons work with server rendering? \{#server-rendering\}
+
+Yes. Every framework package renders on the server and in the browser. The React components need no client-only wrapper, and the Astro components send no client-side JavaScript.
+
+## How much do icons add to a bundle? \{#bundle-size\}
+
+A bundler that supports tree shaking keeps only the icons you import. The first icon from a fixed import adds about 1.5 KB minified and gzipped, including the shared renderer, and ten add about 3 KB. A dynamic import adds about 2 KB per icon, because it carries all nine drawings and their stroke widths.
+
+## Can I use Master Icons beside another icon library? \{#other-libraries\}
+
+Yes. If both libraries export the same component name, rename one where you import it:
+
+```tsx
+import { SearchIcon as MasterSearchIcon } from '@master/icons-react';
+```
+
+The [comparison](/guide/comparison) shows how Master Icons differs from Lucide, Heroicons, Phosphor, Tabler Icons and others.
+
+## How do I use Master Icons with an AI coding agent? \{#ai-agents\}
+
+Give the agent [/llms.txt](/llms.txt), or copy the skill that ships with `@master/icons` into its skills folder. Both keep it on icon names that exist. See [for AI agents](/guide/getting-started#ai-agents).
+
+## How do I request an icon or report a problem? \{#request\}
+
+Open an [issue on GitHub](https://github.com/master-co/icons/issues) and say where the icon is used and at what size. Search the [collection](/icons) by purpose first, since an icon may go by another name.

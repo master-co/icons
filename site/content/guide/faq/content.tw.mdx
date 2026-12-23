@@ -1,0 +1,62 @@
+---
+title: "常見問題"
+description: "解答 Master Icons 的授權、商業使用、圖示數量、支援框架、顏色、尺寸、實心圖示、伺服器渲染與 bundle 大小等問題。"
+openGraph:
+  title: "常見問題：授權、框架、顏色與尺寸"
+---
+
+## Master Icons 可以免費用於商業專案嗎？ \{#commercial-use\}
+
+可以。程式碼與原創介面圖示採用 MIT 授權，允許用於商業產品、修改與重新散布。MIT 不要求在介面上顯示署名；重新散布檔案時，請保留授權與聲明。
+
+部分圖稿另有條款，會標示在各圖示的頁面上。例如 `teapot` 採用 CC BY-SA 4.0，品牌標誌則屬於各自的權利人。詳見[授權與來源聲明](/guide/license)。
+
+## 總共有多少圖示？ \{#count\}
+
+超過 960 個，其中有 100 多個品牌標誌。每個介面圖示都有九份圖稿：16、20、24 px，各有直角、微圓與圓潤三種圓角。品牌標誌保留原本的形狀，並分別配合各尺寸調整。你可以在[圖庫](/icons)瀏覽全部圖示，或從 JSON 格式的[圖示目錄](/catalog.json)讀取名稱、分類與搜尋詞。
+
+## 支援哪些框架？ \{#frameworks\}
+
+React 18 與 19、Vue 3.5 以上、Svelte 5、Preact 11 與 Astro 7 都有各自的[元件套件](/guide/getting-started#install)。其他環境可使用 `@master/icons` 的 SVG 檔案或 JavaScript 渲染器，請見 [SVG 與 JavaScript](/guide/svg)。目前沒有 Angular、Solid、React Native 或 Flutter 的元件套件。
+
+## 如何改變圖示顏色？ \{#color\}
+
+設定圖示或外層元素的 CSS `color`。圖示以 `currentColor` 繪製，因此會跟隨文字顏色，在深色模式與滑鼠移入時也一樣。以 `<img>` 顯示的 SVG 檔案無法跟隨文字顏色，請改用元件或行內 SVG。
+
+## 如何改變圖示尺寸？ \{#size\}
+
+傳入 `size`，例如 `size={20}`。使用動態匯入時，`size` 還會從 16、20、24 px 中選出最接近的圖稿，CSS 的 `width` 與 `height` 則不會。使用 `@master/icons-react/20/soft` 這類固定匯入時，`size` 只會縮放該份圖稿。
+
+## 為什麼每個圖示要分別繪製 16、20 與 24 px？ \{#optical-sizes\}
+
+把 24 px 圖稿縮小到 16 px，仍會保留為 24 px 設計的細節，擠在一起而變得模糊。較小的圖稿會簡化或重新安排這些細節。請見[尺寸與圓角](/guide/optical-sizes)。
+
+## 有實心圖示嗎？ \{#filled\}
+
+會在兩種狀態間切換的控制項有實心圖稿，例如播放、暫停、愛心、星星與書籤。名稱以 `-filled` 結尾，例如 `play-filled` 與 `PlayFilledIcon`，外框範圍與線條版相同，切換狀態時不會位移。Master Icons 並未替每個圖示都提供實心版。
+
+## 圖示支援伺服器渲染嗎？ \{#server-rendering\}
+
+支援。每個框架套件都能在伺服器與瀏覽器渲染。React 元件不需要僅限用戶端的包裝，Astro 元件也不會傳送用戶端 JavaScript。
+
+## 圖示會讓 bundle 增加多少？ \{#bundle-size\}
+
+支援 tree-shaking 的打包工具只會保留你匯入的圖示。固定匯入的第一個圖示經 minify 與 gzip 處理後約增加 1.5 KB，已包含共用渲染器；十個約增加 3 KB。動態匯入因包含全部九份圖稿與其線寬，每個圖示約增加 2 KB。
+
+## 可以和其他圖示庫一起使用嗎？ \{#other-libraries\}
+
+可以。如果兩個圖示庫匯出相同的元件名稱，匯入時為其中一個改名即可：
+
+```tsx
+import { SearchIcon as MasterSearchIcon } from '@master/icons-react';
+```
+
+[比較](/guide/comparison)列出 Master Icons 與 Lucide、Heroicons、Phosphor、Tabler Icons 等圖示庫的差異。
+
+## 如何搭配 AI coding agent 使用？ \{#ai-agents\}
+
+把 [/tw/llms.txt](/tw/llms.txt) 提供給 agent，或將 `@master/icons` 內附的 skill 複製到它的 skills 資料夾。兩者都能讓 agent 使用真實存在的圖示名稱。請見[給 AI agent](/guide/getting-started#ai-agents)。
+
+## 如何提出圖示需求或回報問題？ \{#request\}
+
+請在 [GitHub 開 issue](https://github.com/master-co/icons/issues)，並說明圖示的使用位置與尺寸。建議先在[圖庫](/icons)依用途搜尋，你要的圖示可能用了別的名稱。

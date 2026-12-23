@@ -1,2 +1,2 @@
 import define from '@master/internal-site/utils/metadata'
-export default define({title:"Getting started",description:"Install Master Icons and render your first icon.",category:'Getting started',order:0,fileURL:import.meta.url})
+export default define({title:"Getting started",description:"Install Master Icons with npm, Bun, pnpm or Yarn, render your first SVG icon and choose between dynamic and fixed imports. Includes a setup prompt for coding agents.",openGraph:{type:'article',title:"Install SVG icon components"},category:'Getting started',order:0,fileURL:import.meta.url})

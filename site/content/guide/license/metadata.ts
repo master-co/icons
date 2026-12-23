@@ -1,2 +1,2 @@
 import define from '@master/internal-site/utils/metadata'
-export default define({title:"License and attribution",description:"Keep the notices that travel with the icons.",category:'Reference',order:0,fileURL:import.meta.url})
+export default define({title:"License and attribution",description:"The code and original drawings use the MIT license. See which notices to keep when you redistribute icons, who owns the brand marks and which adapted icons have their own terms.",openGraph:{type:'article',title:"Icon license and attribution"},category:'Reference',order:0,fileURL:import.meta.url})
