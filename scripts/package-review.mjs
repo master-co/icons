@@ -28,7 +28,7 @@ const handoff=`# Master Icons · ${cycle}
 
 工程結果、Codex目視與使用者最終定案分開記錄；最終定案待確認。Firefox仍未驗證；詳細範圍以驗證報告為準。
 
-離線圖庫與報告不需要安裝依賴。要本地開發請使用Node24與Bun 1.4.4，執行bun install、bun run check及bun run dev:review。
+離線圖庫與報告不需要安裝依賴。要本地開發請使用Node24與Bun 1.5.0，執行bun install、bun run check及bun run dev:review。
 `;
 await writeFile(join(out,'HANDOFF.md'),handoff);
 await writeFile(join(out,'index.html'),`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Master Icons · ${cycle}</title><style>body{max-width:800px;margin:64px auto;padding:0 24px;font:16px/1.8 system-ui;color:#27272a;background:#fafafa}h1{font-size:36px;letter-spacing:-1px}a{color:inherit}li{margin:14px 0}small{color:#71717a}</style><h1>Master Icons</h1><p>392 個命名圖稿 · 244 個基本概念 · 3,528 份 SVG</p><p>${ledger.reviewSummary}</p><ul><li><a href="preview.html">離線圖庫與 21 個使用情境</a></li><li><a href="docs/review/ui-v1/index.html">逐顆來源、前後稿與審查</a></li><li><a href="docs/review/${cycle}/summary.png">精修案例</a> · <a href="docs/review/${cycle}/families.html">圖庫並排</a></li><li><a href="master-icons-all-svg.zip">SVG 全套</a> · <a href="master-icons-alpha.tgz">SVG／React 套件</a></li><li><a href="HANDOFF.md">交付說明</a> · <a href="docs/validation.md">驗證與已知限制</a></li></ul><small>Alpha；Firefox 尚未驗證。工程通過與目視檢查不代表使用者最終定案。</small></html>`);

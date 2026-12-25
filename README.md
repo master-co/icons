@@ -71,7 +71,7 @@ Fixed entries do not accept `corner` or `opticalSize`; `size` only scales the dr
 
 ## Development
 
-Development needs Node.js 24 or later and Bun 1.4.4. The icon packages need Node.js 22 or later; frameworks and the site have their own toolchain requirements.
+Development needs Node.js 24 or later and Bun 1.5.0. The icon packages need Node.js 22 or later; frameworks and the site have their own toolchain requirements.
 
 ```sh
 bun install --frozen-lockfile

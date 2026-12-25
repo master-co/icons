@@ -2,7 +2,7 @@
 
 Optically sized interface icons: a framework-neutral core (`packages/icons`), one adapter package per framework (`packages/icons-{react,vue,svelte,preact,astro}`), the multilingual website (`site/`, see `site/AGENTS.md`) and the review tool (`preview/`). Read `README.md` for commands, `docs/design-system.md` and `skills/master-icons/SKILL.md` before adding or refining icons.
 
-Use Bun 1.4.4 and Node.js 24 or later. Run `bun run check` before committing; run the browser suites listed in `README.md` after site, review or framework changes.
+Use Bun 1.5.0 and Node.js 24 or later. Run `bun run check` before committing; run the browser suites listed in `README.md` after site, review or framework changes.
 
 ## Agent resources
 
