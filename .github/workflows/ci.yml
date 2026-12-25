@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # One Node version, three jobs side by side: a run takes as long as its slowest job, not their sum.
+  # One Node version, jobs side by side: a run takes as long as its slowest job, not their sum.
   packages:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
     env:
       HOME: /root # Firefox refuses a home directory that another user owns
     steps:
@@ -94,8 +94,13 @@ jobs:
   site-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The site suite takes longer than any other job, so each browser runs on its own runner.
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
     env:
       HOME: /root # Firefox refuses a home directory that another user owns
     steps:
@@ -113,8 +118,34 @@ jobs:
           key: turbo-${{ runner.os }}-site-browser-${{ hashFiles('bun.lock') }}-${{ github.sha }}
           restore-keys: |
             turbo-${{ runner.os }}-site-browser-${{ hashFiles('bun.lock') }}-
-      - run: bun run test:site
-      - if: ${{ !inputs.release }}
-        run: bun run test:site:dev
-      - if: ${{ !inputs.release }}
-        run: bun run test:site:hmr
+      # `bun run test:site`, for one browser: Turbo builds the site, then Playwright runs its project.
+      - run: bun run build:site
+      - run: bun run verify:site-browser --project=${{ matrix.browser }}
+
+  # Development checks: they never gate a release, so they have a job of their own.
+  site-development:
+    if: ${{ !inputs.release }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+    env:
+      HOME: /root # Firefox refuses a home directory that another user owns
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install unzip for the Bun setup when the image lacks it
+        run: command -v unzip >/dev/null || (apt-get update && apt-get install --yes --no-install-recommends unzip)
+      - uses: ./.github/actions/setup
+        with:
+          node-version: 26
+      - uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-site-development-${{ hashFiles('bun.lock') }}-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-site-development-${{ hashFiles('bun.lock') }}-
+            turbo-${{ runner.os }}-site-browser-${{ hashFiles('bun.lock') }}-
+      - run: bun run test:site:dev
+      - run: bun run test:site:hmr
