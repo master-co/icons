@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/master-icons-github-dark.png">
+  <img alt="Master Icons" src="assets/brand/master-icons-github-light.png" width="100%">
+</picture>
+
 # Master Icons
 
 Softly rounded, minimal SVG icons drawn for dashboards, apps and web interfaces.

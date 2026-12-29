@@ -1,21 +1,13 @@
-<script lang="ts" module>
- import dark from '../assets/brand/logo/master-icons/master-icons-horizontal-on-dark.svg?raw'
- import light from '../assets/brand/logo/master-icons/master-icons-horizontal-on-light.svg?raw'
- const escapeAttribute=(value:string)=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
-</script>
-
 <script lang="ts">
- import type {SVGAttributes} from 'svelte/elements'
- let {class:className,...props}:SVGAttributes<SVGSVGElement>=$props()
- const instanceId=$props.id()
- function render(source:string,modeClass:string,mode:string){
-  const attributes=Object.entries({...props,class:[className,modeClass].filter(Boolean).join(' ')})
-   .filter(([,value])=>value!=null&&value!==false)
-   .map(([name,value])=>` ${name}="${escapeAttribute(String(value))}"`).join('')
-  return source.replace(/(\sid="|url\(#|href="#)/g,`$1${instanceId}-${mode}-`).replace(/<svg\b/,`<svg${attributes}`)
- }
+  import type { SVGAttributes } from 'svelte/elements'
+  import light from '../assets/brand/logo/master-icons/master-icons-horizontal-small-on-light.svg?url'
+  import dark from '../assets/brand/logo/master-icons/master-icons-horizontal-small-on-dark.svg?url'
+
+  let { class: className, ...props }: SVGAttributes<SVGSVGElement> = $props()
 </script>
 
-<!-- Preserve the original artwork and isolate gradients across themes/instances. -->
-{@html render(dark,'hidden@apply(--site-light)','dark')}
-{@html render(light,'hidden@apply(--site-dark)','light')}
+<!-- The 20px header uses the small cut. Align the M and allow ascenders and descenders outside its box. -->
+<svg {...props} class={className} viewBox="0 -122 704.832089 124" overflow="visible" role="img" aria-label="Master Icons">
+  <image x="0" y="-128" href={light} width="704.832089" height="130.256" class="hidden@apply(--site-dark)" />
+  <image x="0" y="-128" href={dark} width="704.832089" height="130.256" class="hidden@apply(--site-light)" />
+</svg>

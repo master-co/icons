@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {chromium} from '@playwright/test';
+import {nativeVariants} from './lib/native-variants.mjs';
 import {brandCatalog} from '../packages/icons/src/brands.mjs';
 import {renderSvg,escapeXml as esc} from '../packages/icons/src/runtime.mjs';
 const defs=JSON.parse(await readFile('packages/icons/dist/definitions.json'));
@@ -15,7 +16,12 @@ const wrap=(title,body)=>`<!doctype html><html lang="en"><meta charset="utf-8"><
 for(let batch=0;batch<batchCount;batch++){
  const cards=await Promise.all(brandCatalog.slice(batch*16,(batch+1)*16).map(async b=>{
   let src=(await readFile(b.source.localPath,'utf8')).replace(/fill="(?:black|#000000|#000)"/g,'fill="currentColor"');
-  if(b.name==='brand-master')src=src.replace(/<defs>[\s\S]*?<\/defs>/,'').replace(/fill="url\([^"]+\)"/g,'fill="currentColor"');
+  // Compare against the approved three clipping outlines. Paint layers extend beyond them.
+  if(b.name==='brand-master'){
+    const outlines=[...src.matchAll(/<clipPath [^>]*><path d="([^"]+)"\/><\/clipPath>/g)];
+    if(outlines.length!==3)throw new Error('Unexpected Master M clipping paths');
+    src=src.slice(0,src.indexOf('>')+1)+outlines.map(([,d])=>`<path fill="currentColor" d="${d}"/>`).join('')+'</svg>';
+  }
   return `<article class="card" data-name="${b.name}"><div class="title">${esc(b.label)}<small>${b.profile}</small></div><div class="source">${b.source.originalPath?`<img alt="Archived original" width="32" height="32" src="../../../${b.source.originalPath}">`:''}${src}<span>${b.source.originalPath?'Archived raster / vector trace':'Source silhouette'}</span></div>${['sharp','soft','rounded'].map(c=>`<div class="row"><small>${c}</small>${[16,20,24].map(s=>glyph(b.name,s,c)).join('')}</div>`).join('')}<div class="scene">${glyph(b.name,16)}<span>Continue with ${esc(b.label)}</span></div><div class="scene low">${glyph(b.name,20)}<span>${esc(b.label)} connected</span></div></article>`;
  }));
  await writeFile(`${out}/sheet-${batch+1}.html`,wrap(`Brand collection / ${String(batch+1).padStart(2,'0')}`,`<main class="grid">${cards.join('')}</main>`));
@@ -53,5 +59,5 @@ await page.setViewportSize({width:1200,height:450});await page.goto(pathToFileUR
 evidence.push({path:'docs/review/brands-03/overview.png',sha256:sha(await readFile(`${additionsOut}/overview.png`))});
 await browser.close();
 if(browserErrors.length)throw new Error(browserErrors.join('\n'));
-await writeFile(`${out}/evidence.json`,JSON.stringify({date:'2026-11-17',icons:brandCatalog.map(b=>({name:b.name,variantsSha256:sha(JSON.stringify(defs[b.name].variants)),sourceSha256:b.source.sha256,sheet:Math.floor(brandCatalog.indexOf(b)/16)+1})),evidence,checks:{clippedPaths:0,renderedCombinations:brandCatalog.length*9,themes:['light','dark'],dpr:[1,2]},visualDecisions:'decisions.json'},null,2)+'\n');
+await writeFile(`${out}/evidence.json`,JSON.stringify({date:'2026-11-17',icons:brandCatalog.map(b=>({name:b.name,variantsSha256:sha(JSON.stringify(nativeVariants(defs[b.name].variants))),sourceSha256:b.source.sha256,sheet:Math.floor(brandCatalog.indexOf(b)/16)+1})),evidence,checks:{clippedPaths:0,renderedCombinations:brandCatalog.length*9,themes:['light','dark'],dpr:[1,2]},visualDecisions:'decisions.json'},null,2)+'\n');
 console.log(`Rendered ${brandCatalog.length} brands, ${batchCount*4} native-size comparison sheets, overview and hashed evidence.`);

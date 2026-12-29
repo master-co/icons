@@ -67,8 +67,11 @@ test('wide arrows preserve the previous inventory and expose four reviewed physi
   assert.deepEqual(Object.keys(defs).sort(),[...Object.keys(before),...scope.added,'bars','book-read','contract',...businessAdditions,...filledAdditions].sort());
   const current=name=>name==='menu'?'bars':name;
   const changed=Object.keys(before).filter(name=>hash(JSON.stringify(defs[current(name)].variants))!==before[name]);
-  assert.deepEqual(changed.sort(),['file-text','home','images']);
-  for(const name of changed)assert.equal(hash(JSON.stringify(readingBefore[name].variants)),before[name],name);
+  assert.deepEqual(changed.sort(),['brand-master','file-text','home','images']);
+  const brand=(await json('docs/review/brands-01/decisions.json')).icons.find(item=>item.name==='brand-master');
+  assert.equal(hash(JSON.stringify(defs[brand.name].variants)),brand.variantsSha256);
+  assert.equal(hash(await readFile('references/brands-01/master.svg')),brand.sourceSha256);
+  for(const name of changed.filter(name=>name!==brand.name))assert.equal(hash(JSON.stringify(readingBefore[name].variants)),before[name],name);
   const saved=await json(`${root}/01-wide-arrows-final/definitions.json`);
   const decisions=await json(`${root}/decisions.json`);
   const evidence=new Set();

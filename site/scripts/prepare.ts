@@ -84,6 +84,11 @@ const aliases=catalog.icons.filter((icon:{aliasOf?:string})=>icon.aliasOf)
 const prefixes=locales.map(locale=>locale==='en'?'':'/'+locale)
 const aliasRedirects=aliases.flatMap((icon:{name:string;aliasOf:string})=>prefixes.map(prefix=>`${prefix}/icons/${icon.name} ${prefix}/icons/${icon.aliasOf} 301`))
 await writeIfChanged(join(site,'public/_redirects'),[redirects.trimEnd(),...aliasRedirects,''].join('\n'))
-for(const name of ['_headers','favicon.svg','favicon.ico'])await writeIfChanged(join(site,'public',name),await readFile(join(site,'assets',name)))
+for(const name of [
+ '_headers','favicon.svg','favicon.ico',
+ 'brand/v2/logo/mark/master-mark-small-on-dark.svg',
+ 'brand/v2/logo/master-css/master-css-horizontal-on-dark.svg',
+ 'brand/v2/logo/master-css/master-css-horizontal-on-light.svg'
+])await writeIfChanged(join(site,'public',name),await readFile(join(site,'assets',name)))
 console.log(`Guides: ${guides.hit?'content cache hit':'generated'}`)
 console.log(`Prepared ${catalog.iconCount} icons and guides in ${locales.length} languages in ${((performance.now()-started)/1000).toFixed(2)}s`)

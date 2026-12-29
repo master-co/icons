@@ -18,7 +18,7 @@ export default defineConfig({
   // reloads once after preparation, rather than sending every file through HMR.
   server: {watch: {ignored: [fileURLToPath(new URL('./public/**', import.meta.url)), '**/.turbo/**']}},
   // Keep SVG components in Vite so import.meta.env is transformed in dev.
-  resolve:{alias:{'astro/assets/runtime':fileURLToPath(import.meta.resolve('astro/assets/runtime'))}},
+  resolve:{alias:{'../../public/brand/v2/logo/mark/master-mark-small-on-dark.svg': fileURLToPath(new URL('./assets/brand/master-mark-small-on-dark.svg', import.meta.url)),'astro/assets/runtime':fileURLToPath(import.meta.resolve('astro/assets/runtime'))}},
   cacheDir: process.env.MASTER_ICONS_VITE_CACHE_DIR,
   // Cold server dependency optimization can invalidate Astro's registered
   // development environment mid-request. Keep Svelte's server imports as ESM;
