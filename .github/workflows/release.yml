@@ -34,7 +34,7 @@ jobs:
       released: ${{ steps.outcome.outputs.released }}
       version: ${{ steps.outcome.outputs.version }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0 # versions come from tags and the full history
       - uses: ./.github/actions/setup
@@ -57,9 +57,7 @@ jobs:
         run: git diff --exit-code
       - run: bun x aronrepo release --branch "$GITHUB_REF_NAME"
         env:
-          # npm auth is trusted publishing (master-co/icons, release.yml). NPM_TOKEN exists only to publish the
-          # first version, before the packages exist and can trust this workflow; delete it afterwards.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm auth is trusted publishing (master-co/icons, release.yml).
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Record the newest release on main
         id: outcome
@@ -78,10 +76,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
       - name: Install the published version into an empty project and check its provenance
@@ -101,7 +99,7 @@ jobs:
     # Cloudflare Pages builds pages-stable with its Git integration (scripts/build-site-hosted.sh);
     # this job holds no Cloudflare credential and uploads nothing to Cloudflare. See site/README.md.
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0

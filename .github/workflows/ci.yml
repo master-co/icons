@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -47,7 +47,7 @@ jobs:
             from="$BEFORE"
           fi
           bun x aronrepo check --from "$from" --to "$AFTER"
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-packages-${{ hashFiles('bun.lock') }}-${{ github.sha }}
@@ -74,7 +74,7 @@ jobs:
     env:
       HOME: /root # Firefox refuses a home directory that another user owns
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Install unzip for the Bun setup when the image lacks it
@@ -82,7 +82,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           node-version: 26
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-review-browser-${{ hashFiles('bun.lock') }}-${{ github.sha }}
@@ -104,7 +104,7 @@ jobs:
     env:
       HOME: /root # Firefox refuses a home directory that another user owns
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Install unzip for the Bun setup when the image lacks it
@@ -112,7 +112,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           node-version: 26
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-site-browser-${{ hashFiles('bun.lock') }}-${{ github.sha }}
@@ -132,7 +132,7 @@ jobs:
     env:
       HOME: /root # Firefox refuses a home directory that another user owns
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Install unzip for the Bun setup when the image lacks it
@@ -140,7 +140,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           node-version: 26
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-site-development-${{ hashFiles('bun.lock') }}-${{ github.sha }}
