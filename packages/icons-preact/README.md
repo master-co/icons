@@ -43,7 +43,7 @@ The bundled [third-party notices](./THIRD_PARTY_NOTICES.md) identify individual 
 
 Each notice applies to the listed drawings at every size, corner and stroke width. Include the applicable notices when redistributing individual files.
 
-`arrow-right`, `bell`, `calendar`, `chart-waterfall`, `check`, `crane-truck`, `drill`, `drum`, `dumbbell`, `file-text`, `fishing-hook`, `flask-round`, `folder`, `hair-dryer`, `heart`, `heart-filled`, `home`, `hotspot`, `incognito`, `kettlebell`, `lungs`, `milk`, `mushroom`, `orbit`, `plus-minus`, `pocket-knife`, `podcast`, `receipt-dollar`, `screen-rotate`, `search`, `settings`, `star`, `star-filled`, `tape-measure`, `tennis-racket`, `transmission-tower`, `user`, `vacuum-cleaner`, `wheelchair`
+`arrow-right`, `bell`, `calendar`, `chart-waterfall`, `check`, `crane-truck`, `drill`, `drum`, `dumbbell`, `file-text`, `fishing-hook`, `flask-round`, `folder`, `hair-dryer`, `heart`, `heart-filled`, `home`, `hotspot`, `incognito`, `kettlebell`, `lungs`, `milk`, `mushroom`, `orbit`, `plus-minus`, `pocket-knife`, `podcast`, `receipt-dollar`, `screen-rotate`, `search`, `search-x`, `settings`, `star`, `star-filled`, `tape-measure`, `tennis-racket`, `transmission-tower`, `user`, `vacuum-cleaner`, `wheelchair`
 
 ```text
 MIT License
@@ -115,7 +115,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-`baseball`, `basketball`, `bathtub`, `battery-warning`, `bezier-curve`, `bicycle`, `binoculars`, `book-marked`, `butterfly`, `cactus`, `cash-register`, `chalkboard`, `citrus`, `crane-tower`, `crown`, `desk`, `diploma`, `dress`, `fan`, `film-reel`, `globe-stand`, `hair-dryer`, `hand-heart`, `hiking`, `hospital`, `lamp`, `medal`, `medical-mask`, `metronome`, `microscope`, `motorcycle`, `node-corner`, `nut`, `oven`, `person-walking`, `polyline`, `rabbit`, `radio-receiver`, `rocket`, `running`, `scooter`, `screwdriver`, `seat-belt`, `selection-invert`, `siren`, `sock`, `solar-panel`, `speaker`, `split-horizontal`, `split-vertical`, `syringe`, `thermometer`, `traffic-light`, `tram`, `trousers`, `umbrella`, `vinyl-record`, `wall`, `watch`, `wine`
+`baseball`, `basketball`, `bathtub`, `battery-warning`, `bezier-curve`, `bicycle`, `binoculars`, `book-marked`, `butterfly`, `cactus`, `cash-register`, `chalkboard`, `citrus`, `crane-tower`, `crown`, `desk`, `diploma`, `dress`, `fan`, `film-reel`, `globe-stand`, `hair-dryer`, `hand-coins`, `hand-heart`, `hiking`, `hospital`, `lamp`, `medal`, `medical-mask`, `metronome`, `microscope`, `motorcycle`, `node-corner`, `nut`, `oven`, `person-walking`, `polyline`, `rabbit`, `radio-receiver`, `rocket`, `running`, `scooter`, `screwdriver`, `seat-belt`, `selection-invert`, `siren`, `sock`, `solar-panel`, `speaker`, `split-horizontal`, `split-vertical`, `syringe`, `thermometer`, `traffic-light`, `tram`, `trousers`, `umbrella`, `vinyl-record`, `wall`, `watch`, `wine`
 
 ```text
 MIT License
@@ -496,7 +496,7 @@ THE SOFTWARE.
 Master brand. Master. MIT.
 ```
 
-`brand-anthropic`, `brand-apple`, `brand-asana`, `brand-astro`, `brand-aws`, `brand-bitbucket`, `brand-bluesky`, `brand-bun`, `brand-canva`, `brand-claude`, `brand-cloudflare`, `brand-cursor`, `brand-discord`, `brand-docker`, `brand-dribbble`, `brand-dropbox`, `brand-epic-games`, `brand-facebook`, `brand-figma`, `brand-firebase`, `brand-framer`, `brand-github`, `brand-gitlab`, `brand-gmail`, `brand-go`, `brand-google`, `brand-google-drive`, `brand-google-gemini`, `brand-google-meet`, `brand-hugging-face`, `brand-instagram`, `brand-ko-fi`, `brand-kubernetes`, `brand-line`, `brand-linear`, `brand-linkedin`, `brand-mastodon`, `brand-microsoft`, `brand-netlify`, `brand-next-js`, `brand-node-js`, `brand-notion`, `brand-npm`, `brand-nuxt`, `brand-patreon`, `brand-paypal`, `brand-perplexity`, `brand-pinterest`, `brand-postgresql`, `brand-python`, `brand-react`, `brand-reddit`, `brand-shopee`, `brand-shopify`, `brand-signal`, `brand-sketch`, `brand-slack`, `brand-snapchat`, `brand-soundcloud`, `brand-spotify`, `brand-steam`, `brand-stripe`, `brand-supabase`, `brand-svelte`, `brand-telegram`, `brand-threads`, `brand-tiktok`, `brand-trello`, `brand-twitch`, `brand-typescript`, `brand-vercel`, `brand-vimeo`, `brand-vite`, `brand-wechat`, `brand-whatsapp`, `brand-wordpress`, `brand-x`, `brand-youtube`, `brand-zoom`
+`brand-anthropic`, `brand-apple`, `brand-asana`, `brand-astro`, `brand-aws`, `brand-bitbucket`, `brand-bluesky`, `brand-bun`, `brand-canva`, `brand-claude`, `brand-cloudflare`, `brand-cursor`, `brand-discord`, `brand-docker`, `brand-dribbble`, `brand-dropbox`, `brand-epic-games`, `brand-facebook`, `brand-figma`, `brand-firebase`, `brand-framer`, `brand-github`, `brand-gitlab`, `brand-gmail`, `brand-go`, `brand-google`, `brand-google-drive`, `brand-google-gemini`, `brand-google-meet`, `brand-google-sheets`, `brand-hugging-face`, `brand-instagram`, `brand-jcb`, `brand-ko-fi`, `brand-kubernetes`, `brand-line`, `brand-linear`, `brand-linkedin`, `brand-mastercard`, `brand-mastodon`, `brand-microsoft`, `brand-mistral`, `brand-netlify`, `brand-next-js`, `brand-node-js`, `brand-notion`, `brand-npm`, `brand-nuxt`, `brand-patreon`, `brand-paypal`, `brand-perplexity`, `brand-pinterest`, `brand-postgresql`, `brand-python`, `brand-react`, `brand-reddit`, `brand-shopee`, `brand-shopify`, `brand-signal`, `brand-sketch`, `brand-slack`, `brand-snapchat`, `brand-soundcloud`, `brand-spotify`, `brand-steam`, `brand-stripe`, `brand-supabase`, `brand-svelte`, `brand-telegram`, `brand-threads`, `brand-tiktok`, `brand-trello`, `brand-twitch`, `brand-typescript`, `brand-vercel`, `brand-vimeo`, `brand-visa`, `brand-vite`, `brand-wechat`, `brand-whatsapp`, `brand-wordpress`, `brand-x`, `brand-youtube`, `brand-zoom`
 
 ```text
 Simple Icons. Simple Icons contributors; respective brand owners. CC0-1.0.
@@ -609,5 +609,31 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```text
 Master Icons, based on Simple Icons. Simple Icons contributors; Master and contributors; respective brand owners. MIT.
+```
+
+`brand-grok`
+
+```text
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 <!-- End generated artwork notices -->

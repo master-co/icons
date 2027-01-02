@@ -1,12 +1,18 @@
 import {line,n,path,weightDelta} from '../geometry.mjs';
 import {enclosedDetails,knockout} from '../occlusion.mjs';
-import {banknote} from './commerce.mjs';
-import {file,fileParts,returnArrow,ring} from './core.mjs';
+import {banknote,receiptPaper,smallDollar} from './commerce.mjs';
+import {file,fileParts,plus,returnArrow,ring} from './core.mjs';
+import {supportingHand} from '../atlas/body-shapes.mjs';
 import {figure} from './shared.mjs';
 
-function receiveMoney(g){
-  const f=figure(g), x=19.7, tip=11.25, wing=g.v(3,2.95,2.9);
-  const arrow=f.arrow([f.line(x,3.2,x,tip)],[[x-wing,tip-wing],[x,tip],[x+wing,tip-wing]]);
+function payment(g,outgoing=false){
+  // A square cap on the rising wing projects past both axes. Draw it
+  // farther inside the note as the stroke grows.
+  const sharp=outgoing && g.corner==='sharp';
+  const f=figure(g), x=sharp?19.5-weightDelta(g)*.75:19.7;
+  const tip=11.25, wing=g.v(3,2.95,2.9)-(sharp ? .2 : 0);
+  const head=outgoing?3.2:tip, shoulder=outgoing?head+wing:head-wing;
+  const arrow=f.arrow([f.line(x,3.2,x,tip)],[[x-wing,shoulder],[x,head],[x+wing,shoulder]]);
   return knockout(banknote(g,{transaction:true}),arrow,g);
 }
 
@@ -69,7 +75,26 @@ function spreadsheet(g){
 }
 
 export const businessDrawings={
-  'banknote-in':receiveMoney,
+  'banknote-in':payment,
+  'banknote-out':g=>payment(g,true),
+  'hand-coins':g=>{
+    const {path:p,line:l,rect:r,circle}=figure(g);
+    // Center the wrist and the curved fingertip together. Move the
+    // masked groups intact so the heaviest stroke also clears the right edge.
+    const hand=supportingHand({g,p,l,r});
+    for(const [tag,attrs] of hand)if(tag!=='defs')attrs.transform=`translate(${n(-g.s/48)} 0)`;
+    // Center the smaller coin on (4,3) at 16 px. Lift the larger coin
+    // clear of the thumb as the stroke grows.
+    return [...hand,circle(15,5.8-weightDelta(g),2.7),circle(6,4.5,2.4)];
+  },
+  'file-dollar':g=>[...file(g),...smallDollar(g,12,14.25,g.v(.9,.88,.87))],
+  'receipt-plus':g=>{
+    // Align the top edge with the crossbar so no sliver of paper
+    // survives above the knockout. Keep the torn edge in place.
+    const f=figure(g),top=5.25;
+    const badge=plus(g,{x:g.v(12.5,15.5,18.5),y:f.u(top),half:g.v(2,2.5,3)});
+    return knockout([receiptPaper(g,top),f.line(9.25,9.75,13,9.75),f.line(9.25,14.25,14.75,14.25)],badge,g);
+  },
   'banknote-refund':refundMoney,
   'circle-partial':partialProgress,
   'file-undo':recalledFile,

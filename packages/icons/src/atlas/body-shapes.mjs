@@ -23,10 +23,13 @@ export function lungs({g,p,l}){
 export function ear({p}){
  return [p('M6 8.5A6.5 6.5 0 1 1 19 8.5C19 14.5 13 14.5 13 18.5A3.5 3.5 0 1 1 6 18.5'),p('M15 8.5A2.5 2.5 0 0 0 10 8.5V9.5A2 2 0 1 1 10 13.5')];
 }
-export function handHeart({g,p,l,r}){
+export function supportingHand({g,p,l,r},held=[]){
  const palm=p('M6 15L8.5 12.5Q9.5 11.5 11 11.5H14C17 11.5 17 15.5 14 15.5L20 13.5C23 12.5 24 15.5 21 17L14 19.75Q13 20 12 20H6Z');
- const heart=p('M15 5C11 1 7 6 10 9L15 14L20 9C23 6 19 1 15 5Z');
- return [...enclosedDetails(palm,[l(11,15.5,14,15.5)],g),...exteriorDetails(palm,[heart,r(2,15,4,5,g.tip)],g).slice(1)];
+ return [...enclosedDetails(palm,[l(11,15.5,14,15.5)],g),...exteriorDetails(palm,[...held,r(2,15,4,5,g.tip)],g).slice(1)];
+}
+export function handHeart(api){
+ const heart=api.p('M15 5C11 1 7 6 10 9L15 14L20 9C23 6 19 1 15 5Z');
+ return supportingHand(api,[heart]);
 }
 
 export function personStanding({g,c,l,o}){

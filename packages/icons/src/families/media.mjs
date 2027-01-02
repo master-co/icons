@@ -5,10 +5,13 @@ export function imageFrame(g,{left=3,top=4,width=18,height=16,radius=g.r}={}){re
 // Use the same landscape coordinates for a full-size picture and its smaller
 // print. Rotate the centerlines before stroking so stacked frames keep their
 // native pen width and Boolean cutouts work in the same coordinate space.
-function photograph(g,frame,place,sunRadius,stacked=false){
-  const ridgePoints=stacked?[[3,17.2],[10.5,12.5],[19.25,20]]:[[7,20],[15,11],[21,17]];
+function photograph(g,frame,place,sunRadius,{stacked=false,off=false}={}){
+  // A descending slash crosses the usual sun. Keep the sun above it
+  // and lower the opposite ridge enough to leave a continuous channel.
+  const ridgePoints=off?[[3,17],[7.5,12.5],[14,20]]:
+    stacked?[[3,17.2],[10.5,12.5],[19.25,20]]:[[7,20],[15,11],[21,17]];
   const ridge=contour(ridgePoints.map(([x,y])=>place(x,y)),stacked?g.v(.8,1.1,1.5):g.tip);
-  const [cx,cy]=place(stacked?16.5:7.5,8.5);
+  const [cx,cy]=place(stacked||off?16.5:7.5,8.5);
   return [...enclosedDetails(frame,[ridge],g),circle(cx,cy,sunRadius,{fill:'currentColor',stroke:'none'})];
 }
 function printFrame(g,cx,cy,side,degrees){
@@ -76,11 +79,16 @@ const media = {
     const f=figure(g);
     return photograph(g,imageFrame(g),(x,y)=>[f.u(x),f.u(y)],g.v(.9,1.1,1.25));
   },
+  'image-off':g=>{
+    const f=figure(g);
+    const photo=photograph(g,imageFrame(g),(x,y)=>[f.u(x),f.u(y)],g.v(.9,1.1,1.25),{off:true});
+    return knockout(photo,[f.line(3,3,21,21)],g);
+  },
   images: (g) => {
     const side=g.v(13,13.2,13.4);
     const front=printFrame(g,9.65,14.45,side,-7);
     const back=printFrame(g,14.65,9.4,side,8);
-    const [frame,...content]=photograph(g,front.frame,front.place,g.v(.72,.85,1),true);
+    const [frame,...content]=photograph(g,front.frame,front.place,g.v(.72,.85,1),{stacked:true});
     return [...knockout([back.frame],[frame],g,{silhouettes:[frame]}),...content];
   },
   camera: (g) => {

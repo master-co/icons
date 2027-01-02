@@ -2653,6 +2653,42 @@
         "20": "尾部開口與字標留白保持，沒有把字母放大擠框。",
         "24": "原氣泡和尾尖比例保留，與 Telegram 並排不突出過重。"
       }
+    },
+    {
+      "name": "brand-visa",
+      "variantsSha256": "2fd28d967553df7ed79b1c23a1da30d19744494652583b81595f7243b2a3d95c",
+      "sourceSha256": "7cce4eea7b16b6eddf60d7d78b7b814d13ab3001bfa5e184480a7ff4a895e4ad",
+      "sheet": "docs/review/interface-01/brands-compare.png"
+    },
+    {
+      "name": "brand-mastercard",
+      "variantsSha256": "ef23ec2da717e5081fa5f52f05eeeaad8bc727b06ff9f57f3ddb73122bff5835",
+      "sourceSha256": "b6e25beff2c54363d6c79d58a7c924cd484908c8f6203388b6c1fe34accfffaa",
+      "sheet": "docs/review/interface-01/brands-compare.png"
+    },
+    {
+      "name": "brand-jcb",
+      "variantsSha256": "2c05526c4822635cf1f0d84e8c38c76018dc305de538cda7325ff58895ff014d",
+      "sourceSha256": "f69d062a9ccf6238068f9c23a835627b6f3193bb5af63a0be8795bab013a1a21",
+      "sheet": "docs/review/interface-01/brands-compare.png"
+    },
+    {
+      "name": "brand-grok",
+      "variantsSha256": "adc387fb5cdc8e01d088aa8c413963cd497eaf8166403342e32532a8bc7c57b7",
+      "sourceSha256": "9175fc90c22655160231976c849f25a03b888d7cc0e04c5f1b987b659bb07c95",
+      "sheet": "docs/review/interface-01/brands-compare.png"
+    },
+    {
+      "name": "brand-mistral",
+      "variantsSha256": "838e51949fcbced7aa68495987ceb9f55ef6f7c0024dcf870c16efe295a19cd3",
+      "sourceSha256": "88f00cf2e82e4d36bb4fdd0e913df200c6e7d6162ec627cc58cfdd6a4eb17d18",
+      "sheet": "docs/review/interface-01/brands-compare.png"
+    },
+    {
+      "name": "brand-google-sheets",
+      "variantsSha256": "7566741382b7115b04b7e56649846fe64518da5dcece12a97dd3d107af67d470",
+      "sourceSha256": "5f28308c62e37d7d5533f52bbff5b48dc8630189d1c9d9dcbd8d7821f50d877f",
+      "sheet": "docs/review/interface-01/brands-compare.png"
     }
   ],
   "evidence": [
@@ -3155,6 +3191,38 @@
     {
       "path": "docs/review/brand-outline-craft-05/screenshots/before-rows-light-2.png",
       "sha256": "1b8e7e086557a95754c9dd860ca50cfaf5cc6c9ec17dcbe975a92c564f3dbded"
+    },
+    {
+      "path": "docs/review/interface-01/brands-compare.png",
+      "sha256": "79588fd4e99cfe408765b2df19bd5e6109ca0c45417d45987f19c12d781cb44d"
+    },
+    {
+      "path": "docs/review/interface-01/brands-light.png",
+      "sha256": "2f56708e0c2fcdbd7b4fde953044959217d2689ffc223ee4344dec594cb3b6ff"
+    },
+    {
+      "path": "docs/review/interface-01/brands-night.png",
+      "sha256": "bf3f1ea4fbcbbf08104e385264eeadde0142c7600e518e0fa245d253c3276431"
+    },
+    {
+      "path": "docs/review/interface-01/brands-light-2x.png",
+      "sha256": "66c0ec9361ceb3eaf91ada847d651cdf2201592e1127b5deab28673d326cfc44"
+    },
+    {
+      "path": "docs/review/interface-01/brands-night-2x.png",
+      "sha256": "12b6eae6ded0f76b02a305b7d336d6cd8da9a154badf89c223803e71198cdf04"
+    },
+    {
+      "path": "docs/review/interface-01/brands-context.png",
+      "sha256": "94b2766396d207ada26ef6ca98be2e40fb8eb29b390894b7b7ec9cb89aec48c4"
+    },
+    {
+      "path": "docs/review/interface-01/brands-weights.png",
+      "sha256": "5ec9d2b18c27588b30d30db37811874b5d60c9fb3583200ecc8ca1dd9149d216"
+    },
+    {
+      "path": "docs/review/interface-01/16-brands.png",
+      "sha256": "39b0790fd08abab124ab0bffe78ed580746e0b8058fa58bb298b8756bd2e47a0"
     }
   ],
   "checks": {

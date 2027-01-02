@@ -11,12 +11,12 @@ import {renderSvg,strokeRanges} from '../src/runtime.mjs';
 const defs=JSON.parse(await readFile('packages/icons/dist/definitions.json'));
 
 test('requested additions are exported and only the explicit ChatGPT identity alias shares geometry',()=>{
- const names=['openai','chatgpt','microsoft','linkedin','slack','cursor','supabase','vite',"vue-js","javascript","bun","github-copilot","hugging-face","aws","firebase","postgresql","microsoft-teams","outlook","google-meet","canva","dribbble","wordpress","dcard","shopee"].map(n=>'brand-'+n);
+ const names=['visa','mastercard','jcb','grok','mistral','google-sheets','openai','chatgpt','microsoft','linkedin','slack','cursor','supabase','vite',"vue-js","javascript","bun","github-copilot","hugging-face","aws","firebase","postgresql","microsoft-teams","outlook","google-meet","canva","dribbble","wordpress","dcard","shopee"].map(n=>'brand-'+n);
  for(const name of names)assert.ok(defs[name],name);
  assert.deepEqual(defs['brand-chatgpt'].variants,defs['brand-openai'].variants);
  assert.equal(catalog.find(b=>b.name==='brand-chatgpt').concept,'brand-openai');
  assert.equal(catalog.find(b=>b.name==='brand-wechat-outline').concept,'brand-wechat');
- assert.equal(new Set(brandCatalog.map(b=>b.aliasOf || b.styleOf || b.name)).size,88);
+ assert.equal(new Set(brandCatalog.map(b=>b.aliasOf || b.styleOf || b.name)).size,94);
  assert.equal(new Set(brands.map(b=>JSON.stringify(defs[b.name].variants))).size,brands.length-1);
  for(const b of brands.slice(64))for(const size of [16,20,24]){
   const extent=b.optical?.[size]?.extent??brandEnvelopes[b.profile][[16,20,24].indexOf(size)];
@@ -104,7 +104,7 @@ test('new brand artwork terms and trace provenance survive single-file exports',
 test('outlines appear directly in the list and only identity aliases are deduplicated', async()=>{
  const {collectionCards}=await import('../../../scripts/lib/collection-cards.mjs');
  const cards=collectionCards(brandCatalog);
- assert.equal(cards.length,106);
+ assert.equal(cards.length,112);
  const expected=['wechat','github','gitlab','discord','youtube','facebook','linkedin','mastodon','reddit','spotify','soundcloud','pinterest','tiktok','twitch','vimeo','patreon','telegram','line'];
  assert.deepEqual(brands.filter(b=>b.styleOf).map(b=>b.styleOf).sort(),expected.map(n=>'brand-'+n).sort());
  for(const slug of expected){

@@ -1,3 +1,4 @@
+import {interfaceDrawings} from './families/interface.mjs';
 import {businessDrawings} from './families/business.mjs';
 import {filledDrawings} from './families/filled.mjs';
 import {workflowDirectionDrawings} from './families/workflow-directions.mjs';
@@ -55,7 +56,7 @@ import {crossDevice} from './families/cross-device.mjs';
 import {clickGesture} from './families/click-gesture.mjs';
 import {lineTools} from './families/line-tools.mjs';
 import {polygonTools} from './families/polygon-tools.mjs';
-export const drawings={...filledDrawings,...businessDrawings,...workflowDirectionDrawings,...signatureDrawings,...transposeDrawings,...toneToolDrawings,...sectorDrawings,...spiralDrawings,...dropCapDrawings,...decimalDrawings,...selectionInvertDrawings,
+export const drawings={...interfaceDrawings,...filledDrawings,...businessDrawings,...workflowDirectionDrawings,...signatureDrawings,...transposeDrawings,...toneToolDrawings,...sectorDrawings,...spiralDrawings,...dropCapDrawings,...decimalDrawings,...selectionInvertDrawings,
   ...footnoteDrawings,...imageFlowDrawings,
   ...rotationNotificationDrawings,...deviceConnectivityDrawings,...tabStopDrawings,...pageBreakDrawings,...incognitoDrawings,...layerMask,...cellularSignal,...replacementDrawings,...textSearch,...polygonTools,...lineTools,...clickGesture,...crossDevice,...milestoneState,...cellBorderDrawings,...textColor,...strokePatterns,...strokeProperties,...strokeStyles,...numericTools,...voting,...vectorEditing,...canvasTransform,...tableControls,...cellAlignment,...writingDirections,...multiColumn,...textSpacing,...letterCase,...booleanOperations,...identityMediaActions,...objectAlignment,...taskPriorities,...paragraphTools,...headingLevels,...projectSymbols,...directionalControls,...circleStates,...coreDrawings,...additions,...expansion,...atlas,...brandDrawings};
 

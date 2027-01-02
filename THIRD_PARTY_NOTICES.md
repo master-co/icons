@@ -600,6 +600,14 @@ GitLab, Discord, Spotify, Telegram and LINE outlines are Master adaptations of t
 
 These optional interpretations are not official brand assets or an assertion of brand approval. Code licenses do not grant trademark rights. Existing monochrome marks remain the default. See [current design decisions](docs/review/brand-outline-craft-03/decisions.md) for the full selection and rejected candidates.
 
+### Payment, AI and spreadsheet marks
+
+Visa, Mastercard, JCB, Mistral AI and Google Sheets retain the contours from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/17cd4ee07612198a1d8777a060d4100423762a8b/icons). See [CC0](licenses/simple-icons-CC0.txt) and the [disclaimer](licenses/simple-icons-DISCLAIMER.md). Grok retains the [Lobe Icons contour](https://github.com/lobehub/lobe-icons/blob/c71762f85b4eb965f369de91a1063cd5cebbd623/packages/static-svg/icons/grok.svg), copyright (c) 2023 LobeHub, under [MIT](licenses/lobe-icons-MIT.txt). The marks use currentColor and size-specific placement. The original assets are archived in `references/brands-04`. Each owner retains its trademark rights.
+
+### Interface controls
+
+`hand-coins` uses the palm from `hand-heart`, adapted from [Phosphor](https://github.com/phosphor-icons/core/blob/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/regular/hand-heart.svg), copyright (c) 2023 Phosphor Icons, [MIT](licenses/phosphor.txt). `search-x` reuses the search drawing from the [Hugeicons study](https://github.com/hugeicons/hugeicons/blob/834e28d965946c1ee60d080027fe9dae4adc58d0/icons/search-01.svg), copyright (c) 2025 Hugeicons, [MIT](licenses/hugeicons-MIT.txt). The [comparison manifest](references/interface-01/manifest.json) records the separate research assets.
+
 ## Research credits
 
 ### Earlier HTML5 reference

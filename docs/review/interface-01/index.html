@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收付款、文件與介面狀態 · Master Icons</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#fafaf8;--ink:#202321;--muted:#626661;--line:#dcded8;--accent:#156750;--accent-bg:#e3f1e9}
+:root.dark{color-scheme:dark;--bg:#161a19;--ink:#f5f5ef;--muted:#b4b9b6;--line:#3a4340;--accent:#98e2c4;--accent-bg:#233f37}
+body{max-width:966px;margin:0 auto;padding:30px 28px 60px;color:var(--ink);background:var(--bg);font:15px/1.65 system-ui,sans-serif}
+header,nav,fieldset,.grid,.pair,.sample{display:flex;align-items:center}
+header,nav{justify-content:space-between}
+header{letter-spacing:.05em;font-size:13px;font-weight:600}
+time,small,p,code{color:var(--muted)}
+h1{margin:30px 0 2px;font-size:clamp(25px,4vw,34px);line-height:1.45;letter-spacing:.005em}
+h2{font-size:18px;margin:26px 0 10px}
+p{margin:4px 0 12px;max-width:47em}
+nav{gap:10px;flex-wrap:wrap;position:sticky;top:0;padding:14px 0;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+fieldset{border:1px solid var(--line);padding:3px;border-radius:8px;gap:2px;margin:0}
+label,button{cursor:pointer;font:500 14px system-ui;border-radius:5px;padding:7px 12px;color:inherit}
+label:has(:checked),button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent)}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label:has(:focus-visible){outline:2px solid var(--accent)}
+button{border:1px solid var(--line);background:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.pair{border-top:1px solid var(--line);padding:15px 0;gap:18px;min-height:83px}
+.sample{gap:14px;min-width:78px;justify-content:center}
+.sample span{color:var(--muted);font-size:13px}
+.sample img{flex:none}
+.dark .sample img,.dark table img{filter:invert(1)}
+table{width:min(100%,660px);border-collapse:collapse;table-layout:fixed;font-size:13px}
+th,td{padding:7px 0;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--muted)}
+th:first-child{text-align:left;width:82px}
+td img{display:block;margin:auto}
+b{font-weight:570}
+code{display:block;font-size:12.5px;overflow-wrap:anywhere}
+pre{padding:12px 15px;border:1px solid var(--line);border-radius:6px;overflow:auto}
+pre code{color:inherit}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 20px}
+dd{margin:0}
+#brands .sample{justify-content:start;min-width:38px;padding-left:6px}
+small{font-size:13px;font-weight:400;margin-left:8px}
+a{color:var(--accent);text-underline-offset:4px}
+details{border-top:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;font-weight:560}
+details p{margin-top:12px}
+figure{overflow:auto;margin:10px 0}
+figure img{display:block}
+footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-size:13px;color:var(--muted)}
+@media(max-width:710px){body{padding:20px}.grid{grid-template-columns:1fr}label,button{padding:7px 9px}nav{justify-content:start}fieldset{gap:0}h2 small{display:block;margin:3px 0 0}.pair{min-height:74px;padding:10px 0}}
+</style>
+<header>Master Icons　／　圖稿審查 <time>2027.01.02</time></header>
+<h1>收付款、文件與介面狀態</h1>
+<p>左側是原先借用的圖示，右側是新圖稿。切換尺寸和角型，直接比較套件中的 SVG。</p>
+<nav aria-label="圖稿選項">
+ <fieldset aria-label="光學尺寸">
+  <label><input type="radio" name="size" value="16" checked>16 px</label>
+  <label><input type="radio" name="size" value="20">20 px</label>
+  <label><input type="radio" name="size" value="24">24 px</label>
+ </fieldset>
+ <fieldset aria-label="角型">
+  <label><input type="radio" name="corner" value="sharp">直角</label>
+  <label><input type="radio" name="corner" value="soft" checked>微圓</label>
+  <label><input type="radio" name="corner" value="rounded">圓潤</label>
+ </fieldset>
+ <button type="button" aria-pressed="false">深色背景</button>
+</nav>
+<h2>介面圖示 <small>既有替代 → 新圖稿</small></h2>
+<div id="controls" class="grid"></div>
+<h2>品牌標誌 <small>保留單色輪廓，角型不改變標誌</small></h2>
+<div id="brands" class="grid"></div>
+<p>Visa 和 JCB 字樣較扁，16 px 時建議一併顯示卡別名稱。付款與登入按鈕請依品牌規範選用素材。</p>
+<h2>收錄判斷與檢視紀錄</h2>
+<details><summary>四個表格方向與合併記錄</summary>
+<p>上方和左側使用 <b>table-row-insert-above</b>、<b>table-column-insert-left</b>。下方和右側的加號已經畫在 <b>table-row-add</b>、<b>table-column-add</b>，補上方向搜尋詞即可。兩路匯入同一支箭的 <b>workflow-join</b> 可配合「合併到另一筆」，搜尋 merge records 即可找到。</p>
+<figure><img src="before-context.png" alt="原有替代圖示與四方向表格選單"></figure></details>
+<details><summary>用操作名稱搜尋圖示</summary>
+<dl>
+ <dt>drag</dt><dd><code>grip-vertical</code></dd>
+ <dt>discount</dt><dd><code>percent</code></dd>
+ <dt>separator</dt><dd><code>minus</code></dd>
+ <dt>regenerate</dt><dd><code>refresh</code></dd>
+ <dt>toggle list</dt><dd><code>list-collapse</code></dd>
+ <dt>fullscreen exit</dt><dd><code>minimize</code></dd>
+</dl></details>
+<details><summary>16 px 複審與修正前後比較</summary>
+<p>右上加號原本與紙邊錯開，留下細小的突起。讓紙邊對齊加號橫筆後，兩者之間的空隙更乾淨。兩道內文線也各自對齊像素。掌上的小幣移到整數圓心，大幣與拇指在粗線下仍有間隙。</p>
+<p>以下每列先放兩顆同族圖示與新稿，中間是三種角型，右側是 16 px 點陣放大，線寬依序為 1、1.25 與 1.5 px。品牌輪廓固定。</p>
+<figure><img src="16-after.png" alt="八個介面圖示複審後的輪廓與實際像素"></figure>
+<p><a href="16-before.png">查看修整前的收據和硬幣</a></p>
+<figure><img src="16-brands.png" alt="六個品牌的同族比較與 16 px 點陣放大"></figure></details>
+<details><summary>三種尺寸、角型與線寬</summary>
+<p>收據的加號從中央移到右上角，保留鋸齒。掌上兩枚硬幣分開並調整高度。粗線下縮回紙鈔箭翼、校正指尖邊距，方框分享的箭翼也與框頂分開。</p>
+<figure><img src="ui-light.png" srcset="ui-light-2x.png 2x" alt="亮底九組合與低對比"></figure>
+<figure><img src="ui-night.png" srcset="ui-night-2x.png 2x" alt="暗底九組合與低對比"></figure>
+<figure><img src="ui-weights.png" alt="最細和最粗筆畫"></figure>
+<p><a href="cash1-large.png">商務初稿</a>　<a href="status1-large.png">狀態初稿</a>　<a href="ui-large.png">修整後五倍圖</a>　<a href="ui-context.png">文字與同族圖示</a></p></details>
+<details><summary>同尺寸來源比較</summary>
+<p>各組最後一顆為 Master Icons。介面圖示每組前兩顆保留各來源的筆畫與比例。品牌每組左側是上游原圖，右側依圖庫留白置中。<a href="../../../references/interface-01/manifest.json">檢視來源與版本</a></p>
+<figure><img src="ui-compare.png" alt="八個介面圖示各與兩份來源並列"></figure>
+<figure><img src="brands-compare.png" alt="六個單色品牌和來源比較"></figure>
+<figure><img src="brands-light.png" srcset="brands-light-2x.png 2x" alt="亮底品牌圖稿"></figure>
+<figure><img src="brands-night.png" srcset="brands-night-2x.png 2x" alt="深底品牌圖稿"></figure>
+<p><a href="brands-context.png">文字與相鄰標誌</a>　<a href="brands-weights.png">線寬切換</a>　<a href="../../../THIRD_PARTY_NOTICES.md">圖稿聲明</a></p></details>
+<details id="sizes"><summary>12、14、18 px 與原生尺寸並排</summary>
+<p>下表同時顯示六種尺寸，可在頁首切換角型與背景。12、14 px 沿用 16 px 圖稿，18 px 沿用 20 px 圖稿。原生匯入要自行選圖，單改 CSS 寬高不會切換圖稿。</p>
+<table aria-label="顯示尺寸與光學圖稿，單位為像素">
+<thead><tr><th scope="col">顯示尺寸</th><th>12</th><th>14</th><th>16</th><th>18</th><th>20</th><th>24</th></tr></thead>
+<tbody></tbody>
+</table>
+<p>在一倍螢幕上縮到 12 px，報價單的幣符會變得難認，卡別字樣也容易糊成一塊。這些位置建議至少留 16 px，並保留文字。元件排版與實際尺寸的比對屬於 Master UI 工具範圍。</p></details>
+<details><summary>通行金鑰與彩色標誌</summary>
+<p>通行金鑰請採用 <a href="https://fidoalliance.org/get-the-passkey-icon/">FIDO 的官方圖示</a>。其<a href="https://fidoalliance.org/wp-content/uploads/2023/12/FIDO-Passkey_Icon_Usage_Guidelines-August2022.pdf">使用指南</a>要求自訂版本先取得核准，並建議至少以 24 px 呈現。指紋只代表其中一種驗證方式。</p>
+<p>圖庫以單色為原則。若按鈕需要指定色彩或品牌底色，請使用該品牌提供的正式素材。</p></details>
+<footer>Codex（AI）逐張檢視，尚待維護者審定。比較原稿與套件圖稿的來源分開記錄。</footer>
+<script>
+const controls=[
+ ['支出','banknote-out','wallet'],['勞務報酬','hand-coins','coins'],
+ ['報價單','file-dollar','file-text'],['新增請款單','receipt-plus','file-plus'],
+ ['查無結果','search-x','search'],['嚴重警告','octagon-alert','alert-circle'],
+ ['圖片無法載入','image-off','image'],['開啟分享選單','square-arrow-up','upload']
+]
+const brands=[['Visa','brand-visa'],['Mastercard','brand-mastercard'],['JCB','brand-jcb'],['Grok','brand-grok'],['Mistral AI','brand-mistral'],['Google 試算表','brand-google-sheets']]
+function render(){
+ const size=document.querySelector('[name=size]:checked').value
+ const corner=document.querySelector('[name=corner]:checked').value
+ const img=(name,px=size,master=px)=>`<img width="${px}" height="${px}" alt="${name}" title="${name} · ${master} px 圖稿" src="../../../packages/icons/icons/${master}/${corner}/${name}.svg">`
+ for(const [id,list] of [['controls',controls],['brands',brands]]){
+  document.getElementById(id).innerHTML=list.map(([label,name,old])=>`<div class="pair"><div class="sample">${old?img(old)+'<span>→</span>':''}${img(name)}</div><div><b>${label}</b><code>${name}</code></div></div>`).join('')
+ }
+ const sizes=[[12,16],[14,16],[16,16],[18,20],[20,20],[24,24]]
+ const rows=[['展開','chevron-right'],['完成','check'],...controls,...brands.slice(0,3)]
+ document.querySelector('#sizes tbody').innerHTML=rows.map(([label,name])=>
+  `<tr><th scope="row">${label}</th>${sizes.map(([px,master])=>`<td>${img(name,px,master)}</td>`).join('')}</tr>`
+ ).join('')
+}
+document.querySelector('nav').addEventListener('change',render)
+document.querySelector('button').onclick=event=>event.target.setAttribute('aria-pressed',document.documentElement.classList.toggle('dark'))
+render()
+</script>
+</html>

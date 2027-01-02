@@ -7,7 +7,7 @@
 
 Softly rounded, minimal SVG icons drawn for dashboards, apps and web interfaces.
 
-Master Icons focuses on outline, proportion, white space and the trade-offs small sizes demand. It has **965 named icons and 8,685 SVG files**. Read the documentation and browse the collection at [icons.master.co](https://icons.master.co).
+Master Icons focuses on outline, proportion, white space and the trade-offs small sizes demand. It has **979 named icons and 8,811 SVG files**. Read the documentation and browse the collection at [icons.master.co](https://icons.master.co).
 
 ```sh
 npm install @master/icons-react   # or -vue, -svelte, -preact, -astro; @master/icons for plain SVG and JavaScript
@@ -23,7 +23,7 @@ npm install @master/icons-react   # or -vue, -svelte, -preact, -astro; @master/i
 
 These are design goals, not a claim that every icon, display size or background has reached the same finish. The checks run on each batch and their limits are recorded in the [validation log](docs/validation.md) and the batch reports, which cover only the versions and scope they record.
 
-Brands and platforms has 89 brand mark names and 18 outline versions, 107 entries in all. OpenAI and ChatGPT share the Blossom mark under both names. The outline versions of 18 social brands, including GitHub, Telegram, WeChat, Discord and YouTube, are listed in the collection, and each detail switches between the monochrome mark and the outline. Frameworks use `BrandGithubIcon` and `BrandGithubOutlineIcon`; JavaScript uses `BrandGithub` and `BrandGithubOutline`. Marks keep their fixed geometry; outlines accept `strokeWidth`. See the [brand outline review](docs/review/brand-outline-craft-05/index.html) and the [source notices](THIRD_PARTY_NOTICES.md).
+Brands and platforms has 95 brand mark names and 18 outline versions, 113 entries in all. OpenAI and ChatGPT share the Blossom mark under both names. The outline versions of 18 social brands, including GitHub, Telegram, WeChat, Discord and YouTube, are listed in the collection, and each detail switches between the monochrome mark and the outline. Frameworks use `BrandGithubIcon` and `BrandGithubOutlineIcon`; JavaScript uses `BrandGithub` and `BrandGithubOutline`. Marks keep their fixed geometry; outlines accept `strokeWidth`. See the [brand outline review](docs/review/brand-outline-craft-05/index.html) and the [source notices](THIRD_PARTY_NOTICES.md).
 
 ## Using icons
 

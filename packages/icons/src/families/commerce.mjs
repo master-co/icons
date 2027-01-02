@@ -17,17 +17,24 @@ export function dollarMark(path,line,cx,cy,scale=1){
     `Q${x(-3)} ${y(3.25)} ${x(-3)} ${y(2.25)}`);
   return [body,line(cx,y(-4.75),cx,y(-3.25)),line(cx,y(3.25),cx,y(4.75))];
 }
+// A denomination fitted inside a small sheet needs both counters even
+// when the outer frame uses the heaviest stroke.
+export function smallDollar(g,cx,cy,scale){
+  const f=figure(g),mark=dollarMark(f.path,f.line,cx,cy,scale);
+  for(const [,attrs] of mark)attrs['stroke-width']=Math.min(g.stroke*.9,g.v(.85,1.05,1.25));
+  return mark;
+}
 export function banknote(g,{transaction=false}={}){
   const f=figure(g);
   const shell=f.rect(2.5,5.5,transaction?17.5:19,13);
   // Shift the denomination into the uninterrupted part of the paper.
   if(transaction){
-    const mark=dollarMark(f.path,f.line,8.9,12,g.v(.91,.89,.88));
-    // Keep both apertures open as the surrounding note gets heavier.
-    for(const [,attrs] of mark)attrs['stroke-width']=Math.min(g.stroke*.9,g.v(.85,1.05,1.25));
-    return [shell,...mark];
+    return [shell,...smallDollar(g,8.9,12,g.v(.91,.89,.88))];
   }
   return [shell,f.circle(12,12,3),f.dot(6,12,g.stroke/2),f.dot(18,12,g.stroke/2)];
+}
+export function receiptPaper(g,top=3){
+  return figure(g).contour([[5.5,top],[18.5,top],[18.5,21],[15,19],[12,21],[9,19],[5.5,21]],true,Math.min(g.r,.8));
 }
 const commerce = {
   banknote,
@@ -37,7 +44,7 @@ const commerce = {
   },
   receipt: (g) => {
     const f = figure(g);
-    return [f.contour([[5.5, 3], [18.5, 3], [18.5, 21], [15, 19], [12, 21], [9, 19], [5.5, 21]], true, Math.min(g.r, 0.8)), f.line(9, 8, 15, 8), f.line(9, 12.5, 15, 12.5)];
+    return [receiptPaper(g), f.line(9, 8, 15, 8), f.line(9, 12.5, 15, 12.5)];
   },
   invoice: (g) => {
     const f = figure(g);

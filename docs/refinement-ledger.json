@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "date": "2026-12-22",
+  "date": "2027-01-02",
   "scope": "Craft 05 retained review plus individually reviewed Atlas additions",
-  "namedDrawings": 858,
-  "baseConcepts": 252,
+  "namedDrawings": 866,
+  "baseConcepts": 648,
   "statusMeaning": "工程檢查與 Codex 目視紀錄獨立；visually-reviewed-candidate 不等於使用者最終定案。",
   "userApproval": "pending",
-  "reviewCycle": "craft-05 + atlas-craft-01 + atlas-craft-02 + atlas-craft-03 + atlas-craft-04 + atlas-craft-06 soup form refinement + atlas-craft-05 + atlas-craft-07 + atlas-craft-08 + atlas-craft-09 + atlas-craft-10 + atlas-craft-11 + atlas-craft-12 sports simplicity refinement + atlas-craft-13 + atlas-craft-14 + atlas-craft-15 + atlas-craft-16 + atlas-craft-17 + atlas-craft-18 + atlas-craft-19 + atlas-craft-20 + atlas-craft-21 + atlas-craft-22 + atlas-craft-23 + atlas-craft-24 + atlas-craft-25 + atlas-craft-26 + atlas-craft-27 + atlas-craft-28 + atlas-craft-29 + atlas-craft-30 trumpet viewport correction + navigation-01 + menu-01 + reading-documents-01 + business-01 + banknote-02 + banknote-03 + banknote-04 + filled-01",
+  "reviewCycle": "craft-05 + atlas-craft-01 + atlas-craft-02 + atlas-craft-03 + atlas-craft-04 + atlas-craft-06 soup form refinement + atlas-craft-05 + atlas-craft-07 + atlas-craft-08 + atlas-craft-09 + atlas-craft-10 + atlas-craft-11 + atlas-craft-12 sports simplicity refinement + atlas-craft-13 + atlas-craft-14 + atlas-craft-15 + atlas-craft-16 + atlas-craft-17 + atlas-craft-18 + atlas-craft-19 + atlas-craft-20 + atlas-craft-21 + atlas-craft-22 + atlas-craft-23 + atlas-craft-24 + atlas-craft-25 + atlas-craft-26 + atlas-craft-27 + atlas-craft-28 + atlas-craft-29 + atlas-craft-30 trumpet viewport correction + navigation-01 + menu-01 + reading-documents-01 + business-01 + banknote-02 + banknote-03 + banknote-04 + filled-01 + interface-01",
   "baselineCommit": "5413d054",
   "reviewedNames": [
     "arrow-right",
@@ -865,9 +865,17 @@
     "record-filled",
     "heart-filled",
     "star-filled",
-    "bookmark-filled"
+    "bookmark-filled",
+    "banknote-out",
+    "hand-coins",
+    "file-dollar",
+    "receipt-plus",
+    "search-x",
+    "octagon-alert",
+    "image-off",
+    "square-arrow-up"
   ],
-  "reviewSummary": "新增媒體控制與開關狀態的 -filled 實心圖稿，以及錄製圓 record。實心面沿 outline 的描邊外緣推導，開放描邊保留原線寬；對照只用 repository 內已固定的 outline 來源。",
+  "reviewSummary": "新增八個商務、狀態與分享圖示，保留既有圖稿。另有六個單色標誌，見品牌審查紀錄。",
   "previousReview": "docs/refinement-ledger-before-craft-05.json",
   "icons": [
     {
@@ -96571,6 +96579,1006 @@
       "userApproval": "pending",
       "beforeHash": null,
       "afterHash": "83d86e1781fe4c151737affe64284ea83a517ff2e0e0465fde942eff27869a78"
+    },
+    {
+      "name": "banknote-out",
+      "concept": "banknote",
+      "purpose": "現金流列表中的支出，與入帳、退款並列。",
+      "recognitionCues": "紙鈔右上角有向外的直箭，金額留在左半面。",
+      "confusableWith": [
+        "banknote-in",
+        "banknote-refund",
+        "wallet"
+      ],
+      "sourceObservation": "Lucide 的上箭在紙鈔下方，方向未必是付出。Iconoir 用右箭帶出金額。這裡沿用收款的上方開口，反轉箭向，與迴轉的退款箭區隔。",
+      "references": [
+        {
+          "name": "banknote-out",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/banknote-arrow-up.svg",
+          "localPath": "references/interface-01/lucide-banknote-arrow-up.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/banknote-arrow-up.svg",
+          "sha256": "95048c13687c79416b524f5152541a661f412610a963bc0972834ff1142ef8b3",
+          "license": "ISC AND MIT",
+          "sourceName": "banknote-arrow-up",
+          "match": "structural",
+          "role": "comparison-only"
+        },
+        {
+          "name": "banknote-out",
+          "library": "Iconoir",
+          "repository": "iconoir-icons/iconoir",
+          "commit": "39834e3f193bc0cca2c36bebb6a650471977433d",
+          "path": "icons/regular/send-dollars.svg",
+          "localPath": "references/interface-01/iconoir-send-dollars.svg",
+          "url": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/send-dollars.svg",
+          "sha256": "5f9f7a4ce1dd86df8d1681868a038aac7b0eb9d94f6732deb2f09491cf2ea216",
+          "license": "MIT",
+          "sourceName": "send-dollars",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "完整的箭桿表示單次付款，虛線會像待處理交易。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "錢包只有資產含意。沿用收款紙鈔和金額的比例，方端粗線另收回箭翼，避免右端被裁掉。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "bb94c7ad7b0c8c2316611183bed8e7347f2d9447fc6713d64dfc94cc50a9f15b",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "bb94c7ad7b0c8c2316611183bed8e7347f2d9447fc6713d64dfc94cc50a9f15b"
+    },
+    {
+      "name": "hand-coins",
+      "concept": "hand-coins",
+      "purpose": "在給付清單辨認人員報酬，與收入金額分開。",
+      "recognitionCues": "兩個錯開的小圓幣與朝上的掌面。",
+      "confusableWith": [
+        "coins",
+        "hand-heart",
+        "banknote-out"
+      ],
+      "sourceObservation": "Lucide 的手勢較斜，Phosphor 的平掌接住相疊圓幣。保留本庫關懷圖示的手勢，將兩枚硬幣分開，粗線仍有清楚內孔。",
+      "references": [
+        {
+          "name": "hand-coins",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/hand-coins.svg",
+          "localPath": "references/interface-01/lucide-hand-coins.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/hand-coins.svg",
+          "sha256": "3b031c330bd625ece6cb884c9a3f2f41ff8a836c6638bc42c220968716dfb212",
+          "license": "ISC AND MIT",
+          "sourceName": "hand-coins",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "hand-coins",
+          "library": "Phosphor",
+          "repository": "phosphor-icons/core",
+          "commit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+          "path": "assets/regular/hand-coins.svg",
+          "localPath": "references/interface-01/phosphor-hand-coins.svg",
+          "url": "https://github.com/phosphor-icons/core/blob/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/regular/hand-coins.svg",
+          "sha256": "8ac61eda6d2e2f893d7113a734ea12b50316c7ff51a3f5270c3a4cd9b1734add",
+          "license": "MIT",
+          "sourceName": "hand-coins",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "硬幣閉合的輪廓比虛線更能保留小孔。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "原本的小幣在 16 px 一倍螢幕上左右不均。圓心改到 (4,3)，兩枚幣錯開高度，大幣隨線寬上移，讓拇指上方保持留白。手掌與手腕一起左移，留下指尖邊距。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "b0cbc8c81f0c3d6b5ad044ad07de38f68de3afaaea20a1d16f6f3000198330ef",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "b0cbc8c81f0c3d6b5ad044ad07de38f68de3afaaea20a1d16f6f3000198330ef"
+    },
+    {
+      "name": "file-dollar",
+      "concept": "file",
+      "purpose": "報價、估價和金額文件的入口，與合約、一般附件並列。",
+      "recognitionCues": "折角紙張下半部放金額符號。",
+      "confusableWith": [
+        "file-text",
+        "receipt-dollar",
+        "invoice"
+      ],
+      "sourceObservation": "Tabler 把金額放在折角正下方，Hugeicons 則在右下角外掛。選擇紙內放置，16 px 留住完整底邊，三尺寸都保留兩段短豎。",
+      "references": [
+        {
+          "name": "file-dollar",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/file-dollar.svg",
+          "localPath": "references/interface-01/tabler-file-dollar.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/file-dollar.svg",
+          "sha256": "93502fd6f3fd791572f454f43ced5ef0d6d988816f8e942eeeb0df3cff318cd6",
+          "license": "MIT",
+          "sourceName": "file-dollar",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "file-dollar",
+          "library": "Hugeicons Free",
+          "repository": "hugeicons/hugeicons",
+          "commit": "834e28d965946c1ee60d080027fe9dae4adc58d0",
+          "path": "icons/file-dollar.svg",
+          "localPath": "references/interface-01/huge-file-dollar.svg",
+          "url": "https://github.com/hugeicons/hugeicons/blob/834e28d965946c1ee60d080027fe9dae4adc58d0/icons/file-dollar.svg",
+          "sha256": "aa1a2b8903b0badecfdc052667073dbae809b0b3a312306193ec17729ff0f4c7",
+          "license": "MIT",
+          "sourceName": "file-dollar",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "連續紙邊區分完整文件與虛線樣板。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "一般內文線無法呈現金額。沿用文件母型與小型紙鈔字形，限制字形線寬，避免上下的兩處留白消失。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "60c0b96e8e94124bf2ce4fc152123232338214013544a32cf0054da976468234",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "60c0b96e8e94124bf2ce4fc152123232338214013544a32cf0054da976468234"
+    },
+    {
+      "name": "receipt-plus",
+      "concept": "receipt",
+      "purpose": "快速建立請款單，與建立一般文件同時出現在選單。",
+      "recognitionCues": "上角加號、長短兩行和完整的鋸齒紙尾。",
+      "confusableWith": [
+        "receipt",
+        "file-plus",
+        "receipt-dollar"
+      ],
+      "sourceObservation": "Hugeicons 讓右下加號吃掉部分紙尾，MDI 的雙鋸齒占去上下空間。改用上角，16 px 能保留原有撕線，與一般文件加號並列時紙尾仍清楚。",
+      "references": [
+        {
+          "name": "receipt-plus",
+          "library": "Hugeicons Free",
+          "repository": "hugeicons/hugeicons",
+          "commit": "834e28d965946c1ee60d080027fe9dae4adc58d0",
+          "path": "icons/add-invoice.svg",
+          "localPath": "references/interface-01/huge-add-invoice.svg",
+          "url": "https://github.com/hugeicons/hugeicons/blob/834e28d965946c1ee60d080027fe9dae4adc58d0/icons/add-invoice.svg",
+          "sha256": "720fae5065b737152dcddf14b6a80cad3774e0af1d3bdd4c7e2b0a4078fb6001",
+          "license": "MIT",
+          "sourceName": "add-invoice",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "receipt-plus",
+          "library": "Material Design Icons",
+          "repository": "Templarian/MaterialDesign",
+          "commit": "2424e748e0cc63ab7b9c095a099b9fe239b737c0",
+          "path": "svg/receipt-text-plus-outline.svg",
+          "localPath": "references/interface-01/mdi-receipt-text-plus-outline.svg",
+          "url": "https://github.com/Templarian/MaterialDesign/blob/2424e748e0cc63ab7b9c095a099b9fe239b737c0/svg/receipt-text-plus-outline.svg",
+          "sha256": "a472b1d9593eb4616df654349a7a0304a9e70b758031dc52f5d70d3afd00b32c",
+          "license": "Apache-2.0",
+          "sourceName": "receipt-text-plus-outline",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "靠紙邊鋸齒辨識收據，不需要另一條虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "中央加號像醫療標記，改置於右上。將紙頂對齊加號橫畫，避免在加號旁留下突起，並令 16 px 的內文線對齊 6.5 和 9.5 px，保留完整撕線。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "a571eaa7808b6dfc90d46f06d2bc1d8b7a47620459c307aa7aba0a4defb30815",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "a571eaa7808b6dfc90d46f06d2bc1d8b7a47620459c307aa7aba0a4defb30815"
+    },
+    {
+      "name": "search-x",
+      "concept": "search",
+      "purpose": "搜尋後沒有符合項目的空狀態，與搜尋入口及縮小操作區隔。",
+      "recognitionCues": "鏡片內的小叉保持四端與圓周分離。",
+      "confusableWith": [
+        "search",
+        "zoom-out",
+        "x"
+      ],
+      "sourceObservation": "Lucide 的大鏡片和叉號醒目，Tabler 的叉較小、留白寬。取本庫搜尋鏡片的實際圓心，叉號在兩者之間，16 px 仍能分開斜線和外圈。",
+      "references": [
+        {
+          "name": "search-x",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/search-x.svg",
+          "localPath": "references/interface-01/lucide-search-x.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/search-x.svg",
+          "sha256": "863198639ed04b9829f4859f0f2ef20726e645048a054005a7a919333ca953fd",
+          "license": "ISC AND MIT",
+          "sourceName": "search-x",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "search-x",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/zoom-cancel.svg",
+          "localPath": "references/interface-01/tabler-zoom-cancel.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/zoom-cancel.svg",
+          "sha256": "e98bcce6866cc28beb851ba42463b37e5474199197ced4b34c46f28bcd569880",
+          "license": "MIT",
+          "sourceName": "zoom-cancel",
+          "match": "structural",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "缺少結果已由叉號表達，虛線環容易像載入中。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "普通搜尋只說明可以查找。放大鏡和叉共用現有母型，依光學尺寸調整叉臂長，保留完整握柄。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "ef750bb6bffc4ec948879e3d9c99952e44a9d0953d1511d51852697411446bcf",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "ef750bb6bffc4ec948879e3d9c99952e44a9d0953d1511d51852697411446bcf"
+    },
+    {
+      "name": "octagon-alert",
+      "concept": "octagon",
+      "purpose": "操作被阻止時的嚴重警告，與可繼續的一般提醒並列。",
+      "recognitionCues": "八角形停止輪廓和中置驚嘆號。",
+      "confusableWith": [
+        "octagon",
+        "alert-circle",
+        "alert-triangle"
+      ],
+      "sourceObservation": "Tabler 的八邊輪廓較厚，Phosphor 讓驚嘆號較長。保留既有八邊形的切角和圓形警示的點距，三尺寸下圓點與直筆都分離。",
+      "references": [
+        {
+          "name": "octagon-alert",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/alert-octagon.svg",
+          "localPath": "references/interface-01/tabler-alert-octagon.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/alert-octagon.svg",
+          "sha256": "521244fedbb2164936f9ea383cb85020479dbbc5b6aa9ec8de0bfa62574ce179",
+          "license": "MIT",
+          "sourceName": "alert-octagon",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "octagon-alert",
+          "library": "Phosphor",
+          "repository": "phosphor-icons/core",
+          "commit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+          "path": "assets/regular/warning-octagon.svg",
+          "localPath": "references/interface-01/phosphor-warning-octagon.svg",
+          "url": "https://github.com/phosphor-icons/core/blob/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/regular/warning-octagon.svg",
+          "sha256": "47db99799b11ee693baa8437f3cd1122f844b2dc28ec8abaafc3ca572cb9c35a",
+          "license": "MIT",
+          "sourceName": "warning-octagon",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "完整停止輪廓有助辨認嚴重程度，不弱化成虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "以既有八邊形取代提醒外圈，保留與其他警示相同的字形，讓單色介面也能顯示阻擋層級。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "d2c5d08f46ee8424efde0759ba745a9cb530f0ffdaa83a621c0000a763de2538",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "d2c5d08f46ee8424efde0759ba745a9cb530f0ffdaa83a621c0000a763de2538"
+    },
+    {
+      "name": "image-off",
+      "concept": "image",
+      "purpose": "在附件或文章中標記無法載入的圖片。",
+      "recognitionCues": "斜線兩側分別保留山稜和日點，外框透明斷開。",
+      "confusableWith": [
+        "image",
+        "image-plus",
+        "video-off"
+      ],
+      "sourceObservation": "Lucide 的斜線穿過日輪，Tabler 把日點移向另一角。較窄的相框下，降低山峰，讓斜線下方的通道和右上角的日點都清楚。",
+      "references": [
+        {
+          "name": "image-off",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/image-off.svg",
+          "localPath": "references/interface-01/lucide-image-off.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/image-off.svg",
+          "sha256": "7c83ed5b6ebfbe7aa36457e6c5e6d5cbe25dc5dba54203e2decdbee1654bf80c",
+          "license": "ISC AND MIT",
+          "sourceName": "image-off",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "image-off",
+          "library": "Tabler",
+          "repository": "tabler/tabler-icons",
+          "commit": "4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35",
+          "path": "icons/outline/photo-off.svg",
+          "localPath": "references/interface-01/tabler-photo-off.svg",
+          "url": "https://github.com/tabler/tabler-icons/blob/4581ad20d8d13e24f6c3be75caaea1c4ad6c4b35/icons/outline/photo-off.svg",
+          "sha256": "9d554e2af91bb4bec9878543edc2f5ce454767205c2635b494bff8c37956b683",
+          "license": "MIT",
+          "sourceName": "photo-off",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "失效靠斜線表示，實線框仍須讓人看出是圖片。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "完整相片無法提示失效狀態。由相片母型安排山稜方向與日點，以實際斜線外緣扣除框線，避免近接碎片。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "40f819f2536a58d5cf69894486ce2188d2eabed7c01dc7894789b5df1ac2e274",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "40f819f2536a58d5cf69894486ce2188d2eabed7c01dc7894789b5df1ac2e274"
+    },
+    {
+      "name": "square-arrow-up",
+      "concept": "share",
+      "purpose": "分享選單與瀏覽器操作說明，讓使用者能比對方框上箭頭。",
+      "recognitionCues": "從有兩段上緣的盒子中央向上伸出的箭桿。",
+      "confusableWith": [
+        "share",
+        "upload",
+        "external-link"
+      ],
+      "sourceObservation": "Lucide、Iconoir 的分享符號都採開放的托盤。為了區別上傳，增加兩段向內回折的上緣，在 16 px 粗線下加大箭翼下方的空隙。",
+      "references": [
+        {
+          "name": "square-arrow-up",
+          "library": "Lucide",
+          "repository": "lucide-icons/lucide",
+          "commit": "55782beff3a0133df79c417eb68f96e8f19e2404",
+          "path": "icons/share.svg",
+          "localPath": "references/interface-01/lucide-share.svg",
+          "url": "https://github.com/lucide-icons/lucide/blob/55782beff3a0133df79c417eb68f96e8f19e2404/icons/share.svg",
+          "sha256": "be8870646f636f4db03fd2d1d5db4912a1ab03ce2cfcc5daacc15fa8e105dbc2",
+          "license": "ISC AND MIT",
+          "sourceName": "share",
+          "match": "exact",
+          "role": "comparison-only"
+        },
+        {
+          "name": "square-arrow-up",
+          "library": "Iconoir",
+          "repository": "iconoir-icons/iconoir",
+          "commit": "39834e3f193bc0cca2c36bebb6a650471977433d",
+          "path": "icons/regular/share-ios.svg",
+          "localPath": "references/interface-01/iconoir-share-ios.svg",
+          "url": "https://github.com/iconoir-icons/iconoir/blob/39834e3f193bc0cca2c36bebb6a650471977433d/icons/regular/share-ios.svg",
+          "sha256": "99416006ec3493c4b32dea800c80125eaedf2ed62f0173952d098d9d6d932710",
+          "license": "MIT",
+          "sourceName": "share-ios",
+          "match": "exact",
+          "role": "comparison-only"
+        }
+      ],
+      "effects": {
+        "dashes": {
+          "used": false,
+          "reason": "箭頭與容器是實體操作標誌，無需路徑虛線。"
+        },
+        "opacity": {
+          "used": false,
+          "reason": "在淺底和深底保留小尺寸辨識線索的對比。"
+        },
+        "gradients": {
+          "used": false,
+          "reason": "以單色輪廓呈現形狀與方向，無需明暗過渡。"
+        }
+      },
+      "change": {
+        "kind": "new",
+        "reason": "節點連線無法對照系統按鈕。提高盒壁並保留兩肩，讓箭尾伸入方框，方形端帽與上緣不相接。",
+        "before": null
+      },
+      "visualReview": {
+        "status": "visually-reviewed-candidate",
+        "reviewer": "Codex (AI)",
+        "date": "2027-01-02",
+        "batch": "interface-01",
+        "skillVersion": "0.5.21",
+        "variantsSha256": "2166d10486c0d3309d103a8822d2c519b5473b5e01a144542949fe7db1a0d351",
+        "checks": [
+          "native-16/20/24",
+          "sharp/soft/rounded",
+          "light/dark",
+          "55% foreground",
+          "DPR-1/2",
+          "minimum-and-maximum-strokes",
+          "two-pinned-sources",
+          "family-and-text"
+        ],
+        "evidence": [
+          {
+            "path": "docs/review/interface-01/ui-compare.png",
+            "sha256": "ae82b6fcc37f3fd10fd8f082df0a8d44690ddf6f556d0310a0e95303a2aaa0af"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light.png",
+            "sha256": "c3e3a6ae28422097271d596d2a90a9038a8b4180f0700907ec4e51a43aeecdb1"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night.png",
+            "sha256": "18ec47bff6ed196cf08f6a30f5ac0f8a0d1bc6caaa9f5f77513e8e662744d0b6"
+          },
+          {
+            "path": "docs/review/interface-01/ui-light-2x.png",
+            "sha256": "550eb80b64a9af63d4c86f09745f82caaae75f3529483b5d15aa016ce75303bb"
+          },
+          {
+            "path": "docs/review/interface-01/ui-night-2x.png",
+            "sha256": "f95fbb0bea5550208564229764f11bbd4effdeb2a3c7ccdf2edadfb8d2a9e7dd"
+          },
+          {
+            "path": "docs/review/interface-01/ui-context.png",
+            "sha256": "819ec75b06d565db14424ac9a3ea3e9002aa6e9b490d13460489892402ac5d36"
+          },
+          {
+            "path": "docs/review/interface-01/ui-weights.png",
+            "sha256": "fe1feb631795b0fd607e60d518f459aaad28b674be2d2a330f5aea9f1d2e932f"
+          },
+          {
+            "path": "docs/review/interface-01/ui-large.png",
+            "sha256": "c8cd3afd45d9db1133fe5f73bd7a6a30c2614cb1c8ed5ffde32cd5745df0ab5a"
+          },
+          {
+            "path": "docs/review/interface-01/16-before.png",
+            "sha256": "6249890e979f57a58997382e0488dc2704c5c166caf67e0aad3389fdfcad933f"
+          },
+          {
+            "path": "docs/review/interface-01/16-after.png",
+            "sha256": "335d916360341670703c47e9e76660a7295b683b0dc8b588d12bc26e9ea032b2"
+          }
+        ]
+      },
+      "status": "visually-reviewed-candidate",
+      "userApproval": "pending",
+      "beforeHash": null,
+      "afterHash": "2166d10486c0d3309d103a8822d2c519b5473b5e01a144542949fe7db1a0d351"
     }
   ],
   "additions": {
@@ -97622,6 +98630,22 @@
       ],
       "modified": [],
       "evidence": "docs/review/filled-01/index.html"
+    },
+    {
+      "cycle": "interface-01",
+      "date": "2027-01-02",
+      "added": [
+        "banknote-out",
+        "hand-coins",
+        "file-dollar",
+        "receipt-plus",
+        "search-x",
+        "octagon-alert",
+        "image-off",
+        "square-arrow-up"
+      ],
+      "modified": [],
+      "evidence": "docs/review/interface-01/index.html"
     }
   ],
   "rebuild": {

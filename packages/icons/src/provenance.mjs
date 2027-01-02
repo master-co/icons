@@ -13,7 +13,20 @@ export const preservedNotices = Object.freeze(Object.fromEntries([
 // construction. Retain attribution conservatively despite rewritten geometry.
 import atlasSources from './atlas-provenance.json' with {type:'json'};
 import rebuildSources from './rebuild-provenance.json' with {type:'json'};
-export const adaptedSources=Object.freeze({...atlasSources,...rebuildSources,contract:{
+export const adaptedSources=Object.freeze({...atlasSources,...rebuildSources,
+'hand-coins':{
+  ...atlasSources['hand-heart'],
+  modifications:'Shared palm, thumb and cuff from hand-heart. Two separated coins replace the heart.',
+},
+'search-x':{
+  kind:'adapted-redraw',author:'Hugeicons',license:'MIT',
+  copyright:'Copyright (c) 2025 Hugeicons',
+  commit:'834e28d965946c1ee60d080027fe9dae4adc58d0',
+  reference:'https://github.com/hugeicons/hugeicons/blob/834e28d965946c1ee60d080027fe9dae4adc58d0/icons/search-01.svg',
+  licenseFile:'licenses/hugeicons-MIT.txt',
+  modifications:'Shared the search study’s lens and handle and fitted an optical cross inside the lens.',
+},
+contract:{
   ...rebuildSources.signature,
   modifications:'The handwritten initial and shoulder are optically fitted and simplified to fit the folded document at native sizes.',
 },...Object.fromEntries(['megaphone','handshake','layers'].map(name=>[name,{

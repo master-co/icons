@@ -64,7 +64,9 @@ test('wide arrows preserve the previous inventory and expose four reviewed physi
   const readingBefore=await json('references/reading-documents-01/master-before.json');
   const businessAdditions=(await json('packages/icons/src/business-scope.json')).map(icon=>icon.name);
   const filledAdditions=(await json('packages/icons/src/filled-scope.json')).map(icon=>icon.name);
-  assert.deepEqual(Object.keys(defs).sort(),[...Object.keys(before),...scope.added,'bars','book-read','contract',...businessAdditions,...filledAdditions].sort());
+  const interfaceAdditions=(await json('packages/icons/src/interface-scope.json')).map(icon=>icon.name);
+  const brandAdditions=['visa','mastercard','jcb','grok','mistral','google-sheets'].map(name=>'brand-'+name);
+  assert.deepEqual(Object.keys(defs).sort(),[...Object.keys(before),...scope.added,'bars','book-read','contract',...businessAdditions,...filledAdditions,...interfaceAdditions,...brandAdditions].sort());
   const current=name=>name==='menu'?'bars':name;
   const changed=Object.keys(before).filter(name=>hash(JSON.stringify(defs[current(name)].variants))!==before[name]);
   assert.deepEqual(changed.sort(),['brand-master','file-text','home','images']);

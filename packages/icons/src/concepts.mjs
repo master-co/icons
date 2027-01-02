@@ -1,5 +1,7 @@
 // Direction and state variants remain named drawings, not extra base concepts.
 export const conceptOf = {
+  'banknote-out':'banknote','file-dollar':'file','receipt-plus':'receipt',
+  'search-x':'search','octagon-alert':'octagon','image-off':'image','square-arrow-up':'share',
   'banknote-in':'banknote','banknote-refund':'banknote','circle-partial':'circle',
   'file-undo':'file','file-pdf':'file','file-spreadsheet':'file',
   frown:'smile','thumbs-down':'thumbs-up','book-open':'book','book-read':'book',notebook:'book',
