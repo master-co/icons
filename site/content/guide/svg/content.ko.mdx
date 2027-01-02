@@ -11,6 +11,21 @@ openGraph:
 
 인라인 SVG는 `currentColor`를 사용합니다. `<img>`로 불러온 외부 SVG는 주변 글자색을 상속하지 않습니다.
 
+텍스트 옆에 장식용 체크 표시를 넣으려면 `@master/icons/svg/16/soft/check.svg`를 사이트의 `/icons/check.svg`로 복사하세요. CSS 마스크를 사용하면 체크 표시가 글자색을 따릅니다. 상태는 텍스트로도 알려 주세요.
+
+```css
+.complete::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.375em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/icons/check.svg") center / contain no-repeat;
+}
+```
+
 ## JavaScript 렌더러 \{#javascript\}
 
 ```js
@@ -31,3 +46,11 @@ const svg = renderSvg(Search, { size: 20, corner: 'soft', label: 'Search' });
 | `direction` | `'ltr'` | `'rtl'`이면 방향성이 있는 아이콘을 좌우 반전 |
 
 `direction`이 `rtl`일 때는 `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right`, `chevrons-left`, `chevrons-right`, `undo`, `redo`만 좌우로 뒤집힙니다.
+
+편집기나 HTML 템플릿에 원본 하나만 필요하다면 네이티브 데이터를 직접 가져오세요. `renderMasterSvg`는 해당 원본의 크기와 모서리, 선 두께를 사용합니다. `color`, `label`, `direction`, 표시 크기인 `size`를 지정할 수 있습니다. `size`를 바꾸면 같은 원본이 확대되거나 축소됩니다.
+
+```js
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
+const svg = renderMasterSvg(master, { label: '검색 결과 없음' });
+```

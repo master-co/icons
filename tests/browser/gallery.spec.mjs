@@ -74,13 +74,11 @@ test('all SVG presets parse and rasterize without clipping at this DPR',async({p
   await page.goto('/');
   const result=await page.evaluate(async()=>{
     const {definitions,catalog}=await fetch('/dist/preview/data.json').then(r=>r.json());
-    const {renderSvg}=await import('/dist/runtime.js');
+    const {renderSvg,renderMasterSvg,strokeRanges}=await import('/dist/runtime.js');
     const failures=[],metrics=[];const ratio=devicePixelRatio,pad=4;
-    for(const item of catalog.inventory){
-      const size=item.opticalSize;
-      const svg=renderSvg(definitions[item.name],{size,corner:item.corner});
+    async function raster(svg,size,path){
       const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
-      if(doc.querySelector('parsererror')){failures.push(item.path+': parse');continue;}
+      if(doc.querySelector('parsererror')){failures.push(path+': parse');return;}
       // Extend the viewBox to reveal strokes that a normal SVG viewport clips.
       const outer=doc.documentElement;outer.setAttribute('viewBox',`-${pad} -${pad} ${size+pad*2} ${size+pad*2}`);
       outer.setAttribute('width',String((size+pad*2)*ratio));outer.setAttribute('height',String((size+pad*2)*ratio));outer.setAttribute('color','#000');
@@ -88,8 +86,19 @@ test('all SVG presets parse and rasterize without clipping at this DPR',async({p
       const canvas=document.createElement('canvas');canvas.width=canvas.height=(size+pad*2)*ratio;const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
       const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;let count=0,minX=Infinity,minY=Infinity,maxX=-1,maxY=-1;
       for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++)if(pixels[(y*canvas.width+x)*4+3]>8){count++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
-      if(!count||minX<pad*ratio||minY<pad*ratio||maxX>=(size+pad)*ratio||maxY>=(size+pad)*ratio)failures.push({path:item.path,bounds:[minX,minY,maxX,maxY],count});
-      metrics.push({name:item.name,size,corner:item.corner,bounds:[minX/ratio-pad,minY/ratio-pad,(maxX+1)/ratio-pad,(maxY+1)/ratio-pad],inkPixels:count});
+      if(!count||minX<pad*ratio||minY<pad*ratio||maxX>=(size+pad)*ratio||maxY>=(size+pad)*ratio)failures.push({path,bounds:[minX,minY,maxX,maxY],count});
+      return {bounds:[minX/ratio-pad,minY/ratio-pad,(maxX+1)/ratio-pad,(maxY+1)/ratio-pad],inkPixels:count};
+    }
+    for(const {name,opticalSize:size,corner,path} of catalog.inventory){
+      const definition=definitions[name];
+      metrics.push({name,size,corner,...await raster(renderSvg(definition,{size,corner}),size,path)});
+      // At the heaviest weight the square arrow cap and the fingertip can
+      // extend beyond the right edge even when the default drawing fits.
+      if(name==='banknote-out'||name==='hand-coins'){
+        const width=strokeRanges[size][1];
+        const master=definition.strokes[width][size][corner];
+        await raster(renderMasterSvg({...master,size,opticalSize:size,corner}),size,path+' @ '+width);
+      }
     }
     return {dpr:ratio,count:catalog.inventory.length,failures,metrics};
   });

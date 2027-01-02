@@ -11,6 +11,21 @@ openGraph:
 
 Inline SVG 使用 `currentColor`。透過 `<img>` 載入的外部 SVG 不會繼承周圍文字的顏色。
 
+若要在文字旁放裝飾用的勾號，先將 `@master/icons/svg/16/soft/check.svg` 複製到網站的 `/icons/check.svg`。用 CSS 遮罩讓勾號跟著文字變色，並以可見文字說明狀態。
+
+```css
+.complete::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.375em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/icons/check.svg") center / contain no-repeat;
+}
+```
+
 ## JavaScript 渲染器 \{#javascript\}
 
 ```js
@@ -31,3 +46,11 @@ const svg = renderSvg(Search, { size: 20, corner: 'soft', label: 'Search' });
 | `direction` | `'ltr'` | `'rtl'` 會鏡像具方向性的圖示 |
 
 設定 `direction` 為 `rtl` 時，只有 `arrow-left`、`arrow-right`、`chevron-left`、`chevron-right`、`chevrons-left`、`chevrons-right`、`undo` 與 `redo` 會鏡像。
+
+編輯器或 HTML 範本只需一份圖稿時，可直接匯入原生資料。`renderMasterSvg` 會沿用該圖稿的尺寸、圓角與線寬。可傳入 `color`、`label`、`direction` 和顯示尺寸 `size`。變更 `size` 只會縮放同一份圖稿。
+
+```js
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
+const svg = renderMasterSvg(master, { label: '查無結果' });
+```

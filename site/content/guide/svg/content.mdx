@@ -4,6 +4,21 @@ Download a single SVG from the [collection](/icons), or a ZIP archive of every i
 
 Inline SVG uses `currentColor`. An external SVG loaded through `<img>` does not inherit the surrounding text color.
 
+For a decorative check beside text, copy `@master/icons/svg/16/soft/check.svg` to `/icons/check.svg` on your site. A CSS mask lets the mark follow the text color. Keep the meaning in the visible text.
+
+```css
+.complete::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.375em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/icons/check.svg") center / contain no-repeat;
+}
+```
+
 ## JavaScript renderer \{#javascript\}
 
 ```js
@@ -24,3 +39,11 @@ const svg = renderSvg(Search, { size: 20, corner: 'soft', label: 'Search' });
 | `direction` | `'ltr'` | `'rtl'` mirrors directional icons |
 
 Only `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right`, `chevrons-left`, `chevrons-right`, `undo` and `redo` mirror when `direction` is `rtl`.
+
+To render just one drawing in an editor or an HTML template, import its native data. `renderMasterSvg` uses the size, corner and stroke of the supplied master. It accepts `color`, `label`, `direction` and a display `size`. Changing `size` scales that same drawing.
+
+```js
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
+const svg = renderMasterSvg(master, { label: 'No results' });
+```

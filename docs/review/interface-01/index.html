@@ -84,6 +84,13 @@ footer{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-si
  <dt>toggle list</dt><dd><code>list-collapse</code></dd>
  <dt>fullscreen exit</dt><dd><code>minimize</code></dd>
 </dl></details>
+<details><summary>在編輯器輸出單一圖稿的 SVG 字串</summary>
+<p>匯入一份原生圖稿即可沿用它的線寬與角型。這裡的按鈕已經有文字標籤，因此讓輔助技術略過裝飾用的箭頭。</p>
+<pre><code>import { master } from '@master/icons/data/native/16/soft/chevron-right'
+import { renderMasterSvg } from '@master/icons/runtime'
+
+const arrow = renderMasterSvg(master)</code></pre>
+<p>若箭頭是按鈕唯一的內容，請在按鈕上標明動作。<a href="../../../site/content/guide/svg/content.tw.mdx">SVG 指南</a>另有 CSS 遮罩和獨立圖示的標籤範例。</p></details>
 <details><summary>16 px 複審與修正前後比較</summary>
 <p>右上加號原本與紙邊錯開，留下細小的突起。讓紙邊對齊加號橫筆後，兩者之間的空隙更乾淨。兩道內文線也各自對齊像素。掌上的小幣移到整數圓心，大幣與拇指在粗線下仍有間隙。</p>
 <p>以下每列先放兩顆同族圖示與新稿，中間是三種角型，右側是 16 px 點陣放大，線寬依序為 1、1.25 與 1.5 px。品牌輪廓固定。</p>

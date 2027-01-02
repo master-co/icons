@@ -1,7 +1,14 @@
 import { createRef } from 'react';
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
 import { Search, renderSvg } from '@master/icons';
 import { SearchIcon, TicketIcon, DashboardIcon, FolderSearchIcon, KanbanIcon, SelectionIcon, DatabaseBackupIcon, GitPullRequestIcon } from '@master/icons-react';
 import { SearchIcon as StaticSearch } from '@master/icons-react/16/soft';
+renderMasterSvg(master,{size:14,color:'currentColor',label:'查無結果',direction:'ltr'});
+// @ts-expect-error a native drawing has no alternative strokes
+renderMasterSvg(master,{strokeWidth:2});
+// @ts-expect-error changing corners needs a different drawing
+renderMasterSvg(master,{corner:'sharp'});
 renderSvg(Search,{size:18,corner:'soft',opticalSize:'auto',label:'搜尋'});
 <SearchIcon size={20} corner="rounded" ref={createRef<SVGSVGElement>()} aria-label="搜尋" />;
 <StaticSearch size={16} className="icon" />;

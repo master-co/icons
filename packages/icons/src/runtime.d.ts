@@ -17,7 +17,7 @@ export interface IconOptions {
   label?: string;
   direction?: 'ltr' | 'rtl';
 }
-export interface ResolvedIcon extends IconMaster { size: number; opticalSize: OpticalSize; corner: Corner; }
+export interface ResolvedIcon extends IconMaster { size: number; opticalSize: OpticalSize; corner: Corner; direction?: IconDefinition['direction']; }
 export const opticalSizes: readonly OpticalSize[];
 export const cornerStyles: readonly Corner[];
 export const strokeWidths: readonly number[];
@@ -26,6 +26,7 @@ export function resolveStroke(master: ResolvedIcon, strokeWidth?: number | null)
 export function getOpticalSize(size?: number, opticalSize?: OpticalSize | 'auto'): OpticalSize;
 export function resolveIcon(definition: IconDefinition, options?: IconOptions): ResolvedIcon;
 export function renderSvg(definition: IconDefinition, options?: IconOptions): string;
+export function renderMasterSvg(master: ResolvedIcon, options?: Pick<IconOptions, 'size' | 'color' | 'label' | 'direction'>): string;
 export function escapeXml(value: unknown): string;
 export function serializeNodes(nodes: readonly IconNode[]): string;
 export function svgAttributes(master: ResolvedIcon, options?: IconOptions): Record<string, string | number>;

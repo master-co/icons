@@ -6,6 +6,8 @@ The default display size is 24. Automatic optical selection chooses the nearest 
 
 Start at 24 px for a general interface, and choose 16 or 20 px for a dense one, such as a toolbar or a table. Larger display sizes scale the 24 px drawing.
 
+If a layout requires 12 or 14 px, set `size` to that value. It scales the 16 px drawing. At 18 px, the automatic choice is 20 px. For a native import, choose the same drawing explicitly and pass the display size. Check the result at 1×, especially small gaps and thin lines. Give dense icons more space when possible.
+
 ## Corner styles \{#corners\}
 
 Choose `sharp`, `soft` or `rounded`. The default is `soft`. These styles adjust geometry and internal spacing, not only SVG line joins. Natural curves and deliberately flat details can remain unchanged across styles.

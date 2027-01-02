@@ -18,6 +18,14 @@ import { Search, renderSvg } from '@master/icons';
 const svg = renderSvg(Search, { size: 20, corner: 'soft', label: 'Search' });
 ```
 
+To build markup from one drawing, import the native master and the renderer directly. The native master supplies the size, corner and stroke. A display size override scales that drawing.
+
+```js
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
+const svg = renderMasterSvg(master, { label: 'No results' });
+```
+
 ```tsx
 import { SearchIcon } from '@master/icons-react';
 <SearchIcon size={20} corner="rounded" label="Search" />

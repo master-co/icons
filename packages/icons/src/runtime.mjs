@@ -30,7 +30,9 @@ export function resolveIcon(definition, { size = 24, opticalSize = 'auto', corne
   const masterSize = getOpticalSize(size, opticalSize);
   const master = definition.variants[masterSize]?.[corner];
   if (!master) throw new Error(`Missing ${definition.name}/${masterSize}/${corner}`);
-  return resolveStroke({ ...master, size, opticalSize: masterSize, corner }, strokeWidth);
+  return resolveStroke({ ...master, size, opticalSize: masterSize, corner,
+    ...(definition.direction === 'mirror' ? { direction: 'mirror' } : {}),
+  }, strokeWidth);
 }
 
 export const escapeXml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -51,9 +53,14 @@ export function svgAttributes(master, { size = master.size, color = 'currentColo
 }
 
 export function renderSvg(definition, options = {}) {
-  const master = resolveIcon(definition, options);
+  return renderMasterSvg(resolveIcon(definition, options), options);
+}
+
+// The native leaf already contains the chosen geometry and display defaults.
+// Keep this path independent of the catalog and the size and weight selectors.
+export function renderMasterSvg(master, options = {}) {
   const attrs = svgAttributes(master, options);
   let content = serializeNodes(master.nodes);
-  if (options.direction === 'rtl' && definition.direction === 'mirror') content = `<g transform="translate(${master.opticalSize} 0) scale(-1 1)">${content}</g>`;
+  if (options.direction === 'rtl' && master.direction === 'mirror') content = `<g transform="translate(${master.opticalSize} 0) scale(-1 1)">${content}</g>`;
   return `<svg ${Object.entries(attrs).map(([key,value])=>`${key}="${escapeXml(value)}"`).join(' ')}>${content}</svg>`;
 }

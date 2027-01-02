@@ -11,6 +11,21 @@ openGraph:
 
 内联 SVG 使用 `currentColor`。通过 `<img>` 加载的外部 SVG 不会继承周围文本的颜色。
 
+要在文字旁显示装饰性的对勾，请将 `@master/icons/svg/16/soft/check.svg` 复制到网站的 `/icons/check.svg`。使用 CSS 蒙版让对勾跟随文字颜色，并通过可见文字说明状态。
+
+```css
+.complete::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.375em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/icons/check.svg") center / contain no-repeat;
+}
+```
+
 ## JavaScript 渲染器 \{#javascript\}
 
 ```js
@@ -31,3 +46,11 @@ const svg = renderSvg(Search, { size: 20, corner: 'soft', label: '搜索' });
 | `direction` | `'ltr'` | `'rtl'` 会水平翻转有方向性的图标 |
 
 当 `direction` 为 `rtl` 时，只有 `arrow-left`、`arrow-right`、`chevron-left`、`chevron-right`、`chevrons-left`、`chevrons-right`、`undo` 与 `redo` 会镜像。
+
+编辑器或 HTML 模板只需一份图稿时，可以直接导入原生数据。`renderMasterSvg` 使用该图稿的尺寸、圆角和线宽。可传入 `color`、`label`、`direction` 和显示尺寸 `size`。更改 `size` 只会缩放同一份图稿。
+
+```js
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
+const svg = renderMasterSvg(master, { label: '无搜索结果' });
+```

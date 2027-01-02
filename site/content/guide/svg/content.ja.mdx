@@ -11,6 +11,21 @@ openGraph:
 
 インライン SVG は `currentColor` を使用します。`<img>` で読み込む外部 SVG には周囲の文字色は継承されません。
 
+テキストの横に装飾用のチェックマークを置くには、`@master/icons/svg/16/soft/check.svg` をサイトの `/icons/check.svg` にコピーします。CSS マスクを使うと文字色に合わせられます。状態はテキストでも伝えてください。
+
+```css
+.complete::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 0.375em;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url("/icons/check.svg") center / contain no-repeat;
+}
+```
+
 ## JavaScript レンダラー \{#javascript\}
 
 ```js
@@ -31,3 +46,11 @@ const svg = renderSvg(Search, { size: 20, corner: 'soft', label: '検索' });
 | `direction` | `'ltr'` | `'rtl'` で方向性のあるアイコンを反転 |
 
 `direction` が `rtl` のとき反転するのは `arrow-left`、`arrow-right`、`chevron-left`、`chevron-right`、`chevrons-left`、`chevrons-right`、`undo`、`redo` です。
+
+エディターや HTML テンプレートで原図が 1 つだけ必要な場合は、ネイティブデータを直接読み込めます。`renderMasterSvg` は原図のサイズ、角の形、線幅を使います。`color`、`label`、`direction`、表示サイズ `size` を指定できます。`size` を変えても同じ原図が拡大・縮小されます。
+
+```js
+import { master } from '@master/icons/data/native/16/soft/search-x';
+import { renderMasterSvg } from '@master/icons/runtime';
+const svg = renderMasterSvg(master, { label: '検索結果なし' });
+```

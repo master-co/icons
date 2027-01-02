@@ -60,11 +60,14 @@ import { Search, renderSvg } from '@master/icons';
 const svg = renderSvg(Search, { size: 16, corner: 'soft' });
 ```
 
+For an HTML string from one native drawing, import `{ master }` from `@master/icons/data/native/16/soft/search` and `{ renderMasterSvg }` from `@master/icons/runtime`. Call `renderMasterSvg(master, { label: 'Search' })` for a meaningful standalone icon. Omit the label beside visible text.
+
 Plain SVG files are at `@master/icons/svg/<size>/<corner>/<name>.svg`.
 
 ## Size and corners
 
 - Pick the size with `size` (16, 20 or 24; default 24). It selects the nearest optical drawing. Never resize an icon with CSS `width`/`height` or `transform`; a scaled drawing loses its optical tuning.
+- When the layout requires 12 or 14 px, use the 16 px master. At 18 px, use the 20 px master. Pass the display size through `size` and check fine details at 1×.
 - 24 suits a general interface; 16 or 20 suit dense ones. Keep one corner style per interface; `soft` is the default.
 
 ## Filled states

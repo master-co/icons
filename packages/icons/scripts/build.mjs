@@ -79,7 +79,7 @@ for(const entry of catalog){
   const masters=sizes.flatMap(size=>corners.map(corner=>({size,corner,binding:`m${size}${corner}`})));
   const assembled=`{name:${JSON.stringify(entry.name)},direction:${JSON.stringify(entry.direction)},variants:{${sizes.map(size=>`${JSON.stringify(String(size))}:{${corners.map(corner=>`${JSON.stringify(corner)}:v(m${size}${corner})`).join(',')}}`).join(',')}}}`;
   await put(`dist/data/${entry.name}.js`,masters.map(({size,corner,binding})=>`import { master as ${binding} } from './${size}/${corner}/${entry.name}.js';`).join('\n')+
-    `\nconst v = ({ size, opticalSize, corner, ...master }) => master;\nexport const ${dataName} = /* @__PURE__ */ (() => (${assembled}))();\n`);
+    `\nconst v = ({ size, opticalSize, corner, direction, ...master }) => master;\nexport const ${dataName} = /* @__PURE__ */ (() => (${assembled}))();\n`);
   await put(`dist/data/${entry.name}.d.ts`,`import type { IconDefinition } from '../runtime.js';\nexport const ${dataName}: IconDefinition;\n`);
   const header=standaloneHeaders.get(entry.name);
   const bundledHeader=archiveHeader(entry.name);
@@ -91,6 +91,8 @@ for(const entry of catalog){
     inventory.push({name:entry.name,opticalSize:size,corner,path:`icons/${size}/${corner}/${entry.name}.svg`,sha256:hash(svg)});
     const {strokes,...native}=variants[size][corner];
     const nativePath=`native/${size}/${corner}/${entry.name}`;
+    // Only mirrored leaves need a direction policy for renderMasterSvg.
+    if(entry.direction==='mirror')native.direction='mirror';
     await put(`dist/data/${nativePath}.js`,`export const master = ${JSON.stringify({...native,opticalSize:size,corner,size})};\n`);
     await put(`dist/data/${nativePath}.d.ts`,`import type { ResolvedIcon } from '../../../../runtime.js';\nexport const master: Omit<ResolvedIcon, 'strokes'>;\n`);
     const head=`import { master as native } from '../../${nativePath}.js';\n`;
